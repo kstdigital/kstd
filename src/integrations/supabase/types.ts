@@ -44,6 +44,13 @@ export type Database = {
             foreignKeyName: "chat_conversations_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "chat_conversations_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id"]
           },
@@ -165,6 +172,13 @@ export type Database = {
             foreignKeyName: "invoices_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id"]
           },
@@ -209,7 +223,160 @@ export type Database = {
             foreignKeyName: "onboarding_projects_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "onboarding_projects_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_reminders: {
+        Row: {
+          body: string
+          channel: string
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          error: string | null
+          id: string
+          invoice_id: string | null
+          provider: string
+          provider_message_id: string | null
+          scheduled_for: string | null
+          sent_at: string | null
+          status: string
+          subject: string
+          to_email: string
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          error?: string | null
+          id?: string
+          invoice_id?: string | null
+          provider?: string
+          provider_message_id?: string | null
+          scheduled_for?: string | null
+          sent_at?: string | null
+          status?: string
+          subject: string
+          to_email: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          channel?: string
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          error?: string | null
+          id?: string
+          invoice_id?: string | null
+          provider?: string
+          provider_message_id?: string | null
+          scheduled_for?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          to_email?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_reminders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "payment_reminders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_reminders_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          customer_id: string
+          id: string
+          invoice_id: string | null
+          method: string
+          note: string | null
+          paid_on: string
+          recorded_by: string | null
+          reference: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          customer_id: string
+          id?: string
+          invoice_id?: string | null
+          method?: string
+          note?: string | null
+          paid_on?: string
+          recorded_by?: string | null
+          reference?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          customer_id?: string
+          id?: string
+          invoice_id?: string | null
+          method?: string
+          note?: string | null
+          paid_on?: string
+          recorded_by?: string | null
+          reference?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "payments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
             referencedColumns: ["id"]
           },
         ]
@@ -283,6 +450,13 @@ export type Database = {
             foreignKeyName: "service_requests_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "service_requests_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id"]
           },
@@ -348,6 +522,13 @@ export type Database = {
             foreignKeyName: "shipments_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "shipments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id"]
           },
@@ -376,7 +557,26 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      customer_account_summary: {
+        Row: {
+          account_status: string | null
+          billed: number | null
+          company_name: string | null
+          contact_name: string | null
+          country: string | null
+          customer_id: string | null
+          email: string | null
+          last_payment_on: string | null
+          last_reminder_at: string | null
+          next_due_date: string | null
+          open_invoice_count: number | null
+          outstanding: number | null
+          overdue_amount: number | null
+          paid: number | null
+          phone: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       bootstrap_first_admin: { Args: { p_user_id: string }; Returns: boolean }
@@ -386,6 +586,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      recalc_customer_balance: {
+        Args: { p_customer_id: string }
+        Returns: undefined
       }
       track_shipment: {
         Args: { p_tracking: string }
