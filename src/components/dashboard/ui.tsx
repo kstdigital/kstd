@@ -59,11 +59,13 @@ export function StatCard({
 
 export function Panel({
   title,
+  description,
   action,
   children,
   className,
 }: {
   title: string;
+  description?: string;
   action?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -71,7 +73,10 @@ export function Panel({
   return (
     <section className={cn("overflow-hidden rounded-lg border border-border bg-card", className)}>
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 pb-2 pt-5">
-        <h2 className="text-display text-base sm:text-lg">{title.toUpperCase()}</h2>
+        <div>
+          <h2 className="text-display text-base sm:text-lg">{title.toUpperCase()}</h2>
+          {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+        </div>
         {action}
       </header>
       <div className="p-5 pt-3">{children}</div>
