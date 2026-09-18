@@ -579,6 +579,10 @@ export type Database = {
       }
     }
     Functions: {
+      apply_payment_to_invoice: {
+        Args: { p_invoice_id: string }
+        Returns: undefined
+      }
       bootstrap_first_admin: { Args: { p_user_id: string }; Returns: boolean }
       has_role: {
         Args: {
