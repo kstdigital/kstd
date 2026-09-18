@@ -10,19 +10,22 @@ export type ZeptoResult =
   | { sent: true; messageId: string | null }
   | { sent: false; reason: "missing_token" | "provider_error"; error: string };
 
+export type ZeptoAttachment = { name: string; content: string; mimeType: string };
+
 export async function sendZeptoMail(input: {
   to: string;
   toName?: string | undefined;
   subject: string;
   html: string;
   sender?: keyof typeof SENDERS;
+  attachments?: ZeptoAttachment[] | undefined;
 }): Promise<ZeptoResult> {
   const token = process.env["ZEPTOMAIL_TOKEN"];
   if (!token) {
     return {
       sent: false,
       reason: "missing_token",
-      error: "ZeptoMail is not connected yet — the reminder was saved but not emailed.",
+      error: "ZeptoMail is not connected yet — the message was saved but not emailed.",
     };
   }
 
@@ -45,6 +48,15 @@ export async function sendZeptoMail(input: {
         to: [{ email_address: { address: input.to, name: input.toName ?? input.to } }],
         subject: input.subject,
         htmlbody: input.html,
+        ...(input.attachments?.length
+          ? {
+              attachments: input.attachments.map((file) => ({
+                name: file.name,
+                content: file.content,
+                mime_type: file.mimeType,
+              })),
+            }
+          : {}),
       }),
     });
   } catch (error) {
