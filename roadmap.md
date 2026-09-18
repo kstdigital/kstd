@@ -2,4 +2,4 @@
 - [x] Add Cloud-backed accounts, roles, core records, and chat history
   - [x] Database schema, role rules, grants, tracking lookup, seed data applied (2026-09-18; re-applied to the new backend the same day)
 - [ ] Add AI support chat surface and validate mobile layout
-- [ ] Build Kingshipping home/landing page in uploaded Avelon-style design (orange industrial, bold type)
+- [x] Build Kingshipping home/landing page in uploaded Avelon-style design (orange industrial, bold type)
