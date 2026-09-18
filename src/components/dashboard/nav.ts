@@ -1,0 +1,76 @@
+import {
+  Banknote,
+  LayoutDashboard,
+  LifeBuoy,
+  Ship,
+  Users,
+  UserCog,
+  Rocket,
+} from "lucide-react";
+import type { AppRole } from "@/hooks/use-session";
+
+export type NavItem = {
+  to: "/dashboard" | "/shipments" | "/customers" | "/invoices" | "/support" | "/onboarding" | "/staff";
+  label: string;
+  hint: string;
+  icon: typeof Ship;
+  roles: AppRole[] | "all";
+};
+
+export const NAV_ITEMS: NavItem[] = [
+  {
+    to: "/dashboard",
+    label: "Overview",
+    hint: "Statistics panel",
+    icon: LayoutDashboard,
+    roles: "all",
+  },
+  {
+    to: "/shipments",
+    label: "Shipments",
+    hint: "Cargo tracking",
+    icon: Ship,
+    roles: ["operations"],
+  },
+  {
+    to: "/customers",
+    label: "Customers",
+    hint: "Accounts & balances",
+    icon: Users,
+    roles: ["operations", "customer_service", "finance"],
+  },
+  {
+    to: "/invoices",
+    label: "Invoices",
+    hint: "Payments & receipts",
+    icon: Banknote,
+    roles: ["finance"],
+  },
+  {
+    to: "/support",
+    label: "Support",
+    hint: "Requests & quotes",
+    icon: LifeBuoy,
+    roles: ["customer_service", "operations"],
+  },
+  {
+    to: "/onboarding",
+    label: "Onboarding",
+    hint: "Client progress",
+    icon: Rocket,
+    roles: ["operations", "customer_service"],
+  },
+  {
+    to: "/staff",
+    label: "Staff",
+    hint: "Accounts & roles",
+    icon: UserCog,
+    roles: [],
+  },
+];
+
+export function canAccess(item: NavItem, roles: AppRole[]) {
+  if (roles.includes("super_admin")) return true;
+  if (item.roles === "all") return true;
+  return item.roles.some((role) => roles.includes(role));
+}
