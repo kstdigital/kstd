@@ -167,8 +167,7 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
         <a href="#" className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6">
           <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-10 w-10 object-contain" />
           <span className="leading-tight">
-            <span className="block font-display text-lg tracking-tight">KSTMS</span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] opacity-80">
+            <span className="block font-display text-lg font-bold uppercase tracking-tight">
               King Shipping Trading
             </span>
           </span>
