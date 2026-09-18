@@ -6,7 +6,6 @@ import {
   Building2,
   CheckCircle2,
   Flame,
-  Globe2,
   MapPin,
   Menu,
   Phone,
@@ -50,7 +49,7 @@ const NAV_LINKS = [
   { label: "Services", href: "/#services" },
   { label: "Network", href: "/#network" },
   { label: "Contact", href: "/#contact" },
-];
+] as const;
 
 const INDUSTRIES = [
   { icon: Anchor, label: "Maritime operations" },

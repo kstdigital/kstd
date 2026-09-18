@@ -158,7 +158,7 @@ const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "Network", href: "#network" },
   { label: "Contact", href: "#contact" },
-];
+] as const;
 
 function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: () => void }) {
   return (
