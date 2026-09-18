@@ -299,10 +299,10 @@ function TrackBox() {
       );
       const rows = (data as unknown as TrackResult[] | null) ?? [];
       if (rpcError) throw rpcError;
-      if (!rows.length) {
+      if (!rows || !rows.length) {
         setError("No shipment found for that reference. Try MS-4471.");
       } else {
-        setResult(rows[0]);
+        setResult(rows[0]!);
       }
     } catch {
       setError("Tracking is unavailable right now. Please try again.");
