@@ -22,30 +22,30 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "min-h-28 border border-border bg-admin-surface p-4 shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_5%,transparent)]",
+        "min-h-32 rounded-lg border border-border p-5",
         tone === "positive"
-          ? "border-l-2 border-l-success"
+          ? "bg-success-soft"
           : tone === "negative"
-            ? "border-l-2 border-l-warning"
-            : "border-l-2 border-l-primary/45",
+            ? "bg-warning-soft"
+            : "bg-info-soft",
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {label}
         </p>
         {icon && (
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-admin-subtle text-primary">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-card/70 text-primary">
             {icon}
           </span>
         )}
       </div>
-      <div className="mt-5 flex items-end justify-between gap-2">
-        <p className="admin-display text-2xl leading-none text-admin-ink">{value}</p>
+      <div className="mt-6 flex items-end justify-between gap-2">
+        <p className="text-display text-2xl leading-none sm:text-3xl">{value}</p>
         {trend && (
           <span
             className={cn(
-              "text-[11px] font-semibold",
+              "rounded-full bg-card/70 px-2 py-1 text-xs font-bold",
               tone === "negative" ? "text-warning-foreground" : "text-success-foreground",
             )}
           >
@@ -69,12 +69,12 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("overflow-hidden border border-border bg-admin-surface", className)}>
-      <header className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
-        <h2 className="admin-display text-sm text-admin-ink">{title}</h2>
+    <section className={cn("overflow-hidden rounded-lg border border-border bg-card", className)}>
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 pb-2 pt-5">
+        <h2 className="text-display text-base sm:text-lg">{title.toUpperCase()}</h2>
         {action}
       </header>
-      <div className="p-4 sm:p-5">{children}</div>
+      <div className="p-5 pt-3">{children}</div>
     </section>
   );
 }
@@ -97,7 +97,7 @@ export function StatusBadge({ value }: { value: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded px-2 py-0.5 text-[11px] font-semibold",
+        "inline-flex items-center rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide",
         TONES[key] ?? "bg-muted text-muted-foreground",
       )}
     >
@@ -108,7 +108,7 @@ export function StatusBadge({ value }: { value: string }) {
 
 export function Bar({ percent }: { percent: number }) {
   return (
-    <div className="h-1.5 w-full min-w-24 overflow-hidden rounded bg-admin-subtle">
+    <div className="h-1.5 w-full min-w-24 overflow-hidden rounded bg-muted">
       <div
         className="h-1.5 rounded bg-primary"
         style={{ width: `${Math.max(0, Math.min(100, percent))}%` }}

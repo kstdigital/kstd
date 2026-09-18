@@ -8,4 +8,3 @@
 - [x] Build Kingshipping home/landing page in uploaded Avelon-style design (orange industrial, bold type)
 - [x] Build and link the complete King Shipping Trading About page
 - [x] Refresh the admin dashboard from the supplied reference; keep all module menus visible with role locks
-- [x] Modernize the full admin workspace with Maritime Precision colors, Sora/Manrope typography, and dense operational hierarchy

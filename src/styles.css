@@ -21,8 +21,6 @@
 @theme inline {
   --font-display: "Archivo Black", "Arial Black", sans-serif;
   --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
-  --font-admin-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-admin-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -71,11 +69,6 @@
   --color-warning-soft: var(--warning-soft);
   --color-info-soft: var(--info-soft);
   --color-brand-yellow: var(--brand-yellow);
-  --color-admin-canvas: var(--admin-canvas);
-  --color-admin-surface: var(--admin-surface);
-  --color-admin-subtle: var(--admin-subtle);
-  --color-admin-ink: var(--admin-ink);
-  --color-admin-navy: var(--admin-navy);
 }
 
 :root {
@@ -120,11 +113,6 @@
   --warning-soft: oklch(0.95 0.04 55);
   --info-soft: oklch(0.94 0.035 245);
   --brand-yellow: oklch(0.82 0.17 90);
-  --admin-canvas: oklch(0.978 0.004 250);
-  --admin-surface: oklch(1 0 0);
-  --admin-subtle: oklch(0.955 0.008 250);
-  --admin-ink: oklch(0.22 0.025 255);
-  --admin-navy: oklch(0.35 0.08 252);
 }
 
 .dark {
@@ -168,11 +156,6 @@
   --warning-soft: oklch(0.27 0.06 55);
   --info-soft: oklch(0.25 0.045 245);
   --brand-yellow: oklch(0.82 0.17 90);
-  --admin-canvas: oklch(0.15 0.025 255);
-  --admin-surface: oklch(0.19 0.025 255);
-  --admin-subtle: oklch(0.23 0.025 255);
-  --admin-ink: oklch(0.96 0.008 250);
-  --admin-navy: oklch(0.72 0.09 250);
 }
 
 @layer base {
@@ -192,55 +175,4 @@
   text-transform: uppercase;
   letter-spacing: 0;
   line-height: 0.95;
-}
-
-@utility admin-display {
-  font-family: var(--font-admin-display);
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-@utility admin-workspace {
-  font-family: var(--font-admin-sans);
-  letter-spacing: 0;
-
-  & .text-display {
-    font-family: var(--font-admin-display);
-    font-weight: 600;
-    text-transform: none;
-    line-height: 1.15;
-  }
-
-  & table thead {
-    background: var(--admin-subtle);
-  }
-
-  & table th {
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0;
-  }
-
-  & table td {
-    padding-top: 0.8rem;
-    padding-bottom: 0.8rem;
-  }
-
-  & table tbody tr {
-    transition: background-color 150ms ease;
-  }
-
-  & table tbody tr:hover {
-    background: color-mix(in oklab, var(--admin-subtle) 60%, transparent);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    & *, & *::before, & *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
-  }
 }
