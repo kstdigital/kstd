@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import heroPort from "@/assets/hero-port.jpg";
 import kingLogo from "@/assets/king-logo.png.asset.json";
@@ -153,8 +153,8 @@ function TopBar() {
 }
 
 const NAV_LINKS = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "#services" },
   { label: "Network", href: "#network" },
   { label: "Contact", href: "#contact" },
@@ -164,23 +164,33 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
   return (
     <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background">
       <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-6">
-        <a href="#" className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6">
+        <Link to="/" className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6">
           <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-10 w-10 object-contain" />
           <span className="leading-tight">
             <span className="block font-display text-lg font-bold uppercase tracking-tight">
               King Shipping Trading
             </span>
           </span>
-        </a>
+        </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="text-sm font-bold uppercase tracking-wide text-foreground hover:text-primary"
-            >
-              {l.label}
-            </a>
+            l.href === "/about" || l.href === "/" ? (
+              <Link
+                key={l.label}
+                to={l.href}
+                className="text-sm font-bold uppercase tracking-wide text-foreground hover:text-primary"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <a
+                key={l.label}
+                href={l.href}
+                className="text-sm font-bold uppercase tracking-wide text-foreground hover:text-primary"
+              >
+                {l.label}
+              </a>
+            )
           ))}
         </nav>
         <div className="flex items-center gap-3">
@@ -203,14 +213,25 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
       {menuOpen && (
         <nav className="border-t border-foreground/10 bg-background lg:hidden">
           {NAV_LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              onClick={onToggleMenu}
-              className="block border-b border-foreground/5 px-6 py-4 text-sm font-bold uppercase tracking-wide hover:bg-secondary"
-            >
-              {l.label}
-            </a>
+            l.href === "/about" || l.href === "/" ? (
+              <Link
+                key={l.label}
+                to={l.href}
+                onClick={onToggleMenu}
+                className="block border-b border-foreground/5 px-6 py-4 text-sm font-bold uppercase tracking-wide hover:bg-secondary"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <a
+                key={l.label}
+                href={l.href}
+                onClick={onToggleMenu}
+                className="block border-b border-foreground/5 px-6 py-4 text-sm font-bold uppercase tracking-wide hover:bg-secondary"
+              >
+                {l.label}
+              </a>
+            )
           ))}
           <a href="#track" onClick={onToggleMenu} className="block bg-primary px-6 py-4 text-sm font-bold uppercase tracking-wide text-primary-foreground">
             Track & Trace
