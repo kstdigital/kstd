@@ -1,0 +1,294 @@
+import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { Bar, EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const STATUSES = ["booking", "loading", "in_transit", "delayed", "arrived", "delivered"];
+
+export const Route = createFileRoute("/_authenticated/shipments")({
+  head: () => ({
+    meta: [
+      { title: "Cargo Tracking — King Shipping Trading Workspace" },
+      {
+        name: "description",
+        content: "Track every shipment, vessel, route, progress and latest position update.",
+      },
+      { property: "og:title", content: "Cargo Tracking — King Shipping Trading" },
+      { property: "og:description", content: "Live shipment tracking for the operations team." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: ShipmentsPage,
+});
+
+function ShipmentsPage() {
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [form, setForm] = useState({
+    reference: "",
+    origin: "",
+    destination: "",
+    vessel_name: "",
+    customer_id: "",
+  });
+
+  const { data: shipments = [], isLoading } = useQuery({
+    queryKey: ["shipments"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("shipments")
+        .select("*, customers(company_name)")
+        .order("updated_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const { data: customers = [] } = useQuery({
+    queryKey: ["customers-lite"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("customers")
+        .select("id, company_name")
+        .order("company_name");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const createShipment = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.from("shipments").insert({
+        reference: form.reference.trim().toUpperCase(),
+        origin: form.origin.trim(),
+        destination: form.destination.trim(),
+        vessel_name: form.vessel_name.trim() || null,
+        customer_id: form.customer_id || null,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Shipment created");
+      setForm({ reference: "", origin: "", destination: "", vessel_name: "", customer_id: "" });
+      void queryClient.invalidateQueries({ queryKey: ["shipments"] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const updateShipment = useMutation({
+    mutationFn: async (input: { id: string; status?: string; progress_percent?: number }) => {
+      const { id, ...patch } = input;
+      const { error } = await supabase.from("shipments").update(patch).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["shipments"] });
+      void queryClient.invalidateQueries({ queryKey: ["overview"] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const filtered = shipments.filter((s) =>
+    `${s.reference} ${s.origin} ${s.destination} ${s.vessel_name ?? ""}`
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-display text-2xl sm:text-3xl">CARGO TRACKING</h1>
+        <p className="text-sm text-muted-foreground">
+          Every booking, vessel and position update customers can see on the website.
+        </p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Total" value={String(shipments.length)} />
+        <StatCard
+          label="In transit"
+          value={String(shipments.filter((s) => s.status === "in_transit").length)}
+        />
+        <StatCard
+          label="Delayed"
+          value={String(shipments.filter((s) => s.status === "delayed").length)}
+          tone="negative"
+        />
+        <StatCard
+          label="Delivered"
+          value={String(shipments.filter((s) => s.status === "delivered").length)}
+        />
+      </div>
+
+      <Panel
+        title="Shipments"
+        action={
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search reference, port, vessel"
+            className="h-9 w-full sm:w-64"
+          />
+        }
+      >
+        {isLoading ? (
+          <EmptyState message="Loading shipments…" />
+        ) : filtered.length === 0 ? (
+          <EmptyState message="No shipments match your search." />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[820px] text-sm">
+              <thead>
+                <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
+                  <th className="pb-2 pr-3">Reference</th>
+                  <th className="pb-2 pr-3">Client</th>
+                  <th className="pb-2 pr-3">Route</th>
+                  <th className="pb-2 pr-3">Vessel</th>
+                  <th className="pb-2 pr-3">Progress</th>
+                  <th className="pb-2 pr-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((s) => (
+                  <tr key={s.id} className="border-b border-border/60">
+                    <td className="py-3 pr-3 font-bold">{s.reference}</td>
+                    <td className="py-3 pr-3">{s.customers?.company_name ?? "—"}</td>
+                    <td className="py-3 pr-3">
+                      {s.origin} → {s.destination}
+                    </td>
+                    <td className="py-3 pr-3">{s.vessel_name ?? "—"}</td>
+                    <td className="py-3 pr-3">
+                      <div className="flex items-center gap-2">
+                        <Bar percent={s.progress_percent} />
+                        <Input
+                          type="number"
+                          min={0}
+                          max={100}
+                          defaultValue={s.progress_percent}
+                          className="h-8 w-16"
+                          onBlur={(e) => {
+                            const value = Number(e.target.value);
+                            if (value !== s.progress_percent) {
+                              updateShipment.mutate({ id: s.id, progress_percent: value });
+                            }
+                          }}
+                        />
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {s.last_update ?? "No update"}
+                      </p>
+                    </td>
+                    <td className="py-3 pr-3">
+                      <Select
+                        value={s.status}
+                        onValueChange={(status) => updateShipment.mutate({ id: s.id, status })}
+                      >
+                        <SelectTrigger className="h-8 w-36">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {STATUSES.map((status) => (
+                            <SelectItem key={status} value={status}>
+                              {status.replace(/_/g, " ")}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <div className="mt-1">
+                        <StatusBadge value={s.status} />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+
+      <Panel title="New shipment">
+        <form
+          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5"
+          onSubmit={(e) => {
+            e.preventDefault();
+            createShipment.mutate();
+          }}
+        >
+          <div className="space-y-1.5">
+            <Label htmlFor="reference">Reference</Label>
+            <Input
+              id="reference"
+              value={form.reference}
+              onChange={(e) => setForm({ ...form, reference: e.target.value })}
+              placeholder="MS-4472"
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="origin">Origin</Label>
+            <Input
+              id="origin"
+              value={form.origin}
+              onChange={(e) => setForm({ ...form, origin: e.target.value })}
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="destination">Destination</Label>
+            <Input
+              id="destination"
+              value={form.destination}
+              onChange={(e) => setForm({ ...form, destination: e.target.value })}
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="vessel">Vessel</Label>
+            <Input
+              id="vessel"
+              value={form.vessel_name}
+              onChange={(e) => setForm({ ...form, vessel_name: e.target.value })}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Client</Label>
+            <Select
+              value={form.customer_id}
+              onValueChange={(customer_id) => setForm({ ...form, customer_id })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select client" />
+              </SelectTrigger>
+              <SelectContent>
+                {customers.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.company_name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="sm:col-span-2 xl:col-span-5">
+            <Button type="submit" disabled={createShipment.isPending}>
+              {createShipment.isPending ? "Saving…" : "Create shipment"}
+            </Button>
+          </div>
+        </form>
+      </Panel>
+    </div>
+  );
+}
