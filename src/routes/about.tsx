@@ -52,7 +52,11 @@ const NAV_LINKS = [
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-const ROUTE_LINKS = ["/", "/about", "/request"];
+type RouteLink = "/" | "/about" | "/request";
+const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request"];
+function isRouteLink(href: string): href is RouteLink {
+  return (ROUTE_LINKS as string[]).includes(href);
+}
 
 const INDUSTRIES = [
   { icon: Anchor, label: "Maritime operations" },
@@ -247,7 +251,7 @@ function AboutHeader({ menuOpen, onToggle }: { menuOpen: boolean; onToggle: () =
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((item) =>
-            ROUTE_LINKS.includes(item.href) ? (
+            isRouteLink(item.href) ? (
               <Link key={item.label} to={item.href} className="text-sm font-bold uppercase text-foreground hover:text-primary">
                 {item.label}
               </Link>
@@ -265,7 +269,7 @@ function AboutHeader({ menuOpen, onToggle }: { menuOpen: boolean; onToggle: () =
       {menuOpen && (
         <nav className="border-t border-border bg-background lg:hidden">
           {NAV_LINKS.map((item) =>
-            ROUTE_LINKS.includes(item.href) ? (
+            isRouteLink(item.href) ? (
               <Link key={item.label} to={item.href} onClick={onToggle} className="block border-b border-border px-6 py-4 text-sm font-bold uppercase hover:bg-secondary">
                 {item.label}
               </Link>

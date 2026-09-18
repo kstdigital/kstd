@@ -161,7 +161,11 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-const ROUTE_LINKS = ["/", "/about", "/request"];
+type RouteLink = "/" | "/about" | "/request";
+const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request"];
+function isRouteLink(href: string): href is RouteLink {
+  return (ROUTE_LINKS as string[]).includes(href);
+}
 
 function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: () => void }) {
   return (
@@ -177,7 +181,7 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((l) => (
-            ROUTE_LINKS.includes(l.href) ? (
+            isRouteLink(l.href) ? (
               <Link
                 key={l.label}
                 to={l.href}
@@ -216,7 +220,7 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
       {menuOpen && (
         <nav className="border-t border-foreground/10 bg-background lg:hidden">
           {NAV_LINKS.map((l) => (
-            ROUTE_LINKS.includes(l.href) ? (
+            isRouteLink(l.href) ? (
               <Link
                 key={l.label}
                 to={l.href}
