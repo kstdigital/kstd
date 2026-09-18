@@ -127,8 +127,8 @@ export async function buildInvoicePdf(data: InvoiceDocumentData): Promise<Uint8A
   // line items
   page.drawRectangle({ x: left, y: y - 4, width: right - left, height: 20, color: rgb(0.95, 0.96, 0.98) });
   text("DESCRIPTION", left + 8, y + 2, { size: 8, font: bold, color: MUTED });
-  text("QTY", left + 320, y + 2, { size: 8, font: bold, color: MUTED });
-  text("UNIT PRICE", left + 415, y + 2, { size: 8, font: bold, color: MUTED, align: "right" });
+  text("QTY", left + 268, y + 2, { size: 8, font: bold, color: MUTED });
+  text("UNIT PRICE", left + 378, y + 2, { size: 8, font: bold, color: MUTED, align: "right" });
   text("AMOUNT", right - 8, y + 2, { size: 8, font: bold, color: MUTED, align: "right" });
   y -= 22;
 
@@ -152,8 +152,8 @@ export async function buildInvoicePdf(data: InvoiceDocumentData): Promise<Uint8A
     if (current) wrapped.push(current);
 
     wrapped.forEach((line, i) => text(line, left + 8, y - i * 12, { size: 10 }));
-    text(item.quantity.toLocaleString("en-US"), left + 320, y, { size: 10 });
-    text(money(item.unit_price, data.currency), left + 415, y, { size: 10, align: "right" });
+    text(item.quantity.toLocaleString("en-US"), left + 268, y, { size: 9.5 });
+    text(money(item.unit_price, data.currency), left + 378, y, { size: 9.5, align: "right" });
     text(money(item.amount, data.currency), right - 8, y, { size: 10, font: bold, align: "right" });
 
     y -= Math.max(wrapped.length, 1) * 12 + 8;
