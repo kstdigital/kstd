@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import heroPort from "@/assets/hero-port.jpg";
+import kingLogo from "@/assets/king-logo.png.asset.json";
 import {
   Anchor,
   Truck,
@@ -164,7 +165,7 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
     <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background">
       <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-6">
         <a href="#" className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6">
-          <Ship className="h-7 w-7" strokeWidth={2.5} />
+          <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-10 w-10 object-contain" />
           <span className="leading-tight">
             <span className="block font-display text-lg tracking-tight">KSTMS</span>
             <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] opacity-80">
