@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -188,8 +188,8 @@ function SupportPage() {
                   const details = (r.details ?? {}) as Record<string, string>;
                   const detailEntries = Object.entries(details);
                   return (
-                    <>
-                      <tr key={r.id} className="border-b border-border/60 align-top">
+                    <Fragment key={r.id}>
+                      <tr className="border-b border-border/60 align-top">
                         <td className="py-3 pr-3 font-bold">
                           {r.request_number}
                           <span className="block text-xs font-normal text-muted-foreground">
@@ -259,7 +259,7 @@ function SupportPage() {
                         </td>
                       </tr>
                       {openId === r.id && (
-                        <tr key={`${r.id}-detail`} className="border-b border-border/60 bg-muted/40">
+                        <tr className="border-b border-border/60 bg-muted/40">
                           <td colSpan={7} className="px-3 py-4">
                             <div className="grid gap-5 lg:grid-cols-3">
                               <div>
@@ -316,7 +316,7 @@ function SupportPage() {
                           </td>
                         </tr>
                       )}
-                    </>
+                    </Fragment>
                   );
                 })}
               </tbody>
