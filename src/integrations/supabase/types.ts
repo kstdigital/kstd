@@ -130,6 +130,47 @@ export type Database = {
         }
         Relationships: []
       }
+      invoice_items: {
+        Row: {
+          amount: number | null
+          created_at: string
+          description: string
+          id: string
+          invoice_id: string
+          position: number
+          quantity: number
+          unit_price: number
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          description: string
+          id?: string
+          invoice_id: string
+          position?: number
+          quantity?: number
+          unit_price?: number
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          description?: string
+          id?: string
+          invoice_id?: string
+          position?: number
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invoices: {
         Row: {
           amount: number
@@ -139,7 +180,10 @@ export type Database = {
           due_date: string | null
           id: string
           invoice_number: string
+          issued_on: string
+          notes: string | null
           paid_at: string | null
+          shipment_id: string | null
           status: string
           updated_at: string
         }
@@ -151,7 +195,10 @@ export type Database = {
           due_date?: string | null
           id?: string
           invoice_number: string
+          issued_on?: string
+          notes?: string | null
           paid_at?: string | null
+          shipment_id?: string | null
           status?: string
           updated_at?: string
         }
@@ -163,7 +210,10 @@ export type Database = {
           due_date?: string | null
           id?: string
           invoice_number?: string
+          issued_on?: string
+          notes?: string | null
           paid_at?: string | null
+          shipment_id?: string | null
           status?: string
           updated_at?: string
         }
@@ -180,6 +230,13 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_shipment_id_fkey"
+            columns: ["shipment_id"]
+            isOneToOne: false
+            referencedRelation: "shipments"
             referencedColumns: ["id"]
           },
         ]
@@ -593,6 +650,10 @@ export type Database = {
       }
       recalc_customer_balance: {
         Args: { p_customer_id: string }
+        Returns: undefined
+      }
+      recalc_invoice_total: {
+        Args: { p_invoice_id: string }
         Returns: undefined
       }
       track_shipment: {
