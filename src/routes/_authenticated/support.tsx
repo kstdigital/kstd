@@ -40,8 +40,9 @@ export const Route = createFileRoute("/_authenticated/support")({
 
 function SupportPage() {
   const queryClient = useQueryClient();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [serviceFilter, setServiceFilter] = useState("all");
   const [form, setForm] = useState({
-    request_number: "",
     customer_id: "",
     subject: "",
     description: "",
