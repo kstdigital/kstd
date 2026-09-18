@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import kingLogo from "@/assets/king-logo.png.asset.json";
@@ -83,37 +84,42 @@ function AuthPage() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:flex">
-        <Link to="/" className="flex items-center gap-3">
+    <div className="admin-workspace grid min-h-screen bg-admin-canvas lg:grid-cols-[minmax(0,1.1fr)_minmax(420px,.9fr)]">
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-primary p-12 text-primary-foreground lg:flex">
+        <Link to="/" className="flex items-center gap-3" aria-label="King Shipping Trading home">
           <img
             src={kingLogo.url}
             alt="King Shipping Trading"
-            className="h-11 w-11 bg-white/95 object-contain p-1"
+            className="h-10 w-10 bg-primary-foreground object-contain p-1"
           />
-          <span className="text-display text-lg">KING SHIPPING TRADING</span>
+          <span className="admin-display text-sm">King Shipping Trading</span>
         </Link>
-        <div>
-          <h1 className="text-display text-4xl leading-tight">STAFF OPERATIONS WORKSPACE</h1>
-          <p className="mt-4 max-w-md text-sm text-primary-foreground/80">
-            Shipments and live tracking, customer balances, invoices and receipts, service requests,
-            client onboarding progress and staff access — one command centre.
+        <div className="max-w-xl">
+          <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-md border border-primary-foreground/20 bg-primary-foreground/10">
+            <LockKeyhole className="h-5 w-5" />
+          </div>
+          <h1 className="admin-display max-w-lg text-4xl leading-tight">Your operations, in one precise view.</h1>
+          <p className="mt-5 max-w-lg text-sm leading-6 text-primary-foreground/70">
+            Coordinate cargo movements, customer accounts, finance, service requests and onboarding from a secure staff workspace.
           </p>
+          <div className="mt-10 grid grid-cols-3 border-y border-primary-foreground/15 py-5">
+            <div><p className="admin-display text-lg">Live</p><p className="mt-1 text-xs text-primary-foreground/55">Cargo visibility</p></div>
+            <div className="border-x border-primary-foreground/15 px-5"><p className="admin-display text-lg">Role-based</p><p className="mt-1 text-xs text-primary-foreground/55">Staff access</p></div>
+            <div className="pl-5"><p className="admin-display text-lg">Secure</p><p className="mt-1 text-xs text-primary-foreground/55">Customer data</p></div>
+          </div>
         </div>
-        <p className="text-xs uppercase tracking-widest text-primary-foreground/60">
-          Lagos · West Africa · Global network
-        </p>
+        <p className="text-xs text-primary-foreground/55">Lagos · West Africa · Global network</p>
       </div>
 
-      <div className="flex items-center justify-center bg-muted/40 p-6">
-        <div className="w-full max-w-sm border border-border bg-card p-8">
-          <img
-            src={kingLogo.url}
-            alt="King Shipping Trading"
-            className="mb-4 h-10 w-10 object-contain lg:hidden"
-          />
-          <h2 className="text-display text-2xl">
-            {mode === "signin" ? "STAFF SIGN IN" : "CREATE STAFF ACCOUNT"}
+      <div className="flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full max-w-[420px]">
+          <div className="mb-10 flex items-center gap-3 lg:hidden">
+            <img src={kingLogo.url} alt="King Shipping Trading" className="h-10 w-10 object-contain" />
+            <span className="admin-display text-sm">King Shipping Trading</span>
+          </div>
+          <p className="mb-2 text-xs font-semibold text-primary">Staff workspace</p>
+          <h2 className="admin-display text-2xl text-admin-ink">
+            {mode === "signin" ? "Sign in to continue" : "Create staff account"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {mode === "signin"
@@ -122,11 +128,11 @@ function AuthPage() {
           </p>
 
           {sentConfirmation ? (
-            <p className="mt-6 border border-primary/30 bg-primary/5 p-4 text-sm">
+            <p className="mt-6 border border-primary/30 bg-info-soft p-4 text-sm">
               We sent a confirmation link to <strong>{email}</strong>. Click it, then sign in.
             </p>
           ) : (
-            <form className="mt-6 space-y-4" onSubmit={submit}>
+            <form className="mt-7 space-y-5" onSubmit={submit}>
               {mode === "signup" && (
                 <div className="space-y-1.5">
                   <Label htmlFor="fullName">Full name</Label>
@@ -161,15 +167,16 @@ function AuthPage() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={busy}>
+              <Button type="submit" className="mt-2 w-full" disabled={busy}>
                 {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
               </Button>
             </form>
           )}
 
-          <button
+          <Button
             type="button"
-            className="mt-5 text-sm font-semibold text-primary hover:underline"
+            variant="link"
+            className="mt-4 h-auto px-0 text-sm"
             onClick={() => {
               setMode(mode === "signin" ? "signup" : "signin");
               setSentConfirmation(false);
@@ -178,13 +185,13 @@ function AuthPage() {
             {mode === "signin"
               ? "No account yet? Create one"
               : "Already have an account? Sign in"}
-          </button>
+          </Button>
 
           <Link
             to="/"
-            className="mt-6 block text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground"
+            className="mt-8 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
-            ← Back to website
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to website
           </Link>
         </div>
       </div>
