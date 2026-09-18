@@ -379,12 +379,30 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      bootstrap_first_admin: { Args: { p_user_id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      track_shipment: {
+        Args: { p_tracking: string }
+        Returns: {
+          cargo_type: string
+          container_count: number
+          destination: string
+          eta: string
+          last_update: string
+          latitude: number
+          longitude: number
+          origin: string
+          progress_percent: number
+          status: string
+          tracking_number: string
+          vessel_name: string
+        }[]
       }
     }
     Enums: {
