@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, ChevronDown, LogOut, Menu, Search, X } from "lucide-react";
+import { Bell, ChevronDown, LockKeyhole, LogOut, Menu, Search, X } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { ROLE_LABELS, useRoles, useSession } from "@/hooks/use-session";
@@ -18,7 +18,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const items = NAV_ITEMS.filter((item) => canAccess(item, roles));
   const roleLabel = roles.length
     ? roles.map((role) => ROLE_LABELS[role]).join(" · ")
     : isLoading
@@ -38,9 +37,23 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
         Workspace
       </p>
-      {items.map((item) => {
+      {NAV_ITEMS.map((item) => {
         const active = pathname === item.to;
+        const available = canAccess(item, roles);
         const Icon = item.icon;
+        if (!available) {
+          return (
+            <div
+              key={item.to}
+              title={`${item.label} is not included in your assigned role`}
+              className="mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-muted-foreground/45"
+            >
+              <Icon className="h-5 w-5 shrink-0" />
+              <span className="flex-1">{item.label}</span>
+              <LockKeyhole className="h-3.5 w-3.5" />
+            </div>
+          );
+        }
         return (
           <Link
             key={item.to}
