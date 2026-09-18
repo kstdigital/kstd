@@ -10,6 +10,7 @@
 - [x] Refresh the admin dashboard from the supplied reference; keep all module menus visible with role locks
 - [x] Feature 1: Customer & Balance Management — records, auto-calculated outstanding balance, payments/receipts, due dates, reminder records (send now or schedule) with Zoho/ZeptoMail delivery
 - [x] Feature 2: Invoice & Receipt System — itemised charges, client + shipment link, issue/due dates, paid / partially paid / unpaid handled automatically from payments, branded invoice & receipt PDF download and email
+- [x] Feature 3: Service Request Engine — public /request service picker with per-service questions (freight forwarding, ship agency, cargo handling, customs, warehousing, general), reference numbers, lands in the admin support queue with contact + detail panel and service filter
 - [ ] Add the ZeptoMail send token so reminders actually leave the building (saved as pending until then)
   - Invoices/receipts from accounts@kingshippingtradings.com, marketing from marketing@kingshippingtradings.com
   - Scheduled reminders dispatch endpoint exists (/api/public/send-due-reminders); schedule it once the token is in
