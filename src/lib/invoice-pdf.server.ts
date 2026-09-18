@@ -142,7 +142,7 @@ export async function buildInvoicePdf(data: InvoiceDocumentData): Promise<Uint8A
     let current = "";
     for (const word of label.split(/\s+/)) {
       const candidate = current ? `${current} ${word}` : word;
-      if (body.widthOfTextAtSize(candidate, 10) > 300) {
+      if (body.widthOfTextAtSize(candidate, 10) > 240) {
         if (current) wrapped.push(current);
         current = word;
       } else {
