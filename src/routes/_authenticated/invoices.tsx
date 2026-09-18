@@ -314,8 +314,12 @@ function InvoicesPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Invoices" value={String(invoices.length)} icon={FileText} />
-        <StatCard label="Billed" value={formatMoney(total((r) => r.status !== "cancelled"))} icon={Receipt} />
+        <StatCard label="Invoices" value={String(invoices.length)} icon={<FileText className="size-4" />} />
+        <StatCard
+          label="Billed"
+          value={formatMoney(total((r) => r.status !== "cancelled"))}
+          icon={<Receipt className="size-4" />}
+        />
         <StatCard label="Settled" value={formatMoney(total((r) => r.status === "paid"))} tone="positive" />
         <StatCard
           label="Overdue"
