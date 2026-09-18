@@ -177,7 +177,7 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((l) => (
-            l.href === "/about" || l.href === "/" ? (
+            ROUTE_LINKS.includes(l.href) ? (
               <Link
                 key={l.label}
                 to={l.href}
@@ -216,7 +216,7 @@ function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: (
       {menuOpen && (
         <nav className="border-t border-foreground/10 bg-background lg:hidden">
           {NAV_LINKS.map((l) => (
-            l.href === "/about" || l.href === "/" ? (
+            ROUTE_LINKS.includes(l.href) ? (
               <Link
                 key={l.label}
                 to={l.href}

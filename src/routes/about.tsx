@@ -247,7 +247,7 @@ function AboutHeader({ menuOpen, onToggle }: { menuOpen: boolean; onToggle: () =
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((item) =>
-            item.href === "/" || item.href === "/about" ? (
+            ROUTE_LINKS.includes(item.href) ? (
               <Link key={item.label} to={item.href} className="text-sm font-bold uppercase text-foreground hover:text-primary">
                 {item.label}
               </Link>
@@ -265,7 +265,7 @@ function AboutHeader({ menuOpen, onToggle }: { menuOpen: boolean; onToggle: () =
       {menuOpen && (
         <nav className="border-t border-border bg-background lg:hidden">
           {NAV_LINKS.map((item) =>
-            item.href === "/" || item.href === "/about" ? (
+            ROUTE_LINKS.includes(item.href) ? (
               <Link key={item.label} to={item.href} onClick={onToggle} className="block border-b border-border px-6 py-4 text-sm font-bold uppercase hover:bg-secondary">
                 {item.label}
               </Link>
