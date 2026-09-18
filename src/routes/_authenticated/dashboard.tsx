@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { Bar, EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
+import { ArrowUpRight, Boxes, CircleDollarSign, Clock3, LifeBuoy, Ship, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -62,28 +64,50 @@ function OverviewPage() {
   const balances = customers.reduce((sum, c) => sum + Number(c.balance), 0);
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="mx-auto max-w-[1500px] space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-display text-2xl sm:text-3xl">STATISTICS PANEL</h1>
-          <p className="text-sm text-muted-foreground">
-            Everything you can see here follows your role permissions.
-          </p>
+          <p className="mb-1 text-xs font-bold uppercase tracking-widest text-primary">Command center</p>
+          <h1 className="text-display text-2xl sm:text-3xl">HELLO, OPERATIONS TEAM</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Here is today’s cargo, customer and revenue picture.</p>
         </div>
+        <Button asChild variant="outline"><Link to="/shipments">Open cargo board <ArrowUpRight /></Link></Button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-        <StatCard label="Active shipments" value={String(shipments.length)} />
+      <section className="relative overflow-hidden rounded-lg bg-sidebar p-6 text-sidebar-foreground sm:p-8">
+        <div className="absolute right-0 top-0 h-full w-1.5 bg-brand-yellow" />
+        <div className="grid gap-6 lg:grid-cols-[1.25fr_.75fr] lg:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-sidebar-foreground/60">Operations pulse</p>
+            <p className="mt-3 text-display text-3xl sm:text-5xl">{shipments.length} ACTIVE CARGO MOVEMENTS</p>
+            <p className="mt-3 max-w-2xl text-sm text-sidebar-foreground/65">Live coordination across vessels, clients, invoices and support requests.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-lg border border-sidebar-border bg-sidebar-accent p-4">
+              <p className="text-xs text-sidebar-foreground/60">Collected</p>
+              <p className="mt-2 text-display text-xl">{formatMoney(collected)}</p>
+            </div>
+            <div className="rounded-lg border border-sidebar-border bg-sidebar-accent p-4">
+              <p className="text-xs text-sidebar-foreground/60">Open requests</p>
+              <p className="mt-2 text-display text-xl">{requests.filter((r) => r.status !== "closed").length}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Active shipments" value={String(shipments.length)} trend="Live" tone="positive" icon={<Ship className="h-4 w-4" />} />
         <StatCard
           label="In transit"
           value={String(shipments.filter((s) => s.status === "in_transit").length)}
+          trend="On water"
+          icon={<Boxes className="h-4 w-4" />}
         />
-        <StatCard label="Customer balances" value={formatMoney(balances)} />
-        <StatCard label="Outstanding" value={formatMoney(outstanding)} tone="negative" />
-        <StatCard label="Collected" value={formatMoney(collected)} />
+        <StatCard label="Customer balances" value={formatMoney(balances)} trend="Accounts" icon={<Users className="h-4 w-4" />} />
+        <StatCard label="Outstanding" value={formatMoney(outstanding)} trend="Attention" tone="negative" icon={<Clock3 className="h-4 w-4" />} />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid gap-4 xl:grid-cols-[1.35fr_.65fr]">
         {has("operations") && (
           <Panel
             title="Cargo tracking"
@@ -98,9 +122,9 @@ function OverviewPage() {
             ) : shipments.length === 0 ? (
               <EmptyState message="No shipments yet." />
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-4">
                 {shipments.slice(0, 4).map((s) => (
-                  <li key={s.id} className="space-y-1.5">
+                  <li key={s.id} className="space-y-2 rounded-lg bg-muted/45 p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-bold">
                         {s.reference} · {s.origin} → {s.destination}
@@ -131,9 +155,9 @@ function OverviewPage() {
             {invoices.length === 0 ? (
               <EmptyState message="No invoices yet." />
             ) : (
-              <ul className="divide-y divide-border">
+              <ul className="space-y-2">
                 {invoices.slice(0, 5).map((inv) => (
-                  <li key={inv.id} className="flex items-center justify-between gap-2 py-2">
+                  <li key={inv.id} className="flex items-center justify-between gap-2 rounded-lg bg-muted/45 p-3">
                     <div>
                       <p className="text-sm font-bold">{inv.invoice_number}</p>
                       <p className="text-xs text-muted-foreground">Due {inv.due_date ?? "—"}</p>
@@ -213,6 +237,24 @@ function OverviewPage() {
             )}
           </Panel>
         )}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Link to="/customers" className="group flex items-center gap-4 rounded-lg border border-border bg-card p-4 transition hover:border-primary/40">
+          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-success-soft text-success-foreground"><Users /></span>
+          <div><p className="font-bold">Customer accounts</p><p className="text-xs text-muted-foreground">Balances and contacts</p></div>
+          <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground transition group-hover:text-primary" />
+        </Link>
+        <Link to="/invoices" className="group flex items-center gap-4 rounded-lg border border-border bg-card p-4 transition hover:border-primary/40">
+          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-info-soft text-primary"><CircleDollarSign /></span>
+          <div><p className="font-bold">Finance desk</p><p className="text-xs text-muted-foreground">Invoices and receipts</p></div>
+          <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground transition group-hover:text-primary" />
+        </Link>
+        <Link to="/support" className="group flex items-center gap-4 rounded-lg border border-border bg-card p-4 transition hover:border-primary/40">
+          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-warning-soft text-warning-foreground"><LifeBuoy /></span>
+          <div><p className="font-bold">Service desk</p><p className="text-xs text-muted-foreground">Requests and quotations</p></div>
+          <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground transition group-hover:text-primary" />
+        </Link>
       </div>
     </div>
   );

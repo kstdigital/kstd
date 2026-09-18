@@ -7,3 +7,4 @@
 - [ ] Replace placeholder support phone/email in src/lib/kst-knowledge.ts with the real ones
 - [x] Build Kingshipping home/landing page in uploaded Avelon-style design (orange industrial, bold type)
 - [x] Build and link the complete King Shipping Trading About page
+- [ ] Refresh the admin dashboard from the supplied reference and verify its menus on desktop and mobile
