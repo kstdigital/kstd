@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Download, FileText, Mail, Plus, Receipt, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useSession } from "@/hooks/use-session";
+import { useRoles, useSession } from "@/hooks/use-session";
 import { buildInvoiceDocument, emailInvoiceDocument } from "@/lib/invoices.functions";
 import { EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
@@ -47,7 +47,8 @@ export const Route = createFileRoute("/_authenticated/invoices")({
 
 function InvoicesPage() {
   const queryClient = useQueryClient();
-  const { has } = useSession();
+  const { user } = useSession();
+  const { has } = useRoles(user?.id);
   const canManage = has("finance");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
