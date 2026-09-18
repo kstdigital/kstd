@@ -144,9 +144,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <div className="min-w-0 flex-1 md:hidden">
             <p className="truncate text-sm font-bold">Operations workspace</p>
           </div>
-          <button type="button" className="hidden items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-xs font-semibold sm:flex">
+          <Button type="button" variant="ghost" className="hidden items-center gap-2 bg-muted/60 px-3 text-xs font-semibold sm:flex">
             KST Main Account <ChevronDown className="h-3.5 w-3.5" />
-          </button>
+          </Button>
           <Button type="button" size="icon" variant="ghost" aria-label="Notifications" className="relative">
             <Bell className="h-4 w-4" />
             <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-brand-yellow" />
