@@ -11,30 +11,48 @@ export function StatCard({
   value,
   trend,
   tone = "default",
+  icon,
 }: {
   label: string;
   value: string;
   trend?: string;
   tone?: "default" | "positive" | "negative";
+  icon?: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <div className="flex items-center gap-2">
+    <div
+      className={cn(
+        "min-h-32 rounded-lg border border-border p-5",
+        tone === "positive"
+          ? "bg-success-soft"
+          : tone === "negative"
+            ? "bg-warning-soft"
+            : "bg-info-soft",
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {label}
         </p>
+        {icon && (
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-card/70 text-primary">
+            {icon}
+          </span>
+        )}
+      </div>
+      <div className="mt-6 flex items-end justify-between gap-2">
+        <p className="text-display text-2xl leading-none sm:text-3xl">{value}</p>
         {trend && (
           <span
             className={cn(
-              "text-xs font-bold",
-              tone === "negative" ? "text-destructive" : "text-primary",
+              "rounded-full bg-card/70 px-2 py-1 text-xs font-bold",
+              tone === "negative" ? "text-warning-foreground" : "text-success-foreground",
             )}
           >
             {trend}
           </span>
         )}
       </div>
-      <p className="mt-2 text-display text-2xl leading-none sm:text-3xl">{value}</p>
     </div>
   );
 }
@@ -51,22 +69,22 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-lg border border-border bg-card", className)}>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-        <h2 className="text-display text-sm sm:text-base">{title.toUpperCase()}</h2>
+    <section className={cn("overflow-hidden rounded-lg border border-border bg-card", className)}>
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 pb-2 pt-5">
+        <h2 className="text-display text-base sm:text-lg">{title.toUpperCase()}</h2>
         {action}
       </header>
-      <div className="p-4">{children}</div>
+      <div className="p-5 pt-3">{children}</div>
     </section>
   );
 }
 
 const TONES: Record<string, string> = {
-  in_transit: "bg-primary/10 text-primary",
-  delivered: "bg-emerald-500/10 text-emerald-700",
-  paid: "bg-emerald-500/10 text-emerald-700",
-  active: "bg-emerald-500/10 text-emerald-700",
-  closed: "bg-emerald-500/10 text-emerald-700",
+  in_transit: "bg-info-soft text-primary",
+  delivered: "bg-success-soft text-success-foreground",
+  paid: "bg-success-soft text-success-foreground",
+  active: "bg-success-soft text-success-foreground",
+  closed: "bg-success-soft text-success-foreground",
   delayed: "bg-destructive/10 text-destructive",
   overdue: "bg-destructive/10 text-destructive",
   high: "bg-destructive/10 text-destructive",
@@ -90,9 +108,9 @@ export function StatusBadge({ value }: { value: string }) {
 
 export function Bar({ percent }: { percent: number }) {
   return (
-    <div className="h-2 w-full min-w-24 rounded bg-muted">
+    <div className="h-1.5 w-full min-w-24 overflow-hidden rounded bg-muted">
       <div
-        className="h-2 rounded bg-primary"
+        className="h-1.5 rounded bg-primary"
         style={{ width: `${Math.max(0, Math.min(100, percent))}%` }}
       />
     </div>
