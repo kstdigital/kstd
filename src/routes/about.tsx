@@ -48,8 +48,11 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/#services" },
   { label: "Network", href: "/#network" },
+  { label: "Request service", href: "/request" },
   { label: "Contact", href: "/#contact" },
 ] as const;
+
+const ROUTE_LINKS = ["/", "/about", "/request"];
 
 const INDUSTRIES = [
   { icon: Anchor, label: "Maritime operations" },
