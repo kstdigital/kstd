@@ -8,6 +8,7 @@
 - [x] Build Kingshipping home/landing page in uploaded Avelon-style design (orange industrial, bold type)
 - [x] Build and link the complete King Shipping Trading About page
 - [x] Refresh the admin dashboard from the supplied reference; keep all module menus visible with role locks
-- [ ] Deferred (user asked to set up later): ZeptoMail sending for invoice reminders, payment receipts and marketing
+- [x] Feature 1: Customer & Balance Management — records, auto-calculated outstanding balance, payments/receipts, due dates, reminder records (send now or schedule) with Zoho/ZeptoMail delivery
+- [ ] Add the ZeptoMail send token so reminders actually leave the building (saved as pending until then)
   - Invoices/receipts from accounts@kingshippingtradings.com, marketing from marketing@kingshippingtradings.com
-  - Staff can send now or schedule; needs the ZeptoMail send token before building
+  - Scheduled reminders dispatch endpoint exists (/api/public/send-due-reminders); schedule it once the token is in
