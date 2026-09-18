@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { Mail, Phone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { SERVICES, fieldLabel, serviceTitle } from "@/lib/service-request-fields";
 
 const STATUSES = ["open", "in_progress", "waiting_customer", "closed"];
 const PRIORITIES = ["low", "normal", "high", "urgent"];
@@ -40,9 +42,11 @@ export const Route = createFileRoute("/_authenticated/support")({
 
 function SupportPage() {
   const queryClient = useQueryClient();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [serviceFilter, setServiceFilter] = useState("all");
   const [form, setForm] = useState({
-    request_number: "",
     customer_id: "",
+    service_type: "general",
     subject: "",
     description: "",
     priority: "normal",
@@ -75,19 +79,20 @@ function SupportPage() {
   const createRequest = useMutation({
     mutationFn: async () => {
       const { error } = await supabase.from("service_requests").insert({
-        request_number: form.request_number.trim().toUpperCase(),
         customer_id: form.customer_id || null,
+        service_type: form.service_type,
         subject: form.subject.trim(),
         description: form.description.trim() || null,
         priority: form.priority,
+        source: "staff",
       });
       if (error) throw error;
     },
     onSuccess: () => {
       toast.success("Request logged");
       setForm({
-        request_number: "",
         customer_id: "",
+        service_type: "general",
         subject: "",
         description: "",
         priority: "normal",
@@ -110,24 +115,27 @@ function SupportPage() {
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const visible =
+    serviceFilter === "all"
+      ? requests
+      : requests.filter((r) => r.service_type === serviceFilter);
+
   return (
     <div className="space-y-5">
       <div>
         <h1 className="text-display text-2xl sm:text-3xl">SUPPORT, REQUESTS &amp; QUOTES</h1>
         <p className="text-sm text-muted-foreground">
-          Every customer request — including the ones King Assist escalates from the website chat.
+          Every customer request — website service requests, quotes and the ones King Assist
+          escalates from chat.
         </p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="All requests" value={String(requests.length)} />
+        <StatCard label="Open" value={String(requests.filter((r) => r.status === "open").length)} />
         <StatCard
-          label="Open"
-          value={String(requests.filter((r) => r.status === "open").length)}
-        />
-        <StatCard
-          label="In progress"
-          value={String(requests.filter((r) => r.status === "in_progress").length)}
+          label="From website"
+          value={String(requests.filter((r) => r.source === "website").length)}
         />
         <StatCard
           label="High / urgent"
@@ -138,82 +146,186 @@ function SupportPage() {
         />
       </div>
 
-      <Panel title="Request queue">
+      <Panel
+        title="Request queue"
+        description="Requests sent from the website arrive here with every answer the customer gave."
+        action={
+          <Select value={serviceFilter} onValueChange={setServiceFilter}>
+            <SelectTrigger className="h-9 w-56">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All services</SelectItem>
+              {SERVICES.map((s) => (
+                <SelectItem key={s.id} value={s.id}>
+                  {s.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        }
+      >
         {isLoading ? (
           <EmptyState message="Loading requests…" />
-        ) : requests.length === 0 ? (
-          <EmptyState message="No service requests yet." />
+        ) : visible.length === 0 ? (
+          <EmptyState message="No service requests here yet." />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-sm">
+            <table className="w-full min-w-[920px] text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                   <th className="pb-2 pr-3">Request</th>
-                  <th className="pb-2 pr-3">Client</th>
+                  <th className="pb-2 pr-3">Service</th>
+                  <th className="pb-2 pr-3">From</th>
                   <th className="pb-2 pr-3">Subject</th>
                   <th className="pb-2 pr-3">Priority</th>
                   <th className="pb-2 pr-3">Status</th>
+                  <th className="pb-2" />
                 </tr>
               </thead>
               <tbody>
-                {requests.map((r) => (
-                  <tr key={r.id} className="border-b border-border/60 align-top">
-                    <td className="py-3 pr-3 font-bold">{r.request_number}</td>
-                    <td className="py-3 pr-3">{r.customers?.company_name ?? "—"}</td>
-                    <td className="py-3 pr-3">
-                      {r.subject}
-                      {r.description && (
-                        <span className="block max-w-sm text-xs text-muted-foreground">
-                          {r.description}
-                        </span>
+                {visible.map((r) => {
+                  const details = (r.details ?? {}) as Record<string, string>;
+                  const detailEntries = Object.entries(details);
+                  return (
+                    <Fragment key={r.id}>
+                      <tr className="border-b border-border/60 align-top">
+                        <td className="py-3 pr-3 font-bold">
+                          {r.request_number}
+                          <span className="block text-xs font-normal text-muted-foreground">
+                            {new Date(r.created_at).toLocaleDateString()}
+                          </span>
+                        </td>
+                        <td className="py-3 pr-3">
+                          {serviceTitle(r.service_type)}
+                          <span className="block text-xs text-muted-foreground">
+                            {r.source === "website" ? "Website form" : "Logged by staff"}
+                          </span>
+                        </td>
+                        <td className="py-3 pr-3">
+                          {r.customers?.company_name ?? r.contact_company ?? "—"}
+                          {r.contact_name && (
+                            <span className="block text-xs text-muted-foreground">
+                              {r.contact_name}
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 pr-3 max-w-xs">{r.subject}</td>
+                        <td className="py-3 pr-3">
+                          <Select
+                            value={r.priority}
+                            onValueChange={(priority) => patchRequest.mutate({ id: r.id, priority })}
+                          >
+                            <SelectTrigger className="h-8 w-28">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {PRIORITIES.map((p) => (
+                                <SelectItem key={p} value={p}>
+                                  {p}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </td>
+                        <td className="py-3 pr-3">
+                          <Select
+                            value={r.status}
+                            onValueChange={(status) => patchRequest.mutate({ id: r.id, status })}
+                          >
+                            <SelectTrigger className="h-8 w-40">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {STATUSES.map((s) => (
+                                <SelectItem key={s} value={s}>
+                                  {s.replace(/_/g, " ")}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <div className="mt-1">
+                            <StatusBadge value={r.status} />
+                          </div>
+                        </td>
+                        <td className="py-3">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setOpenId(openId === r.id ? null : r.id)}
+                          >
+                            {openId === r.id ? "Hide" : "Open"}
+                          </Button>
+                        </td>
+                      </tr>
+                      {openId === r.id && (
+                        <tr className="border-b border-border/60 bg-muted/40">
+                          <td colSpan={7} className="px-3 py-4">
+                            <div className="grid gap-5 lg:grid-cols-3">
+                              <div>
+                                <p className="text-xs font-bold uppercase text-muted-foreground">
+                                  Contact
+                                </p>
+                                <p className="mt-1 font-semibold">{r.contact_name ?? "—"}</p>
+                                {r.contact_company && (
+                                  <p className="text-sm text-muted-foreground">
+                                    {r.contact_company}
+                                  </p>
+                                )}
+                                {r.contact_email && (
+                                  <a
+                                    href={`mailto:${r.contact_email}`}
+                                    className="mt-2 flex items-center gap-2 text-sm text-primary hover:underline"
+                                  >
+                                    <Mail className="size-3.5" /> {r.contact_email}
+                                  </a>
+                                )}
+                                {r.contact_phone && (
+                                  <a
+                                    href={`tel:${r.contact_phone}`}
+                                    className="flex items-center gap-2 text-sm text-primary hover:underline"
+                                  >
+                                    <Phone className="size-3.5" /> {r.contact_phone}
+                                  </a>
+                                )}
+                              </div>
+                              <div className="lg:col-span-2">
+                                <p className="text-xs font-bold uppercase text-muted-foreground">
+                                  {serviceTitle(r.service_type)} details
+                                </p>
+                                {detailEntries.length === 0 ? (
+                                  <p className="mt-2 whitespace-pre-line text-sm">
+                                    {r.description ?? "No further details provided."}
+                                  </p>
+                                ) : (
+                                  <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+                                    {detailEntries.map(([key, value]) => (
+                                      <div key={key} className="border border-border bg-card p-3">
+                                        <dt className="text-xs uppercase text-muted-foreground">
+                                          {fieldLabel(r.service_type, key)}
+                                        </dt>
+                                        <dd className="text-sm font-medium whitespace-pre-line">
+                                          {value}
+                                        </dd>
+                                      </div>
+                                    ))}
+                                  </dl>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
                       )}
-                    </td>
-                    <td className="py-3 pr-3">
-                      <Select
-                        value={r.priority}
-                        onValueChange={(priority) => patchRequest.mutate({ id: r.id, priority })}
-                      >
-                        <SelectTrigger className="h-8 w-28">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {PRIORITIES.map((p) => (
-                            <SelectItem key={p} value={p}>
-                              {p}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </td>
-                    <td className="py-3 pr-3">
-                      <Select
-                        value={r.status}
-                        onValueChange={(status) => patchRequest.mutate({ id: r.id, status })}
-                      >
-                        <SelectTrigger className="h-8 w-40">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {STATUSES.map((s) => (
-                            <SelectItem key={s} value={s}>
-                              {s.replace(/_/g, " ")}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <div className="mt-1">
-                        <StatusBadge value={r.status} />
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         )}
       </Panel>
 
-      <Panel title="Log a request or quote">
+      <Panel title="Log a request or quote" description="Reference numbers are generated for you.">
         <form
           className="grid gap-3 sm:grid-cols-2"
           onSubmit={(e) => {
@@ -222,14 +334,22 @@ function SupportPage() {
           }}
         >
           <div className="space-y-1.5">
-            <Label htmlFor="rnumber">Request number</Label>
-            <Input
-              id="rnumber"
-              value={form.request_number}
-              onChange={(e) => setForm({ ...form, request_number: e.target.value })}
-              placeholder="REQ-1093"
-              required
-            />
+            <Label>Service</Label>
+            <Select
+              value={form.service_type}
+              onValueChange={(service_type) => setForm({ ...form, service_type })}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {SERVICES.map((s) => (
+                  <SelectItem key={s.id} value={s.id}>
+                    {s.title}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div className="space-y-1.5">
             <Label>Client</Label>
@@ -255,6 +375,7 @@ function SupportPage() {
               id="subject"
               value={form.subject}
               onChange={(e) => setForm({ ...form, subject: e.target.value })}
+              maxLength={200}
               required
             />
           </div>
@@ -283,6 +404,7 @@ function SupportPage() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               rows={3}
+              maxLength={2000}
             />
           </div>
           <div className="sm:col-span-2">

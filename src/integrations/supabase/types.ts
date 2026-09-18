@@ -468,36 +468,57 @@ export type Database = {
       service_requests: {
         Row: {
           assigned_to: string | null
+          contact_company: string | null
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
           created_at: string
           customer_id: string | null
           description: string | null
+          details: Json
           id: string
           priority: string
           request_number: string
+          service_type: string
+          source: string
           status: string
           subject: string
           updated_at: string
         }
         Insert: {
           assigned_to?: string | null
+          contact_company?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
           created_at?: string
           customer_id?: string | null
           description?: string | null
+          details?: Json
           id?: string
           priority?: string
-          request_number: string
+          request_number?: string
+          service_type?: string
+          source?: string
           status?: string
           subject: string
           updated_at?: string
         }
         Update: {
           assigned_to?: string | null
+          contact_company?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
           created_at?: string
           customer_id?: string | null
           description?: string | null
+          details?: Json
           id?: string
           priority?: string
           request_number?: string
+          service_type?: string
+          source?: string
           status?: string
           subject?: string
           updated_at?: string
