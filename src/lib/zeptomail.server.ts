@@ -12,7 +12,7 @@ export type ZeptoResult =
 
 export async function sendZeptoMail(input: {
   to: string;
-  toName?: string;
+  toName?: string | undefined;
   subject: string;
   html: string;
   sender?: keyof typeof SENDERS;
