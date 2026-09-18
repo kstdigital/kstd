@@ -1,4 +1,6 @@
-- [ ] Build role-aware logistics command center and corporate entry
+- [x] Build role-aware logistics command center and corporate entry
+  - [x] Admin dashboard: overview, shipments/tracking, customers & balances, invoices & payments, support/requests/quotes, client onboarding, staff & roles
+
 - [x] Add Cloud-backed accounts, roles, core records, and chat history
   - [x] Database schema, role rules, grants, tracking lookup, seed data applied (2026-09-18; re-applied to the new backend the same day)
 - [x] Add AI support chat surface and validate mobile layout (King Assist widget, knowledge base, tracking + escalation tools)

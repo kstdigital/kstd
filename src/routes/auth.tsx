@@ -1,0 +1,207 @@
+import { useEffect, useState } from "react";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import kingLogo from "@/assets/king-logo.png.asset.json";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title: "Staff Sign In — King Shipping Trading Workspace" },
+      {
+        name: "description",
+        content:
+          "Sign in to the King Shipping Trading staff workspace for shipments, tracking, customers, invoices and support.",
+      },
+      { property: "og:title", content: "Staff Sign In — King Shipping Trading" },
+      {
+        property: "og:description",
+        content: "Secure access to the King Shipping Trading operations workspace.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: AuthPage,
+});
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sentConfirmation, setSentConfirmation] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void navigate({ to: "/dashboard", replace: true });
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
+        void navigate({ to: "/dashboard", replace: true });
+      }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [navigate]);
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin + "/auth",
+            data: { full_name: fullName },
+          },
+        });
+        if (error) throw error;
+        if (!data.session) {
+          setSentConfirmation(true);
+          toast.success("Account created. Check your email to confirm it.");
+          return;
+        }
+        await afterSignIn(fullName);
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await afterSignIn();
+      }
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Sign in failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:flex">
+        <Link to="/" className="flex items-center gap-3">
+          <img
+            src={kingLogo.url}
+            alt="King Shipping Trading"
+            className="h-11 w-11 bg-white/95 object-contain p-1"
+          />
+          <span className="text-display text-lg">KING SHIPPING TRADING</span>
+        </Link>
+        <div>
+          <h1 className="text-display text-4xl leading-tight">STAFF OPERATIONS WORKSPACE</h1>
+          <p className="mt-4 max-w-md text-sm text-primary-foreground/80">
+            Shipments and live tracking, customer balances, invoices and receipts, service requests,
+            client onboarding progress and staff access — one command centre.
+          </p>
+        </div>
+        <p className="text-xs uppercase tracking-widest text-primary-foreground/60">
+          Lagos · West Africa · Global network
+        </p>
+      </div>
+
+      <div className="flex items-center justify-center bg-muted/40 p-6">
+        <div className="w-full max-w-sm border border-border bg-card p-8">
+          <img
+            src={kingLogo.url}
+            alt="King Shipping Trading"
+            className="mb-4 h-10 w-10 object-contain lg:hidden"
+          />
+          <h2 className="text-display text-2xl">
+            {mode === "signin" ? "STAFF SIGN IN" : "CREATE STAFF ACCOUNT"}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {mode === "signin"
+              ? "Use your work email and password."
+              : "The first account created becomes Super Admin."}
+          </p>
+
+          {sentConfirmation ? (
+            <p className="mt-6 border border-primary/30 bg-primary/5 p-4 text-sm">
+              We sent a confirmation link to <strong>{email}</strong>. Click it, then sign in.
+            </p>
+          ) : (
+            <form className="mt-6 space-y-4" onSubmit={submit}>
+              {mode === "signup" && (
+                <div className="space-y-1.5">
+                  <Label htmlFor="fullName">Full name</Label>
+                  <Input
+                    id="fullName"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                  />
+                </div>
+              )}
+              <div className="space-y-1.5">
+                <Label htmlFor="email">Work email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+              <Button type="submit" className="w-full" disabled={busy}>
+                {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
+              </Button>
+            </form>
+          )}
+
+          <button
+            type="button"
+            className="mt-5 text-sm font-semibold text-primary hover:underline"
+            onClick={() => {
+              setMode(mode === "signin" ? "signup" : "signin");
+              setSentConfirmation(false);
+            }}
+          >
+            {mode === "signin"
+              ? "No account yet? Create one"
+              : "Already have an account? Sign in"}
+          </button>
+
+          <Link
+            to="/"
+            className="mt-6 block text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground"
+          >
+            ← Back to website
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function afterSignIn(fullName?: string) {
+  const { data } = await supabase.auth.getUser();
+  const user = data.user;
+  if (!user) return;
+  await supabase.from("profiles").upsert(
+    {
+      id: user.id,
+      full_name: fullName || (user.user_metadata["full_name"] as string) || user.email || "",
+    },
+    { onConflict: "id" },
+  );
+  await supabase.rpc("bootstrap_first_admin", { p_user_id: user.id });
+}
