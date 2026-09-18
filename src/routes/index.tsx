@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import heroPort from "@/assets/hero-port.jpg";
+import kingLogo from "@/assets/king-logo.png.asset.json";
 import {
   Anchor,
   Truck,
