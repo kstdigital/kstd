@@ -1,0 +1,117 @@
+import {
+  createLovableAiGatewayRunIdFetch,
+  getLovableAiGatewayResponseHeaders,
+  getLovableAiGatewayRunId,
+  withLovableAiGatewayRunIdHeader,
+} from "@/lib/ai-gateway.server";
+import { CONTACT, SUPPORT_SYSTEM_PROMPT } from "@/lib/kst-knowledge";
+import { createOpenAI } from "@ai-sdk/openai";
+import { createFileRoute } from "@tanstack/react-router";
+import { convertToModelMessages, streamText, stepCountIs, tool, type UIMessage } from "ai";
+import { z } from "zod";
+
+type ChatRequestBody = { messages?: unknown };
+
+async function lookupShipment(reference: string) {
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) return { found: false as const, error: "Tracking service unavailable." };
+
+  const response = await fetch(`${url}/rest/v1/rpc/track_shipment`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: key },
+    body: JSON.stringify({ p_tracking: reference }),
+  });
+  if (!response.ok) {
+    return { found: false as const, error: `Tracking lookup failed (${response.status}).` };
+  }
+  const rows = (await response.json()) as unknown;
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) return { found: false as const, error: "No shipment found for that reference." };
+  return { found: true as const, shipment: row };
+}
+
+export const Route = createFileRoute("/api/chat")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        const { messages } = (await request.json()) as ChatRequestBody;
+        if (!Array.isArray(messages)) {
+          return new Response("Messages are required", { status: 400 });
+        }
+
+        const key = process.env["LOVABLE_API_KEY"];
+        if (!key) {
+          return new Response("Missing LOVABLE_API_KEY", { status: 500 });
+        }
+
+        const initialRunId = getLovableAiGatewayRunId(request);
+        const runIdFetch = createLovableAiGatewayRunIdFetch(initialRunId);
+        const lovable = createOpenAI({
+          baseURL: "https://ai.gateway.lovable.dev/v1",
+          apiKey: key,
+          headers: { "Lovable-API-Key": key, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+          fetch: runIdFetch.fetch,
+        });
+
+        const result = streamText({
+          model: lovable.responses("openai/gpt-6-astra"),
+          system: SUPPORT_SYSTEM_PROMPT,
+          messages: await convertToModelMessages(messages as UIMessage[]),
+          stopWhen: stepCountIs(12),
+          tools: {
+            trackShipment: tool({
+              description:
+                "Look up a live shipment by its King Shipping reference, e.g. MS-4471. Returns status, route, vessel, progress and latest update.",
+              inputSchema: z.object({
+                reference: z.string().describe("The shipment reference the customer gave"),
+              }),
+              execute: async ({ reference }) => lookupShipment(reference.trim()),
+            }),
+            escalateToHuman: tool({
+              description:
+                "Hand the conversation to the King Shipping team. Call this when the customer needs a human, or the matter involves money, claims, damage, compliance or an urgent live shipment problem.",
+              inputSchema: z.object({
+                reason: z.string().describe("Why a human is needed"),
+                summary: z.string().describe("Short summary of the customer's issue"),
+                team: z
+                  .enum(["operations", "finance", "customer_service"])
+                  .describe("Which team should follow up"),
+                contactDetail: z
+                  .string()
+                  .nullable()
+                  .describe("Customer phone or email if they gave one, else null"),
+              }),
+              execute: async ({ team }) => ({
+                escalated: true,
+                team,
+                phone: CONTACT.phone,
+                email: CONTACT.email,
+                hours: CONTACT.hours,
+              }),
+            }),
+          },
+          providerOptions: {
+            openai: {
+              store: false,
+              include: ["reasoning.encrypted_content"],
+              forceReasoning: true,
+              reasoningEffort: "low",
+              reasoningSummary: "auto",
+            },
+          },
+        });
+
+        return withLovableAiGatewayRunIdHeader(
+          result.toUIMessageStreamResponse({
+            originalMessages: messages as UIMessage[],
+            headers: getLovableAiGatewayResponseHeaders(undefined, {
+              ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
+            }),
+          }),
+          runIdFetch,
+        );
+      },
+    },
+  },
+});
