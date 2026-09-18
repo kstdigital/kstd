@@ -90,6 +90,7 @@ const TONES: Record<string, string> = {
   paid: "bg-success-soft text-success-foreground",
   active: "bg-success-soft text-success-foreground",
   closed: "bg-success-soft text-success-foreground",
+  partially_paid: "bg-warning-soft text-warning-foreground",
   delayed: "bg-destructive/10 text-destructive",
   overdue: "bg-destructive/10 text-destructive",
   high: "bg-destructive/10 text-destructive",
