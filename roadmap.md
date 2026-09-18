@@ -1,0 +1,3 @@
+- [ ] Build role-aware logistics command center and corporate entry
+- [ ] Add Cloud-backed accounts, roles, core records, and chat history
+- [ ] Add AI support chat surface and validate mobile layout
