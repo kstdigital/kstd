@@ -173,14 +173,15 @@ export async function buildInvoicePdf(data: InvoiceDocumentData): Promise<Uint8A
   y -= 6;
   for (const [label, value, strong] of totals) {
     if (strong) {
+      y -= 10;
       page.drawRectangle({ x: right - 240, y: y - 7, width: 240, height: 24, color: NAVY });
       text(label, right - 230, y, { size: 10, font: bold, color: rgb(1, 1, 1) });
       text(value, right - 10, y, { size: 11, font: bold, color: rgb(0.99, 0.79, 0.22), align: "right" });
-      y -= 30;
+      y -= 34;
     } else {
       text(label, right - 230, y, { size: 10, color: MUTED });
       text(value, right - 10, y, { size: 10, font: bold, align: "right" });
-      y -= 16;
+      y -= 17;
     }
   }
 
