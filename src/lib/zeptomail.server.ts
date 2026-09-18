@@ -1,0 +1,89 @@
+// ZeptoMail (Zoho) transactional sending. Server-only.
+const ZEPTOMAIL_API = "https://api.zeptomail.com/v1.1/email";
+
+export const SENDERS = {
+  accounts: { address: "accounts@kingshippingtradings.com", name: "King Shipping Trading Accounts" },
+  marketing: { address: "marketing@kingshippingtradings.com", name: "King Shipping Trading" },
+} as const;
+
+export type ZeptoResult =
+  | { sent: true; messageId: string | null }
+  | { sent: false; reason: "missing_token" | "provider_error"; error: string };
+
+export async function sendZeptoMail(input: {
+  to: string;
+  toName?: string;
+  subject: string;
+  html: string;
+  sender?: keyof typeof SENDERS;
+}): Promise<ZeptoResult> {
+  const token = process.env["ZEPTOMAIL_TOKEN"];
+  if (!token) {
+    return {
+      sent: false,
+      reason: "missing_token",
+      error: "ZeptoMail is not connected yet — the reminder was saved but not emailed.",
+    };
+  }
+
+  const from = SENDERS[input.sender ?? "accounts"];
+  const authorization = token.trim().toLowerCase().startsWith("zoho-enczapikey")
+    ? token.trim()
+    : `Zoho-enczapikey ${token.trim()}`;
+
+  let response: Response;
+  try {
+    response = await fetch(ZEPTOMAIL_API, {
+      method: "POST",
+      headers: {
+        Authorization: authorization,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        from: { address: from.address, name: from.name },
+        to: [{ email_address: { address: input.to, name: input.toName ?? input.to } }],
+        subject: input.subject,
+        htmlbody: input.html,
+      }),
+    });
+  } catch (error) {
+    return { sent: false, reason: "provider_error", error: (error as Error).message };
+  }
+
+  const text = await response.text();
+  if (!response.ok) {
+    console.error(`ZeptoMail send failed [${response.status}]: ${text}`);
+    return { sent: false, reason: "provider_error", error: `[${response.status}] ${text}` };
+  }
+
+  let messageId: string | null = null;
+  try {
+    messageId = (JSON.parse(text) as { request_id?: string }).request_id ?? null;
+  } catch {
+    messageId = null;
+  }
+  return { sent: true, messageId };
+}
+
+export function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function reminderHtml(body: string) {
+  const paragraphs = body
+    .split(/\n{2,}/)
+    .map((block) => `<p style="margin:0 0 14px;line-height:1.6">${escapeHtml(block).replace(/\n/g, "<br />")}</p>`)
+    .join("");
+
+  return `<!doctype html><html><body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
+<div style="max-width:600px;margin:0 auto;padding:24px">
+<div style="background:#12224a;color:#ffffff;padding:18px 20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">King Shipping Trading &amp; Marine Services</div>
+<div style="border:1px solid #e3e7ef;border-top:none;padding:22px 20px;font-size:15px">${paragraphs}</div>
+<p style="color:#7a8395;font-size:12px;margin-top:16px">King Shipping Trading &amp; Marine Services · Lagos, Nigeria</p>
+</div></body></html>`;
+}
