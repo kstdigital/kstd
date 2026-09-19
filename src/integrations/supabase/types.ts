@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          created_at: string
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        Insert: {
+          created_at?: string
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Update: {
+          created_at?: string
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           created_at: string
@@ -548,6 +572,10 @@ export type Database = {
           customer_id: string | null
           description: string | null
           details: Json
+          follow_up_at: string | null
+          follow_up_due: string | null
+          follow_up_note: string | null
+          follow_up_stage: string
           id: string
           priority: string
           request_number: string
@@ -567,6 +595,10 @@ export type Database = {
           customer_id?: string | null
           description?: string | null
           details?: Json
+          follow_up_at?: string | null
+          follow_up_due?: string | null
+          follow_up_note?: string | null
+          follow_up_stage?: string
           id?: string
           priority?: string
           request_number?: string
@@ -586,6 +618,10 @@ export type Database = {
           customer_id?: string | null
           description?: string | null
           details?: Json
+          follow_up_at?: string | null
+          follow_up_due?: string | null
+          follow_up_note?: string | null
+          follow_up_stage?: string
           id?: string
           priority?: string
           request_number?: string
