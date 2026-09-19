@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Megaphone, MailCheck, Users, AlertTriangle, Trash2 } from "lucide-react";
+import { Megaphone, MailCheck, Users, AlertTriangle, Trash2, Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
@@ -315,6 +315,26 @@ type SavedContact = {
   company: string | null;
 };
 
+type ParsedContact = { email: string; name: string | null; company: string | null };
+
+function parseContactLines(text: string): ParsedContact[] {
+  const seen = new Set<string>();
+  const out: ParsedContact[] = [];
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const parts = line.split(/[,;\t]/).map((p) => p.trim());
+    const emailIdx = parts.findIndex((p) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
+    if (emailIdx === -1) continue;
+    const email = (parts[emailIdx] ?? "").toLowerCase();
+    if (seen.has(email)) continue;
+    seen.add(email);
+    const others = parts.filter((_, i) => i !== emailIdx).filter(Boolean);
+    out.push({ email, name: others[0] ?? null, company: others[1] ?? null });
+  }
+  return out;
+}
+
 function BroadcastPanel() {
   const queryClient = useQueryClient();
   const sendBroadcast = useServerFn(sendMarketingBroadcast);
@@ -322,6 +342,7 @@ function BroadcastPanel() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
+  const [bulkText, setBulkText] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
@@ -354,6 +375,23 @@ function BroadcastPanel() {
       setEmail("");
       setName("");
       setCompany("");
+      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const saveBulk = useMutation({
+    mutationFn: async (rows: ParsedContact[]) => {
+      if (rows.length === 0) throw new Error("No valid email addresses found.");
+      const { error } = await supabase
+        .from("marketing_contacts")
+        .upsert(rows, { onConflict: "email", ignoreDuplicates: true });
+      if (error) throw new Error(error.message);
+      return rows.length;
+    },
+    onSuccess: (count) => {
+      toast.success(`${count} email address${count === 1 ? "" : "es"} saved.`);
+      setBulkText("");
       void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -432,6 +470,46 @@ function BroadcastPanel() {
               </Button>
             </div>
           </form>
+
+          <div className="space-y-2 rounded-lg border border-dashed border-border p-4">
+            <Label htmlFor="bc-bulk">Upload many at once</Label>
+            <Textarea
+              id="bc-bulk"
+              rows={4}
+              value={bulkText}
+              onChange={(e) => setBulkText(e.target.value)}
+              placeholder={"Paste one per line: email, name, company\njane@acme.com, Jane Doe, Acme Ltd"}
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={saveBulk.isPending || !bulkText.trim()}
+                onClick={() => saveBulk.mutate(parseContactLines(bulkText))}
+              >
+                {saveBulk.isPending ? "Saving…" : "Save pasted list"}
+              </Button>
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-primary">
+                <Upload className="h-4 w-4" />
+                Upload CSV file
+                <input
+                  type="file"
+                  accept=".csv,.txt,text/csv,text/plain"
+                  className="sr-only"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (!file) return;
+                    const text = await file.text();
+                    saveBulk.mutate(parseContactLines(text));
+                  }}
+                />
+              </label>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              One address per line or CSV rows like "email, name, company". Duplicates are skipped.
+            </p>
+          </div>
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
