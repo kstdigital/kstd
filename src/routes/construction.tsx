@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePageLayout } from "@/components/site/service-page";
-import road from "@/assets/site/c-road.jpg.asset.json";
-import warehouse from "@/assets/site/l-warehouse.jpg.asset.json";
-import freight from "@/assets/site/l-freight.jpg.asset.json";
 import about4 from "@/assets/site/about4.jpg.asset.json";
+import hero from "@/assets/site/hero.jpg.asset.json";
 
 export const Route = createFileRoute("/construction")({
   head: () => ({
@@ -32,20 +30,14 @@ const FEATURED = [
   {
     title: "Road Construction",
     blurb: "Durable and expertly engineered roadways for urban and rural infrastructure.",
-    image: road.url,
-    alt: "Newly constructed road under heavy transport use",
   },
   {
     title: "Culvert Installation",
     blurb: "Professional culvert construction for effective water drainage and flood control.",
-    image: warehouse.url,
-    alt: "Construction materials and drainage works on site",
   },
   {
     title: "School Maintenance & Renovation",
     blurb: "Restoring and upgrading educational facilities to create safer learning environments.",
-    image: freight.url,
-    alt: "Renovation and facility upgrade works in progress",
   },
 ] as const;
 
@@ -89,8 +81,8 @@ function ConstructionPage() {
         "Our construction division delivers road and bridge construction, culvert installation, school and hospital projects, residential housing and real estate development for communities, private clients and government contracts.",
         "From land development to property construction, and from new build to ongoing maintenance of roads, buildings and public utilities, every project is executed with precision, safety and efficiency.",
       ]}
-      statementImage={road.url}
-      statementAlt="Completed road infrastructure project"
+      statementImage={hero.url}
+      statementAlt="King Shipping Trading project and transport operations"
       capabilitiesLabel="Construction services"
       featured={FEATURED}
       services={SERVICES}
