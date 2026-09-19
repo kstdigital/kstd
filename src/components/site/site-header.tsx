@@ -68,7 +68,7 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
       </div>
 
       <div className="border-b border-border">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 md:px-6 lg:grid-cols-[auto_1fr_auto] lg:px-10">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-4 md:px-6 lg:px-10">
           <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="King Shipping Trading — home">
             <img
               src={kingLogo.url}
@@ -77,25 +77,12 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
               width={96}
               height={96}
             />
-            <span className="min-w-0 font-display text-[0.95rem] uppercase leading-[1.05] tracking-tight text-foreground sm:text-lg">
+            <span className="min-w-0 font-display text-[0.95rem] uppercase leading-[1.05] tracking-tight text-foreground sm:text-lg lg:text-xl">
               King Shipping
               <br className="hidden sm:block" /> Trading
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden min-w-0 items-center justify-center gap-4 px-2 lg:flex xl:gap-7">
-            {NAV_LINKS.map((item) =>
-              isRouteLink(item.href) ? (
-                <Link key={item.label} to={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              ) : (
-                <a key={item.label} href={item.href} className={linkClass}>
-                  {item.label}
-                </a>
-              ),
-            )}
-          </nav>
 
           <div className="flex items-center justify-end gap-3">
             <a
