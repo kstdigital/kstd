@@ -20,6 +20,19 @@ import { SERVICES, fieldLabel, serviceTitle } from "@/lib/service-request-fields
 
 const STATUSES = ["open", "in_progress", "waiting_customer", "closed"];
 const PRIORITIES = ["low", "normal", "high", "urgent"];
+const FOLLOW_UP_STAGES = [
+  { id: "new", label: "Not followed up yet" },
+  { id: "contacted", label: "Client contacted" },
+  { id: "quote_sent", label: "Quote sent" },
+  { id: "awaiting_documents", label: "Waiting on documents" },
+  { id: "booked", label: "Booked / in progress" },
+  { id: "resolved", label: "Resolved" },
+  { id: "lost", label: "Closed — no longer proceeding" },
+];
+
+function stageLabel(id: string) {
+  return FOLLOW_UP_STAGES.find((s) => s.id === id)?.label ?? id.replace(/_/g, " ");
+}
 
 export const Route = createFileRoute("/_authenticated/support")({
   head: () => ({
