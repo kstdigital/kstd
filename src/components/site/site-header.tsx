@@ -35,7 +35,7 @@ function isRouteLink(href: string): href is RouteLink {
 }
 
 const linkClass =
-  "whitespace-nowrap text-[0.7rem] font-semibold xl:text-[0.8rem] uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+  "whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,8 +68,8 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
       </div>
 
       <div className="border-b border-border">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-4 md:px-6 lg:px-10">
-          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="King Shipping Trading — home">
+        <div className="mx-auto flex max-w-[1400px] items-center gap-6 px-4 py-3 md:px-6 lg:gap-8 lg:px-10">
+          <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="King Shipping Trading — home">
             <img
               src={kingLogo.url}
               alt="King Shipping Trading logo"
@@ -83,18 +83,34 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
             </span>
           </Link>
 
+          <nav
+            aria-label="Main"
+            className="hidden min-w-0 flex-1 items-center justify-end gap-4 lg:flex xl:gap-7"
+          >
+            {NAV_LINKS.map((item) =>
+              isRouteLink(item.href) ? (
+                <Link key={item.label} to={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={item.href} className={linkClass}>
+                  {item.label}
+                </a>
+              ),
+            )}
+          </nav>
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-3 lg:ml-0">
             <a
               href={trackHref}
-              className="hidden items-center gap-2 border border-foreground/20 px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+              className="hidden items-center gap-2 border border-foreground/20 px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary xl:inline-flex"
             >
               <Search className="h-4 w-4" aria-hidden />
               Track &amp; Trace
             </a>
             <Link
               to="/request"
-              className="hidden items-center gap-2 bg-primary px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 md:inline-flex"
+              className="hidden items-center gap-2 bg-primary px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 md:inline-flex"
             >
               Get a quote
             </Link>
@@ -110,26 +126,6 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
           </div>
         </div>
       </div>
-
-      <div className="hidden border-b border-border lg:block">
-        <nav
-          aria-label="Main"
-          className="mx-auto flex max-w-[1400px] items-center gap-8 px-4 py-3 md:px-6 lg:px-10"
-        >
-          {NAV_LINKS.map((item) =>
-            isRouteLink(item.href) ? (
-              <Link key={item.label} to={item.href} className={linkClass}>
-                {item.label}
-              </Link>
-            ) : (
-              <a key={item.label} href={item.href} className={linkClass}>
-                {item.label}
-              </a>
-            ),
-          )}
-        </nav>
-      </div>
-
 
       {menuOpen && (
         <nav aria-label="Mobile" className="border-b border-border bg-background lg:hidden">
