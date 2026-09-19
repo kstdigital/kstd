@@ -10,7 +10,15 @@ import {
 import type { AppRole } from "@/hooks/use-session";
 
 export type NavItem = {
-  to: "/dashboard" | "/shipments" | "/customers" | "/invoices" | "/support" | "/onboarding" | "/staff";
+  to:
+    | "/dashboard"
+    | "/shipments"
+    | "/customers"
+    | "/invoices"
+    | "/support"
+    | "/onboarding"
+    | "/marketing"
+    | "/staff";
   label: string;
   hint: string;
   icon: typeof Ship;
