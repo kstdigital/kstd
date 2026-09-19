@@ -1,48 +1,47 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import heroPort from "@/assets/hero-port.jpg";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import heroImage from "@/assets/site/m-stevedores.jpg.asset.json";
+import aboutImage from "@/assets/site/l-freight.jpg.asset.json";
+import aboutImageWide from "@/assets/site/about4.jpg.asset.json";
+import process1 from "@/assets/site/process-1.jpg.asset.json";
+import process2 from "@/assets/site/process-2.jpg.asset.json";
+import process3 from "@/assets/site/process-3.jpg.asset.json";
+import faqImage from "@/assets/site/l-warehouse.jpg.asset.json";
+import maritimeImage from "@/assets/site/about.jpg.asset.json";
+import logisticsImage from "@/assets/site/c-road.jpg.asset.json";
+import oilImage from "@/assets/site/m-underwater.jpg.asset.json";
+import constructionImage from "@/assets/site/m-husbandry.jpg.asset.json";
 import {
-  Anchor,
-  Truck,
-  Flame,
-  Building2,
+  AlertTriangle,
   ArrowRight,
   ArrowUpRight,
-  MapPin,
-  Phone,
   Clock,
-  Search,
   Loader2,
-  Ship,
+  Mail,
+  MapPin,
   PackageCheck,
-  AlertTriangle,
-  Menu,
-  X,
-  Facebook,
-  Linkedin,
-  Instagram,
-  Twitter,
+  Phone,
+  Search,
+  Ship,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "King Shipping Trading — Maritime, Logistics, Oil & Gas" },
+      { title: "King Shipping Trading — Maritime, Logistics, Oil & Gas, Construction" },
       {
         name: "description",
         content:
-          "King Shipping Trading (KSTMS) — global maritime services, freight logistics, oil & gas and construction support. Headquartered in Lagos, operating across West Africa and beyond since 2007.",
+          "Global Reach. Local Expertise. Industry Strength. King Shipping Trading delivers maritime services, logistics, oil & gas and construction support, coordinated from our Lagos head office.",
       },
-      {
-        property: "og:title",
-        content: "King Shipping Trading — Global Reach. Local Expertise.",
-      },
+      { property: "og:title", content: "King Shipping Trading — Global Reach. Local Expertise." },
       {
         property: "og:description",
         content:
-          "Maritime services, logistics, oil & gas and construction logistics. Lagos HQ, 11 West African countries, since 2007.",
+          "One network. Global reach. Unified solutions — maritime, logistics, oil & gas and construction services.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -64,188 +63,28 @@ type TrackResult = {
   last_update: string | null;
 };
 
-const SERVICES = [
-  {
-    icon: Anchor,
-    title: "Maritime Services",
-    blurb:
-      "Global vessel and port operations support — husbandry, agency, clearance and offshore coordination.",
-  },
-  {
-    icon: Truck,
-    title: "Logistics",
-    blurb:
-      "Seamless freight and cargo solutions — freight forwarding, haulage, warehousing and customs.",
-  },
-  {
-    icon: Flame,
-    title: "Oil & Gas",
-    blurb:
-      "Offshore and energy logistics support — equipment movement, marine spread and base operations.",
-  },
-  {
-    icon: Building2,
-    title: "Construction",
-    blurb:
-      "Infrastructure and building development — project cargo, heavy lift and site logistics.",
-  },
-];
-
-const OFFICES = [
-  "Lagos — HQ",
-  "Cotonou",
-  "Lomé",
-  "Accra",
-  "Singapore",
-  "India",
-  "Brazil",
-  "Bangladesh",
-  "Cameroon",
-];
+const eyebrow = "text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary";
+const shell = "mx-auto max-w-[1400px] px-4 md:px-6 lg:px-10";
 
 function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="min-h-screen bg-background">
-      <TopBar />
-      <Header menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((v) => !v)} />
-      <Hero />
-      <Services />
-      <StatsBand />
-      <GlobalNetwork />
-      <Process />
-      <Testimonial />
-      <CtaBand />
-      <Footer />
+      <SiteHeader />
+      <main>
+        <Hero />
+        <TrustPoints />
+        <About />
+        <Stats />
+        <Services />
+        <Tracking />
+        <Process />
+        <Industries />
+        <Testimonials />
+        <Faq />
+        <Contact />
+      </main>
+      <SiteFooter />
     </div>
-  );
-}
-
-function TopBar() {
-  return (
-    <div className="hidden border-b border-foreground/10 bg-secondary md:block">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs font-medium text-muted-foreground">
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-primary" />
-            Mon – Sat: 7:00am – 7:00pm
-          </span>
-          <span className="flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-primary" />
-            Lagos, Nigeria
-          </span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5">
-            <Phone className="h-3.5 w-3.5 text-primary" />
-            +234 916 125 1826
-          </span>
-          <div className="flex items-center gap-3">
-            <a href="#" aria-label="Twitter" className="hover:text-primary"><Twitter className="h-3.5 w-3.5" /></a>
-            <a href="#" aria-label="Facebook" className="hover:text-primary"><Facebook className="h-3.5 w-3.5" /></a>
-            <a href="#" aria-label="Instagram" className="hover:text-primary"><Instagram className="h-3.5 w-3.5" /></a>
-            <a href="#" aria-label="LinkedIn" className="hover:text-primary"><Linkedin className="h-3.5 w-3.5" /></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "#services" },
-  { label: "Network", href: "#network" },
-  { label: "Request service", href: "/request" },
-  { label: "Contact", href: "#contact" },
-] as const;
-
-type RouteLink = "/" | "/about" | "/request";
-const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request"];
-function isRouteLink(href: string): href is RouteLink {
-  return (ROUTE_LINKS as string[]).includes(href);
-}
-
-function Header({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: () => void }) {
-  return (
-    <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background">
-      <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6">
-          <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-10 w-10 object-contain" />
-          <span className="leading-tight">
-            <span className="block font-display text-lg font-bold uppercase tracking-tight">
-              King Shipping Trading
-            </span>
-          </span>
-        </Link>
-        <nav className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map((l) => (
-            isRouteLink(l.href) ? (
-              <Link
-                key={l.label}
-                to={l.href}
-                className="text-sm font-bold uppercase tracking-wide text-foreground hover:text-primary"
-              >
-                {l.label}
-              </Link>
-            ) : (
-              <a
-                key={l.label}
-                href={l.href}
-                className="text-sm font-bold uppercase tracking-wide text-foreground hover:text-primary"
-              >
-                {l.label}
-              </a>
-            )
-          ))}
-        </nav>
-        <div className="flex items-center gap-3">
-          <a
-            href="#track"
-            className="hidden items-center gap-2 border border-foreground px-5 py-2 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:border-primary hover:text-primary sm:flex"
-          >
-            <Search className="h-4 w-4" />
-            Track & Trace
-          </a>
-          <button
-            onClick={onToggleMenu}
-            aria-label="Toggle menu"
-            className="flex h-11 w-11 items-center justify-center border border-foreground/20 lg:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-      {menuOpen && (
-        <nav className="border-t border-foreground/10 bg-background lg:hidden">
-          {NAV_LINKS.map((l) => (
-            isRouteLink(l.href) ? (
-              <Link
-                key={l.label}
-                to={l.href}
-                onClick={onToggleMenu}
-                className="block border-b border-foreground/5 px-6 py-4 text-sm font-bold uppercase tracking-wide hover:bg-secondary"
-              >
-                {l.label}
-              </Link>
-            ) : (
-              <a
-                key={l.label}
-                href={l.href}
-                onClick={onToggleMenu}
-                className="block border-b border-foreground/5 px-6 py-4 text-sm font-bold uppercase tracking-wide hover:bg-secondary"
-              >
-                {l.label}
-              </a>
-            )
-          ))}
-          <a href="#track" onClick={onToggleMenu} className="block bg-primary px-6 py-4 text-sm font-bold uppercase tracking-wide text-primary-foreground">
-            Track & Trace
-          </a>
-        </nav>
-      )}
-    </header>
   );
 }
 
@@ -253,47 +92,234 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-foreground text-background">
       <img
-        src={heroPort}
-        alt="Container ship at the Port of Lagos at dusk"
-        className="absolute inset-0 h-full w-full object-cover opacity-70"
-        width={1920}
-        height={1080}
+        src={heroImage.url}
+        alt="Aerial view of a container terminal with a vessel berthed alongside"
+        className="absolute inset-0 h-full w-full object-cover opacity-35"
+        width={1600}
+        height={900}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/40 to-transparent" />
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-20 md:px-6 md:pb-24 md:pt-32">
-        <p className="max-w-xs text-xs font-bold uppercase leading-relaxed tracking-[0.25em] text-background/90 md:text-sm">
-          Global reach. Local expertise. Industry strength.
+      <div className="absolute inset-0 bg-gradient-to-br from-foreground via-foreground/88 to-foreground/45" />
+      <div className={`${shell} relative pb-16 pt-20 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32`}>
+        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-primary-foreground/70">
+          King Shipping Trading · Since 2007
         </p>
-        <h1 className="mt-6 max-w-4xl font-display text-5xl text-background sm:text-7xl md:text-8xl">
-          We move
+        <h1 className="mt-7 max-w-4xl font-display text-[2.6rem] uppercase leading-[0.96] sm:text-6xl md:text-[4.6rem] lg:text-[5.4rem]">
+          Global reach.
           <br />
-          <span className="text-primary">global trade</span>
+          Local expertise.
+          <br />
+          <span className="text-primary-foreground/60">Industry strength.</span>
         </h1>
-        <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-background/80 md:text-lg">
-          Maritime operations, freight logistics, oil &amp; gas and construction
-          support — from our Lagos head office to 11 West African countries and
-          beyond, since 2007.
-        </p>
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div className="max-w-xl">
-            <TrackBox />
-          </div>
-          <div className="bg-primary p-6 text-primary-foreground md:p-8 lg:w-72">
-            <div className="font-display text-6xl">18+</div>
-            <p className="mt-2 text-xs font-bold uppercase leading-relaxed tracking-widest">
-              Years leading West
-              <br />
-              African maritime
-            </p>
-            <a
-              href="#contact"
-              className="mt-6 flex items-center justify-between border border-primary-foreground/60 px-4 py-3 text-xs font-bold uppercase tracking-widest transition-colors hover:bg-primary-foreground hover:text-primary"
-            >
-              Get in touch
-              <ArrowRight className="h-4 w-4" />
-            </a>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-3 bg-primary px-7 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Get in touch <ArrowRight className="h-4 w-4" aria-hidden />
+          </a>
+          <a
+            href="#track"
+            className="inline-flex items-center gap-3 border border-background/35 px-7 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-background"
+          >
+            <Search className="h-4 w-4" aria-hidden /> Real time tracking
+          </a>
+        </div>
+      </div>
+      <div className="relative border-t border-background/15">
+        <div className={shell}>
+          <div className="grid gap-px bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Maritime Services", "Global vessel and port operations support."],
+            ["Logistics", "Seamless freight and cargo solutions."],
+            ["Oil & Gas", "Offshore and energy logistics support."],
+            ["Construction", "Infrastructure and building development."],
+          ].map(([title, blurb]) => (
+            <div key={title} className="bg-foreground/95 px-6 py-8">
+              <h2 className="font-display text-base uppercase leading-tight">{title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-background/60">{blurb}</p>
+            </div>
+            ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustPoints() {
+  const points = [
+    "Commitment to global standards and best practices",
+    "Flexible service models designed for regional and global clients",
+    "Comprehensive, end to end project handling",
+  ];
+  return (
+    <section className="border-b border-border bg-secondary">
+      <div className={shell}>
+        <div className="grid gap-px bg-border md:grid-cols-3">
+        {points.map((point, i) => (
+          <div key={point} className="flex items-start gap-5 bg-secondary px-6 py-10">
+            <span className="font-display text-sm text-primary">0{i + 1}</span>
+            <p className="text-base font-semibold leading-snug text-foreground">{point}</p>
+          </div>
+        ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className={`${shell} scroll-mt-24 py-16 md:py-24 lg:py-32`}>
+      <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-20">
+        <div className="grid grid-cols-2 gap-4">
+          <img
+            src={aboutImage.url}
+            alt="Containers stacked at a King Shipping Trading terminal"
+            className="h-full w-full object-cover"
+            loading="lazy"
+            width={640}
+            height={800}
+          />
+          <img
+            src={aboutImageWide.url}
+            alt="Cargo moving through a King Shipping Trading logistics corridor"
+            className="mt-10 h-full w-full object-cover"
+            loading="lazy"
+            width={640}
+            height={800}
+          />
+        </div>
+        <div>
+          <p className={eyebrow}>Who we are</p>
+          <h2 className="mt-5 font-display text-[2rem] uppercase leading-[1.02] sm:text-4xl md:text-5xl">
+            One network. Global reach. Unified solutions
+          </h2>
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            We are global service company. Established by a team of experienced professionals, our
+            aim is to provide vast range of services within the industry around the world. Our
+            operations are coordinated by the NIGERIA Head Office in Lagos, with the support of our
+            operation offices located in Cotonou, Togo, Benin Republic, Ghana, Singapore, India,
+            Brazil and Bangladesh, Cameroon.
+          </p>
+          <ul className="mt-9 space-y-4 border-t border-border pt-8">
+            {[
+              "Commitment to global standards and best practices",
+              "Flexible service models designed for regional and global clients",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-4 text-base font-medium">
+                <span className="mt-2 h-1.5 w-6 shrink-0 bg-primary" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/about"
+            className="mt-10 inline-flex items-center gap-3 border-b border-foreground pb-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-primary hover:text-primary"
+          >
+            Read more <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stats() {
+  return (
+    <section className="bg-foreground text-background">
+      <div className={shell}>
+        <div className="grid gap-px bg-background/15 sm:grid-cols-3">
+        {[
+          ["500+", "Clients Worldwide"],
+          ["20+", "Countries covered"],
+          ["11400k", "Delivered packages"],
+        ].map(([value, label]) => (
+          <div key={label} className="bg-foreground px-6 py-14 text-center md:py-20">
+            <p className="font-display text-5xl leading-none md:text-6xl">{value}</p>
+            <p className="mt-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-background/55">
+              {label}
+            </p>
+          </div>
+        ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const SERVICES = [
+  {
+    title: "Maritime Services",
+    blurb: "Global vessel and port operations support.",
+    image: maritimeImage.url,
+    to: "/maritime" as const,
+  },
+  {
+    title: "Construction",
+    blurb: "Infrastructure and building development.",
+    image: constructionImage.url,
+    to: "/construction" as const,
+  },
+  {
+    title: "Logistics",
+    blurb: "Seamless freight and cargo solutions.",
+    image: logisticsImage.url,
+    to: "/request" as const,
+  },
+  {
+    title: "Oil & Gas",
+    blurb: "Offshore and energy logistics support.",
+    image: oilImage.url,
+    to: "/request" as const,
+  },
+];
+
+function Services() {
+  return (
+    <section id="services" className={`${shell} scroll-mt-24 py-16 md:py-24 lg:py-32`}>
+      <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p className={eyebrow}>What we do</p>
+          <h2 className="mt-5 max-w-2xl font-display text-[2rem] uppercase leading-[1.02] sm:text-4xl md:text-5xl">
+            Your trusted partner in maritime, logistics, oil &amp; gas, and construction
+          </h2>
+        </div>
+        <Link
+          to="/request"
+          className="inline-flex shrink-0 items-center gap-3 border border-foreground/25 px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-primary hover:text-primary"
+        >
+          Request a quote <ArrowUpRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </div>
+      <div className="mt-12 grid gap-px bg-border sm:grid-cols-2">
+        {SERVICES.map((service) => (
+          <Link
+            key={service.title}
+            to={service.to}
+            className="group grid gap-0 bg-card sm:grid-cols-[1fr_1.1fr] sm:items-stretch"
+          >
+            <div className="aspect-[16/10] overflow-hidden sm:aspect-auto">
+              <img
+                src={service.image}
+                alt={service.title}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                loading="lazy"
+                width={640}
+                height={480}
+              />
+            </div>
+            <div className="flex flex-col justify-between gap-8 p-6 md:p-9">
+              <div>
+                <h3 className="font-display text-xl uppercase leading-tight">{service.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.blurb}</p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-primary">
+                Info link <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );
@@ -306,6 +332,31 @@ const STATUS_LABELS: Record<string, { label: string; icon: typeof Ship; tone: st
   booking: { label: "Booking", icon: PackageCheck, tone: "text-muted-foreground" },
   delivered: { label: "Delivered", icon: PackageCheck, tone: "text-primary" },
 };
+
+function Tracking() {
+  return (
+    <section id="track" className="scroll-mt-24 border-y border-border bg-secondary">
+      <div className={`${shell} grid gap-12 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20`}>
+        <div>
+          <p className={eyebrow}>Real time tracking</p>
+          <h2 className="mt-5 font-display text-[2rem] uppercase leading-[1.02] sm:text-4xl">
+            Track your shipment
+          </h2>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
+            Enter the reference on your booking confirmation to see live status, route and ETA.
+          </p>
+          <a
+            href="tel:+2349161251826"
+            className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-foreground hover:text-primary"
+          >
+            <Phone className="h-4 w-4 text-primary" aria-hidden /> Or give us a call · +234 916 125 1826
+          </a>
+        </div>
+        <TrackBox />
+      </div>
+    </section>
+  );
+}
 
 function TrackBox() {
   const [reference, setReference] = useState("");
@@ -328,7 +379,7 @@ function TrackBox() {
       const rows = (data as unknown as TrackResult[] | null) ?? [];
       if (rpcError) throw rpcError;
       if (!rows || !rows.length) {
-        setError("No shipment found for that reference. Try MS-4471.");
+        setError("No shipment found for that reference. Please check and try again.");
       } else {
         setResult(rows[0]!);
       }
@@ -339,290 +390,300 @@ function TrackBox() {
     }
   }
 
-  const statusMeta = result ? STATUS_LABELS[result.status] ?? { label: result.status.replace(/_/g, " "), icon: Ship, tone: "text-primary" } : null;
+  const statusMeta = result
+    ? STATUS_LABELS[result.status] ?? {
+        label: result.status.replace(/_/g, " "),
+        icon: Ship,
+        tone: "text-primary",
+      }
+    : null;
   const StatusIcon = statusMeta?.icon ?? Ship;
 
   return (
-    <div id="track" className="scroll-mt-28">
-      <form
-        onSubmit={track}
-        className="flex flex-col gap-3 border border-background/30 bg-background/95 p-3 backdrop-blur sm:flex-row"
-      >
+    <div>
+      <form onSubmit={track} className="flex flex-col gap-3 border border-border bg-card p-3 sm:flex-row">
+        <label htmlFor="tracking-reference" className="sr-only">
+          Tracking reference
+        </label>
         <input
+          id="tracking-reference"
           value={reference}
           onChange={(e) => setReference(e.target.value)}
-          placeholder="Enter tracking reference e.g. MS-4471"
-          className="flex-1 bg-transparent px-3 py-3 text-sm font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground"
-          aria-label="Tracking reference"
+          placeholder="Enter tracking reference"
+          className="flex-1 bg-transparent px-4 py-4 text-sm font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center justify-center gap-2 bg-primary px-6 py-3 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 bg-primary px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+          {loading ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+          ) : (
+            <Search className="h-4 w-4" aria-hidden />
+          )}
           Track
         </button>
       </form>
 
-      {error && (
-        <p className="mt-3 border border-background/30 bg-background/95 px-4 py-3 text-sm font-medium text-destructive backdrop-blur">
-          {error}
-        </p>
-      )}
-
-      {result && (
-        <div className="mt-3 border border-background/30 bg-background p-5 text-foreground">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-display text-lg">{result.tracking_number}</span>
-            <span className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest ${statusMeta?.tone}`}>
-              <StatusIcon className="h-4 w-4" />
-              {statusMeta?.label}
-            </span>
-          </div>
-          <p className="mt-1 text-sm font-semibold text-muted-foreground">
-            {result.vessel_name} · {result.origin} → {result.destination}
+      <div aria-live="polite">
+        {error && (
+          <p className="mt-3 border border-border bg-card px-5 py-4 text-sm font-medium text-destructive">
+            {error}
           </p>
-          <div className="mt-3 h-2 w-full bg-secondary">
-            <div className="h-full bg-primary" style={{ width: `${result.progress_percent}%` }} />
+        )}
+
+        {result && (
+          <div className="mt-3 border border-border bg-card p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-display text-lg uppercase">{result.tracking_number}</span>
+              <span
+                className={`inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] ${statusMeta?.tone}`}
+              >
+                <StatusIcon className="h-4 w-4" aria-hidden />
+                {statusMeta?.label}
+              </span>
+            </div>
+            <p className="mt-2 text-sm font-medium text-muted-foreground">
+              {result.vessel_name ? `${result.vessel_name} · ` : ""}
+              {result.origin} → {result.destination}
+            </p>
+            <div className="mt-4 h-1.5 w-full bg-secondary">
+              <div className="h-full bg-primary" style={{ width: `${result.progress_percent}%` }} />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-muted-foreground">
+              <span>{result.progress_percent}% complete</span>
+              {result.last_update && <span>Latest: {result.last_update}</span>}
+              {result.eta && (
+                <span>
+                  ETA{" "}
+                  {new Date(result.eta).toLocaleDateString(undefined, {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </span>
+              )}
+            </div>
           </div>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
-            <span>{result.progress_percent}% complete</span>
-            {result.last_update && <span>Latest: {result.last_update}</span>}
-            {result.eta && (
-              <span>ETA {new Date(result.eta).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
-            )}
-          </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
 
-function Services() {
-  return (
-    <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 md:px-6 md:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">What we do</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl sm:text-4xl md:text-5xl">
-            Four sectors. One accountable partner.
-          </h2>
-        </div>
-        <a
-          href="#contact"
-          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground hover:text-primary"
-        >
-          Request a quote
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
-      </div>
-      <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s, i) => (
-          <div key={s.title} className="group bg-card p-6 transition-colors hover:bg-secondary md:p-8">
-            <div className="flex items-center justify-between">
-              <s.icon className="h-8 w-8 text-primary" strokeWidth={1.75} />
-              <span className="font-display text-2xl text-border group-hover:text-primary/30">
-                0{i + 1}
-              </span>
-            </div>
-            <h3 className="mt-6 font-display text-xl">{s.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.blurb}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-const STATS = [
-  { value: "500+", label: "Clients worldwide" },
-  { value: "20+", label: "Countries covered" },
-  { value: "11", label: "West African markets" },
-  { value: "2007", label: "Operating since" },
-];
-
-function StatsBand() {
-  return (
-    <section className="bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-primary-foreground/20 lg:grid-cols-4">
-        {STATS.map((s) => (
-          <div key={s.label} className="bg-primary px-6 py-10 text-center md:py-14">
-            <div className="font-display text-4xl md:text-5xl">{s.value}</div>
-            <p className="mt-2 text-xs font-bold uppercase tracking-widest opacity-90">{s.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function GlobalNetwork() {
-  return (
-    <section id="network" className="bg-foreground text-background">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-2">
-        <div id="about" className="scroll-mt-24">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Who we are</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl">
-            One network.
-            <br />
-            <span className="text-primary">Global reach.</span>
-          </h2>
-          <p className="mt-6 max-w-lg leading-relaxed text-background/75">
-            King Shipping Trading is a global service company established by
-            experienced industry professionals. Our operations are coordinated
-            from our Nigeria head office in Lagos, supported by operation
-            offices across Cotonou, Lomé, Ghana, Singapore, India, Brazil,
-            Bangladesh and Cameroon.
-          </p>
-          <ul className="mt-8 space-y-3 text-sm font-medium">
-            <li className="flex items-start gap-3">
-              <span className="mt-1.5 h-2 w-2 flex-none bg-primary" />
-              Commitment to global standards and best practices, including ISM Code compliance
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-1.5 h-2 w-2 flex-none bg-primary" />
-              Flexible service models designed for regional and global clients
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-1.5 h-2 w-2 flex-none bg-primary" />
-              End-to-end project handling — planning, procurement, logistics and execution
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Where we operate</p>
-          <div className="mt-6 grid grid-cols-2 gap-px border border-background/15 bg-background/15 sm:grid-cols-3">
-            {OFFICES.map((o) => (
-              <div key={o} className="flex items-center gap-2 bg-foreground px-4 py-5">
-                <MapPin className="h-4 w-4 flex-none text-primary" />
-                <span className="text-xs font-bold uppercase tracking-wide">{o}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const STEPS = [
-  {
-    n: "01",
-    title: "We receive your cargo",
-    blurb: "Booking, documentation and customs — handled at origin before your goods move an inch.",
-  },
-  {
-    n: "02",
-    title: "We move it",
-    blurb: "Sea freight, haulage and offshore marine spread, coordinated and tracked in real time.",
-  },
-  {
-    n: "03",
-    title: "We deliver",
-    blurb: "Final-mile delivery, port clearance and on-site handover, with proof at every step.",
-  },
+  { n: "Step 1", title: "Receive Package", image: process1.url },
+  { n: "Step 2", title: "Transport Packages", image: process2.url },
+  { n: "Step 3", title: "Deliver Packages", image: process3.url },
 ];
 
 function Process() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
-      <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">How we work</p>
-      <h2 className="mt-3 max-w-2xl font-display text-3xl sm:text-4xl md:text-5xl">
-        Smart, effective logistics — without the guesswork.
+    <section className={`${shell} py-16 md:py-24 lg:py-32`}>
+      <p className={eyebrow}>Our logistics process</p>
+      <h2 className="mt-5 max-w-2xl font-display text-[2rem] uppercase leading-[1.02] sm:text-4xl md:text-5xl">
+        We prioritize smart, effective logistics solutions
       </h2>
-      <div className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3">
-        {STEPS.map((s) => (
-          <div key={s.n} className="bg-card p-6 md:p-8">
-            <div className="font-display text-5xl text-primary/25">{s.n}</div>
-            <h3 className="mt-4 font-display text-lg">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.blurb}</p>
-          </div>
+      <ol className="mt-12 grid gap-px bg-border md:grid-cols-3">
+        {STEPS.map((step) => (
+          <li key={step.n} className="bg-card p-6 md:p-9">
+            <div className="aspect-[4/3] overflow-hidden bg-secondary">
+              <img
+                src={step.image}
+                alt={step.title}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                width={480}
+                height={360}
+              />
+            </div>
+            <p className="mt-7 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">
+              {step.n}
+            </p>
+            <h3 className="mt-3 font-display text-xl uppercase leading-tight">{step.title}</h3>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Industries() {
+  const items = ["Global Logistics", "Maritime Services", "Oil & Gas", "Real time tracking"];
+  return (
+    <section className="border-y border-border bg-primary text-primary-foreground">
+      <div className={shell}>
+        <div className="grid gap-px bg-primary-foreground/20 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <div key={item} className="bg-primary px-6 py-10">
+              <h2 className="font-display text-lg uppercase leading-tight">{item}</h2>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const TESTIMONIALS = [
+  {
+    name: "Ndukwo",
+    quote:
+      "King Shipping has been an outstanding partner for our logistics needs. Their team's attention to detail, proactive communication, and commitment to on-time delivery have been impressive. They truly understand the importance of reliable shipping and go above and beyond to ensure seamless execution. We appreciate their exceptional service and look forward to continuing our partnership.",
+  },
+  {
+    name: "Philip",
+    quote:
+      "We've had the pleasure of working with King Shipping as a vendor, and their professionalism and expertise have been impressive. Their team is responsive, reliable, and dedicated to providing top-notch service. From logistics to communication, King Shipping has consistently exceeded our expectations. We highly recommend them as a trusted and valued vendor partner.",
+  },
+];
+
+function Testimonials() {
+  return (
+    <section className={`${shell} py-16 md:py-24 lg:py-32`}>
+      <div className="max-w-3xl">
+        <p className={eyebrow}>Client’s testimonials</p>
+        <h2 className="mt-5 font-display text-[2rem] uppercase leading-[1.02] sm:text-4xl md:text-5xl">
+          What our clients are saying
+        </h2>
+        <p className="mt-7 text-base leading-relaxed text-muted-foreground md:text-lg">
+          At King Shipping Trading, our clients are at the heart of everything we do. From maritime
+          operations to oil &amp; gas logistics, we’re proud to deliver exceptional service that earns
+          long-term trust. Read what our valued partners and clients have to say about their
+          experience working with us across the globe.
+        </p>
+      </div>
+      <div className="mt-12 grid gap-px bg-border lg:grid-cols-2">
+        {TESTIMONIALS.map((t) => (
+          <figure key={t.name} className="bg-secondary p-8 md:p-12">
+            <blockquote className="text-base leading-relaxed text-foreground md:text-lg">
+              “{t.quote}”
+            </blockquote>
+            <figcaption className="mt-8 border-t border-border pt-6 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              {t.name}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>
   );
 }
 
-function Testimonial() {
+const FAQS = [
+  {
+    q: "How experienced is King Shipping Trading in the maritime industry?",
+    a: "We have been operating since 2007, with over a decade of experience delivering high-quality maritime solutions across West Africa. Our team consists of seasoned professionals with deep industry knowledge.",
+  },
+  {
+    q: "In which regions do you operate?",
+    a: "Our operations span across 11 West African countries, including Nigeria, Ghana, Togo, Benin, and Ivory Coast, with headquarters in Lagos, Nigeria.",
+  },
+  {
+    q: "Do you provide end to end project handling?",
+    a: "Yes, we offer comprehensive, end to end solutions, from project planning and procurement to logistics, maritime coordination, and final execution, especially for large-scale industrial and infrastructure projects.",
+  },
+  {
+    q: "What safety and compliance standards do you follow?",
+    a: "We adhere strictly to international maritime and safety regulations, including ISM (International Safety Management) Code standards, and follow best practices in all sectors to ensure operational safety and legal compliance.",
+  },
+];
+
+function Faq() {
   return (
-    <section className="border-y border-border bg-secondary">
-      <div className="mx-auto max-w-4xl px-4 py-16 text-center md:px-6 md:py-20">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">What our clients say</p>
-        <blockquote className="mt-6 text-lg font-medium leading-relaxed text-foreground md:text-2xl">
-          “King Shipping has been an outstanding partner for our logistics
-          needs. Their attention to detail, proactive communication and
-          commitment to on-time delivery have been impressive. They truly
-          understand reliable shipping.”
-        </blockquote>
-        <p className="mt-6 text-sm font-bold uppercase tracking-widest text-muted-foreground">
-          Ndukwo — Logistics Partner
-        </p>
+    <section className="border-t border-border bg-secondary">
+      <div className={`${shell} grid gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20`}>
+        <div>
+          <p className={eyebrow}>Frequently asked questions</p>
+          <h2 className="mt-5 font-display text-[1.9rem] uppercase leading-[1.04] sm:text-4xl">
+            Your trusted partner in maritime, logistics, oil &amp; gas, and construction
+          </h2>
+          <dl className="mt-10 border-t border-border">
+            {FAQS.map((item) => (
+              <div key={item.q} className="border-b border-border">
+                <details className="group">
+                  <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 text-base font-semibold text-foreground marker:content-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <dt>{item.q}</dt>
+                    <span
+                      className="mt-1 shrink-0 font-display text-primary transition-transform group-open:rotate-45"
+                      aria-hidden
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <dd className="pb-7 pr-10 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {item.a}
+                  </dd>
+                </details>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <img
+          src={faqImage.url}
+          alt="Warehouse storage aisles holding palletised cargo"
+          className="h-full w-full object-cover"
+          loading="lazy"
+          width={800}
+          height={900}
+        />
       </div>
     </section>
   );
 }
 
-function CtaBand() {
+function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 md:px-6 md:py-24">
-      <div className="grid gap-px border border-border bg-border lg:grid-cols-2">
-        <div className="bg-primary p-8 text-primary-foreground md:p-12">
-          <h2 className="font-display text-3xl sm:text-4xl">
-            Ready to ship?
-            <br />
-            Let&apos;s move it together.
-          </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed opacity-90 md:text-base">
-            Tell us what you&apos;re moving and where it needs to go — our team
-            responds with a tailored quote, typically within one business day.
+    <section id="contact" className="scroll-mt-24 bg-foreground text-background">
+      <div className={`${shell} grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-20`}>
+        <div>
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary-foreground/60">
+            Contact info
           </p>
-          <a
-            href="tel:+2349161251826"
-            className="mt-8 flex items-center gap-3 border border-primary-foreground/60 px-6 py-4 text-sm font-bold uppercase tracking-widest transition-colors hover:bg-primary-foreground hover:text-primary"
-          >
-            <Phone className="h-4 w-4" />
-            +234 916 125 1826
-          </a>
-        </div>
-        <div className="bg-card p-8 md:p-12">
-          <h3 className="font-display text-xl">Head office</h3>
-          <ul className="mt-6 space-y-5 text-sm">
-            <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 flex-none text-primary" />
-              <span>
-                <span className="block font-bold uppercase tracking-wide">King Shipping Trading</span>
-                <span className="block text-muted-foreground">27 Calucrick Road, Apapa 102272, Lagos, Nigeria</span>
-              </span>
+          <h2 className="mt-5 max-w-xl font-display text-[2rem] uppercase leading-[1.02] sm:text-4xl md:text-5xl">
+            Head office, Lagos
+          </h2>
+          <ul className="mt-10 space-y-6 text-base">
+            <li className="flex items-start gap-4">
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              27 Calucrick Road, Apapa 102272, Lagos
             </li>
-            <li className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-5 w-5 flex-none text-primary" />
-              <span>
-                <span className="block font-bold uppercase tracking-wide">Working hours</span>
-                <span className="block text-muted-foreground">Monday – Saturday · 7:00am – 7:00pm</span>
-              </span>
+            <li className="flex items-start gap-4">
+              <Phone className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              <a href="tel:+2349161251826" className="hover:text-primary">+234 916 125 1826</a>
             </li>
-            <li className="flex items-start gap-3">
-              <Ship className="mt-0.5 h-5 w-5 flex-none text-primary" />
-              <span>
-                <span className="block font-bold uppercase tracking-wide">Staff portal</span>
-                <span className="block text-muted-foreground">Team members can sign in to the operations workspace.</span>
-              </span>
+            <li className="flex items-start gap-4">
+              <Mail className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              <a href="mailto:ops@kingshippingtradings.com" className="hover:text-primary">
+                ops@kingshippingtradings.com
+              </a>
+            </li>
+            <li className="flex items-start gap-4">
+              <Clock className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              Monday – Saturday, 7:00am – 7:00pm
             </li>
           </ul>
         </div>
+        <div className="bg-primary p-8 text-primary-foreground md:p-12">
+          <h3 className="font-display text-2xl uppercase leading-tight sm:text-3xl">Request a quote</h3>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/85">
+            Select a service — maritime services, logistics, oil &amp; gas, construction or others —
+            and tell us what you need. Our team responds with a tailored quote.
+          </p>
+          <Link
+            to="/request"
+            className="mt-9 inline-flex items-center gap-3 bg-primary-foreground px-7 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary"
+          >
+            Get a quote <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <p className="mt-8 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-primary-foreground/65">
+            Or give us a call
+          </p>
+          <a href="tel:+2349161251826" className="mt-2 block font-display text-2xl">
+            +234 916 125 1826
+          </a>
+        </div>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="bg-foreground text-background">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs font-medium text-background/60 md:flex-row md:px-6">
-        <span>© {new Date().getFullYear()} King Shipping Trading. All rights reserved.</span>
-        <span className="font-display text-sm text-background/80">KSTMS</span>
-      </div>
-    </footer>
   );
 }

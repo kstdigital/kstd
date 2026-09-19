@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   Anchor,
   ArrowRight,
@@ -7,14 +6,12 @@ import {
   CheckCircle2,
   Flame,
   MapPin,
-  Menu,
-  Phone,
   Ship,
   Truck,
-  X,
 } from "lucide-react";
-import heroPort from "@/assets/hero-port.jpg";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import heroPort from "@/assets/site/about4.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -43,20 +40,6 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/#services" },
-  { label: "Network", href: "/#network" },
-  { label: "Request service", href: "/request" },
-  { label: "Contact", href: "/#contact" },
-] as const;
-
-type RouteLink = "/" | "/about" | "/request";
-const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request"];
-function isRouteLink(href: string): href is RouteLink {
-  return (ROUTE_LINKS as string[]).includes(href);
-}
 
 const INDUSTRIES = [
   { icon: Anchor, label: "Maritime operations" },
@@ -79,16 +62,14 @@ const OFFICES = [
 ];
 
 function AboutPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div className="min-h-screen bg-background">
-      <AboutHeader menuOpen={menuOpen} onToggle={() => setMenuOpen((open) => !open)} />
+      <SiteHeader trackHref="/#track" />
 
       <main>
         <section className="relative min-h-[72vh] overflow-hidden bg-foreground text-background">
           <img
-            src={heroPort}
+            src={heroPort.url}
             alt="A container vessel operating in a busy international port"
             className="absolute inset-0 h-full w-full object-cover opacity-55"
             width={1920}
@@ -225,62 +206,7 @@ function AboutPage() {
         </section>
       </main>
 
-      <footer className="bg-foreground text-background">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-6">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-12 w-12 object-contain" />
-            <span className="font-display text-lg uppercase">King Shipping Trading</span>
-          </Link>
-          <div className="flex flex-col gap-3 text-sm text-background/65 sm:flex-row sm:gap-6">
-            <span className="flex items-center gap-2"><Phone className="h-4 w-4 text-primary" /> +234 916 125 1826</span>
-            <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> 27 Calucrick Road, Apapa 102272, Lagos</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
-  );
-}
-
-function AboutHeader({ menuOpen, onToggle }: { menuOpen: boolean; onToggle: () => void }) {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6">
-          <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-10 w-10 object-contain" />
-          <span className="font-display text-base font-bold uppercase sm:text-lg">King Shipping Trading</span>
-        </Link>
-        <nav className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map((item) =>
-            isRouteLink(item.href) ? (
-              <Link key={item.label} to={item.href} className="text-sm font-bold uppercase text-foreground hover:text-primary">
-                {item.label}
-              </Link>
-            ) : (
-              <a key={item.label} href={item.href} className="text-sm font-bold uppercase text-foreground hover:text-primary">
-                {item.label}
-              </a>
-            ),
-          )}
-        </nav>
-        <button type="button" onClick={onToggle} aria-label="Toggle menu" className="flex h-11 w-11 self-center items-center justify-center border border-border lg:hidden">
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-      {menuOpen && (
-        <nav className="border-t border-border bg-background lg:hidden">
-          {NAV_LINKS.map((item) =>
-            isRouteLink(item.href) ? (
-              <Link key={item.label} to={item.href} onClick={onToggle} className="block border-b border-border px-6 py-4 text-sm font-bold uppercase hover:bg-secondary">
-                {item.label}
-              </Link>
-            ) : (
-              <a key={item.label} href={item.href} onClick={onToggle} className="block border-b border-border px-6 py-4 text-sm font-bold uppercase hover:bg-secondary">
-                {item.label}
-              </a>
-            ),
-          )}
-        </nav>
-      )}
-    </header>
   );
 }
