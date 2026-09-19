@@ -5,6 +5,15 @@ import stevedores from "@/assets/site/m-stevedores-bright.jpg.asset.json";
 import husbandry from "@/assets/site/m-husbandry.jpg.asset.json";
 import underwater from "@/assets/site/m-underwater.jpg.asset.json";
 import shipmgmt from "@/assets/site/m-shipmgmt.jpg.asset.json";
+import bunker from "@/assets/site/m-bunker.jpg.asset.json";
+import bonded from "@/assets/site/m-bonded.jpg.asset.json";
+import sludge from "@/assets/site/m-sludge.jpg.asset.json";
+import armed from "@/assets/site/m-armed.jpg.asset.json";
+import mooring from "@/assets/site/m-mooring.jpg.asset.json";
+import charts from "@/assets/site/m-charts.jpg.asset.json";
+import securityBoat from "@/assets/site/m-securityboat.jpg.asset.json";
+import spares from "@/assets/site/m-spares.jpg.asset.json";
+
 
 export const Route = createFileRoute("/maritime")({
   head: () => ({
