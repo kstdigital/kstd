@@ -27,7 +27,7 @@ export type ServicePageProps = {
   statementAlt: string;
   capabilitiesLabel: string;
   featured: readonly FeaturedService[];
-  services: readonly (readonly [string, string])[];
+  services: readonly (readonly [string, string] | readonly [string, string, string])[];
   ctaHeading: string;
   related: readonly { to: string; label: string }[];
 };
