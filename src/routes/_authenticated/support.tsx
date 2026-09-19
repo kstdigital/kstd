@@ -116,8 +116,18 @@ function SupportPage() {
   });
 
   const patchRequest = useMutation({
-    mutationFn: async (input: { id: string; status?: string; priority?: string }) => {
+    mutationFn: async (input: {
+      id: string;
+      status?: string;
+      priority?: string;
+      follow_up_stage?: string;
+      follow_up_note?: string | null;
+      follow_up_due?: string | null;
+    }) => {
       const { id, ...patch } = input;
+      const touchesFollowUp =
+        "follow_up_stage" in patch || "follow_up_note" in patch || "follow_up_due" in patch;
+      if (touchesFollowUp) Object.assign(patch, { follow_up_at: new Date().toISOString() });
       const { error } = await supabase.from("service_requests").update(patch).eq("id", id);
       if (error) throw error;
     },
