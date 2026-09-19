@@ -5,6 +5,15 @@ import stevedores from "@/assets/site/m-stevedores-bright.jpg.asset.json";
 import husbandry from "@/assets/site/m-husbandry.jpg.asset.json";
 import underwater from "@/assets/site/m-underwater.jpg.asset.json";
 import shipmgmt from "@/assets/site/m-shipmgmt.jpg.asset.json";
+import bunker from "@/assets/site/m-bunker.jpg.asset.json";
+import bonded from "@/assets/site/m-bonded.jpg.asset.json";
+import sludge from "@/assets/site/m-sludge.jpg.asset.json";
+import armed from "@/assets/site/m-armed.jpg.asset.json";
+import mooring from "@/assets/site/m-mooring.jpg.asset.json";
+import charts from "@/assets/site/m-charts.jpg.asset.json";
+import securityBoat from "@/assets/site/m-securityboat.jpg.asset.json";
+import spares from "@/assets/site/m-spares.jpg.asset.json";
+
 
 export const Route = createFileRoute("/maritime")({
   head: () => ({
@@ -58,25 +67,53 @@ const FEATURED = [
 ] as const;
 
 const SERVICES = [
-  ["Bunker / Fresh Water Supply", "Timely delivery of marine fuel and potable water to vessels at berth or offshore."],
-  ["Ship Management", "Comprehensive technical and crew management for efficient vessel operations."],
-  ["Bonded Terminal", "Secure bonded storage and handling solutions for vessels and cargo in transit."],
-  ["Sludge-Slop Removal", "Safe and compliant disposal of marine waste, sludge, and oily water."],
+  [
+    "Sludge-Slop Removal",
+    "Safe and compliant disposal of marine waste, sludge, and oily water.",
+    sludge.url,
+  ],
+  [
+    "Bunker-Fresh Water Supply",
+    "Timely delivery of marine fuel and potable water to vessels at berth or offshore.",
+    bunker.url,
+  ],
+  [
+    "Ship Managment",
+    "Comprehensive technical and crew management for efficient vessel operations.",
+    shipmgmt.url,
+  ],
   [
     "Armed Men Onboard",
     "Provision of certified armed security personnel to ensure vessel protection in high-risk zones.",
+    armed.url,
   ],
-  ["Mooring Ropes", "Reliable supply of high-strength mooring ropes and deck equipment."],
+  [
+    "Mooring Ropes",
+    "Reliable supply of high-strength mooring ropes and deck equipment.",
+    mooring.url,
+  ],
   [
     "Admiralty Charts Publication",
     "Accurate nautical charts and official publications to support safe navigation.",
+    charts.url,
   ],
-  ["Security Boat Services", "Escort and patrol services for vessel protection and maritime safety."],
+  [
+    "Security Boat Services",
+    "Escort and patrol services for vessel protection and maritime safety.",
+    securityBoat.url,
+  ],
   [
     "Ship Spare Parts Supply & Repairs",
     "Sourcing and installation of quality spare parts with skilled repair support.",
+    spares.url,
+  ],
+  [
+    "Bonded Terminal",
+    "Secure bonded storage and handling solutions for vessels and cargo in transit.",
+    bonded.url,
   ],
 ] as const;
+
 
 function MaritimePage() {
   return (
