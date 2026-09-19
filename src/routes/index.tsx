@@ -275,7 +275,7 @@ const SERVICES = [
     blurb:
       "Bunker and fresh water supply, marine waste removal and offshore logistics support for energy operations at berth or at sea.",
     image: oilImage.url,
-    to: "/request" as const,
+    to: "/oil-gas" as const,
   },
 ];
 
