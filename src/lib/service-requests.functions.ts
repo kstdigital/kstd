@@ -76,6 +76,26 @@ export const submitServiceRequest = createServerFn({ method: "POST" })
       return { ok: false, message: "We could not save your request. Please try again or call us." };
     }
 
+    // Confirmation email from ops@ — never block the saved request on delivery.
+    try {
+      const { sendZeptoMail } = await import("./zeptomail.server");
+      const { quoteConfirmationHtml } = await import("./service-request-email.server");
+      await sendZeptoMail({
+        to: data.contact_email,
+        toName: data.contact_name,
+        sender: "ops",
+        subject: `We received your request — ${inserted.request_number}`,
+        html: quoteConfirmationHtml({
+          contactName: data.contact_name,
+          requestNumber: inserted.request_number,
+          serviceTitle: serviceTitle(data.service_type),
+          details,
+        }),
+      });
+    } catch (mailError) {
+      console.error("Quote confirmation email failed", mailError);
+    }
+
     return {
       ok: true,
       request_number: inserted.request_number,

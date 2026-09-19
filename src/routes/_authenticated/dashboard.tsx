@@ -107,6 +107,91 @@ function OverviewPage() {
         <StatCard label="Outstanding" value={formatMoney(outstanding)} trend="Attention" tone="negative" icon={<Clock3 className="h-4 w-4" />} />
       </div>
 
+      <Panel
+        title="Quote requests from the website"
+        description="Every “Get a quote” submission, newest first — open one to follow it up."
+        action={
+          <Link to="/support" className="text-xs font-bold uppercase text-primary">
+            Manage all
+          </Link>
+        }
+      >
+        {isLoading ? (
+          <EmptyState message="Loading quote requests…" />
+        ) : websiteQuotes.length === 0 ? (
+          <EmptyState message="No website quote requests yet." />
+        ) : (
+          <>
+            <div className="mb-4 grid gap-3 sm:grid-cols-3">
+              <StatCard
+                label="Quote requests"
+                value={String(websiteQuotes.length)}
+                trend="Website"
+                icon={<MailQuestion className="h-4 w-4" />}
+              />
+              <StatCard
+                label="Awaiting first contact"
+                value={String(
+                  websiteQuotes.filter((r) => (r.follow_up_stage ?? "new") === "new").length,
+                )}
+                tone="negative"
+                trend="Follow up"
+                icon={<Clock3 className="h-4 w-4" />}
+              />
+              <StatCard
+                label="Quotes sent"
+                value={String(websiteQuotes.filter((r) => r.follow_up_stage === "quote_sent").length)}
+                tone="positive"
+                trend="In play"
+                icon={<CircleDollarSign className="h-4 w-4" />}
+              />
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
+                    <th className="py-2 pr-3 text-left font-semibold">Reference</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Client</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Request</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Status</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Follow-up</th>
+                    <th className="py-2 text-left font-semibold">Received</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {websiteQuotes.slice(0, 8).map((r) => (
+                    <tr key={r.id} className="align-top">
+                      <td className="py-3 pr-3 font-bold">{r.request_number}</td>
+                      <td className="py-3 pr-3">
+                        <p className="font-semibold">{r.contact_name ?? "—"}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {r.contact_company ?? r.contact_email ?? ""}
+                        </p>
+                      </td>
+                      <td className="py-3 pr-3">
+                        <p className="max-w-[22rem] truncate">{r.subject}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {r.contact_phone ?? r.contact_email ?? ""}
+                        </p>
+                      </td>
+                      <td className="py-3 pr-3">
+                        <StatusBadge value={r.status} />
+                      </td>
+                      <td className="py-3 pr-3">
+                        <StatusBadge value={r.follow_up_stage ?? "new"} />
+                      </td>
+                      <td className="py-3 text-xs text-muted-foreground">
+                        {new Date(r.created_at).toLocaleDateString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </Panel>
+
       <div className="grid gap-4 xl:grid-cols-[1.35fr_.65fr]">
         {has("operations") && (
           <Panel
