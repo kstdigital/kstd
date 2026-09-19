@@ -74,7 +74,7 @@ export function ServicePageLayout({
               {lede}
             </p>
           </div>
-          <div className="relative border-t border-background/15">
+          <div className="relative border-t border-background/15 bg-foreground">
             <div className={shell}>
               <dl className="grid gap-px bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
                 {facts.map(([label, value]) => (
