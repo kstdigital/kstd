@@ -170,15 +170,30 @@ export function ServicePageLayout({
             </div>
 
             <div className="mt-px grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(([title, blurb], index) => (
-                <article key={title} className="bg-background p-6 md:p-8">
-                  <span className="font-display text-xs uppercase tracking-[0.2em] text-primary">
-                    {String(featured.length + index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg uppercase leading-tight">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{blurb}</p>
+              {services.map(([title, blurb, image], index) => (
+                <article key={title} className="flex flex-col bg-background">
+                  {image ? (
+                    <div className="overflow-hidden">
+                      <img
+                        src={image}
+                        alt={title}
+                        className="h-48 w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                        loading="lazy"
+                        width={640}
+                        height={400}
+                      />
+                    </div>
+                  ) : null}
+                  <div className="flex flex-1 flex-col p-6 md:p-8">
+                    <span className="font-display text-xs uppercase tracking-[0.2em] text-primary">
+                      {String(featured.length + index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-4 font-display text-lg uppercase leading-tight">{title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{blurb}</p>
+                  </div>
                 </article>
               ))}
+
             </div>
           </div>
         </section>
