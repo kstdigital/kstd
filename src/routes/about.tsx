@@ -40,20 +40,6 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/#services" },
-  { label: "Network", href: "/#network" },
-  { label: "Request service", href: "/request" },
-  { label: "Contact", href: "/#contact" },
-] as const;
-
-type RouteLink = "/" | "/about" | "/request";
-const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request"];
-function isRouteLink(href: string): href is RouteLink {
-  return (ROUTE_LINKS as string[]).includes(href);
-}
 
 const INDUSTRIES = [
   { icon: Anchor, label: "Maritime operations" },
