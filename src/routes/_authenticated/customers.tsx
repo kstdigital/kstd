@@ -8,6 +8,7 @@ import { sendPaymentReminder } from "@/lib/reminders.functions";
 import { sendPaymentReceipt } from "@/lib/receipts.functions";
 import { runOverdueRemindersNow } from "@/lib/marketing.functions";
 import { Checkbox } from "@/components/ui/checkbox";
+import { ReminderSchedule } from "@/components/dashboard/reminder-schedule";
 import { EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
