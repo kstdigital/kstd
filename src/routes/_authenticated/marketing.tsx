@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Megaphone, MailCheck, Users, AlertTriangle } from "lucide-react";
+import { Megaphone, MailCheck, Users, AlertTriangle, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { listMarketingAudience, sendMarketingCampaign } from "@/lib/marketing.functions";
+import { listMarketingAudience, sendMarketingCampaign, sendMarketingBroadcast } from "@/lib/marketing.functions";
 
 export const Route = createFileRoute("/_authenticated/marketing")({
   head: () => ({
@@ -305,5 +305,228 @@ function MarketingPage() {
         )}
       </Panel>
     </div>
+  );
+}
+
+type SavedContact = {
+  id: string;
+  email: string;
+  name: string | null;
+  company: string | null;
+};
+
+function BroadcastPanel() {
+  const queryClient = useQueryClient();
+  const sendBroadcast = useServerFn(sendMarketingBroadcast);
+
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+
+  const contacts = useQuery({
+    queryKey: ["marketing-contacts"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("marketing_contacts")
+        .select("id, email, name, company")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data as SavedContact[];
+    },
+  });
+
+  const saveContact = useMutation({
+    mutationFn: async () => {
+      const clean = email.trim().toLowerCase();
+      if (!clean.includes("@")) throw new Error("Enter a valid email address.");
+      const { error } = await supabase.from("marketing_contacts").insert({
+        email: clean,
+        name: name.trim() || null,
+        company: company.trim() || null,
+      });
+      if (error) throw new Error(error.message.includes("duplicate") ? "That address is already saved." : error.message);
+    },
+    onSuccess: () => {
+      toast.success("Email address saved.");
+      setEmail("");
+      setName("");
+      setCompany("");
+      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const removeContact = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("marketing_contacts").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+    },
+    onSuccess: () => {
+      toast.success("Address removed.");
+      setSelected([]);
+      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const broadcast = useMutation({
+    mutationFn: async () => {
+      const rows = (contacts.data ?? []).filter((c) => selected.includes(c.id));
+      if (rows.length === 0) throw new Error("Tick at least one email address.");
+      return sendBroadcast({
+        data: {
+          subject,
+          message,
+          recipients: rows.map((c) => ({ email: c.email, name: c.name })),
+        },
+      });
+    },
+    onSuccess: (result) => {
+      toast.success(result.message);
+      void queryClient.invalidateQueries({ queryKey: ["marketing-sends"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const list = contacts.data ?? [];
+
+  return (
+    <Panel
+      title="Marketing broadcast"
+      description="Save email addresses once, then send a branded email from marketing@ to whoever you tick."
+    >
+      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+        <div className="space-y-4">
+          <form
+            className="grid gap-3 sm:grid-cols-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              saveContact.mutate();
+            }}
+          >
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="bc-email">Email address</Label>
+              <Input
+                id="bc-email"
+                type="email"
+                placeholder="name@company.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="bc-name">Name (optional)</Label>
+              <Input id="bc-name" value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="bc-company">Company (optional)</Label>
+              <Input id="bc-company" value={company} onChange={(e) => setCompany(e.target.value)} />
+            </div>
+            <div className="sm:col-span-2">
+              <Button type="submit" variant="secondary" disabled={saveContact.isPending}>
+                {saveContact.isPending ? "Saving…" : "Save email address"}
+              </Button>
+            </div>
+          </form>
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase text-muted-foreground">
+                Saved addresses ({list.length})
+              </span>
+              {list.length > 0 && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() =>
+                    setSelected(selected.length === list.length ? [] : list.map((c) => c.id))
+                  }
+                >
+                  {selected.length === list.length ? "Clear all" : "Select all"}
+                </Button>
+              )}
+            </div>
+            {contacts.isLoading ? (
+              <EmptyState message="Loading saved addresses…" />
+            ) : list.length === 0 ? (
+              <EmptyState message="No saved email addresses yet." />
+            ) : (
+              <ul className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                {list.map((c) => (
+                  <li
+                    key={c.id}
+                    className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm"
+                  >
+                    <Checkbox
+                      id={`bc-${c.id}`}
+                      checked={selected.includes(c.id)}
+                      onCheckedChange={(checked) =>
+                        setSelected((prev) =>
+                          checked ? [...prev, c.id] : prev.filter((id) => id !== c.id),
+                        )
+                      }
+                    />
+                    <label htmlFor={`bc-${c.id}`} className="flex-1 cursor-pointer">
+                      <span className="block font-bold">{c.name ?? c.email}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        {c.name ? `${c.email}` : ""}
+                        {c.company ? `${c.name ? " · " : ""}${c.company}` : ""}
+                      </span>
+                    </label>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label={`Remove ${c.email}`}
+                      onClick={() => removeContact.mutate(c.id)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            broadcast.mutate();
+          }}
+        >
+          <div className="space-y-1.5">
+            <Label htmlFor="bc-subject">Subject</Label>
+            <Input
+              id="bc-subject"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              placeholder="News from King Shipping Trading"
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="bc-message">Message</Label>
+            <Textarea
+              id="bc-message"
+              rows={10}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Write the email your recipients will read."
+              required
+            />
+          </div>
+          <Button type="submit" disabled={broadcast.isPending || selected.length === 0}>
+            {broadcast.isPending
+              ? "Sending…"
+              : `Send to ${selected.length} address${selected.length === 1 ? "" : "es"}`}
+          </Button>
+        </form>
+      </div>
+    </Panel>
   );
 }
