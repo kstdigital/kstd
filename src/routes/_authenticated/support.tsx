@@ -452,6 +452,7 @@ function SupportPage() {
 }
 
 type FollowUpPatch = {
+  status?: string;
   follow_up_stage?: string;
   follow_up_note?: string | null;
   follow_up_due?: string | null;
@@ -540,6 +541,7 @@ function FollowUpEditor({
           onClick={() => {
             setStage("resolved");
             onSave({
+              status: "closed",
               follow_up_stage: "resolved",
               follow_up_note: note.trim() || null,
               follow_up_due: null,
