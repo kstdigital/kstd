@@ -233,7 +233,7 @@ function AboutPage() {
           </Link>
           <div className="flex flex-col gap-3 text-sm text-background/65 sm:flex-row sm:gap-6">
             <span className="flex items-center gap-2"><Phone className="h-4 w-4 text-primary" /> +234 916 125 1826</span>
-            <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Lagos, Nigeria</span>
+            <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> 27 Calucrick Road, Apapa 102272, Lagos</span>
           </div>
         </div>
       </footer>
