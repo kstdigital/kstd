@@ -251,25 +251,29 @@ function Stats() {
 const SERVICES = [
   {
     title: "Maritime Services",
-    blurb: "Global vessel and port operations support.",
+    blurb:
+      "Ship chandelling, port agency, stevedoring, underwater services and ship management — full support for vessels in port and offshore, 24/7.",
     image: maritimeImage.url,
     to: "/maritime" as const,
   },
   {
     title: "Construction",
-    blurb: "Infrastructure and building development.",
+    blurb:
+      "Road and bridge construction, culverts, schools, hospitals, housing and real estate development — delivered with precision, safety and efficiency.",
     image: constructionImage.url,
     to: "/construction" as const,
   },
   {
     title: "Logistics",
-    blurb: "Seamless freight and cargo solutions.",
+    blurb:
+      "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery.",
     image: logisticsImage.url,
     to: "/request" as const,
   },
   {
     title: "Oil & Gas",
-    blurb: "Offshore and energy logistics support.",
+    blurb:
+      "Bunker and fresh water supply, marine waste removal and offshore logistics support for energy operations at berth or at sea.",
     image: oilImage.url,
     to: "/request" as const,
   },
