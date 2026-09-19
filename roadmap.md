@@ -14,3 +14,10 @@
 - [ ] Add the ZeptoMail send token so reminders actually leave the building (saved as pending until then)
   - Invoices/receipts from accounts@kingshippingtradings.com, marketing from marketing@kingshippingtradings.com
   - Scheduled reminders dispatch endpoint exists (/api/public/send-due-reminders); schedule it once the token is in
+
+## Email + contact (done 19 Sep)
+- [x] Real phone/address/hours wired into chatbot knowledge, home page, About page
+- [x] ZEPTOMAIL_TOKEN saved; real sending verified (INV-2051 reminder delivered)
+- [x] Overdue reminder job: raises one reminder per overdue invoice/day, sends, logs status
+- [ ] Turn on automatic daily run (needs publish, then schedule against the live URL)
+- [ ] First staff account + per-role module verification (needs staff email from user)
