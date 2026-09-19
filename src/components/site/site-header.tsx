@@ -35,7 +35,7 @@ function isRouteLink(href: string): href is RouteLink {
 }
 
 const linkClass =
-  "whitespace-nowrap text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+  "whitespace-nowrap text-[0.7rem] font-semibold xl:text-[0.8rem] uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -83,7 +83,7 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center justify-center gap-5 lg:flex xl:gap-8">
+          <nav aria-label="Main" className="hidden min-w-0 items-center justify-center gap-4 px-2 lg:flex xl:gap-7">
             {NAV_LINKS.map((item) =>
               isRouteLink(item.href) ? (
                 <Link key={item.label} to={item.href} className={linkClass}>
