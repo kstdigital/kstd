@@ -1,7 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Phone } from "lucide-react";
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
+import { createFileRoute } from "@tanstack/react-router";
+import { ServicePageLayout } from "@/components/site/service-page";
 import freight from "@/assets/site/l-freight.jpg.asset.json";
 import warehouse from "@/assets/site/l-warehouse.jpg.asset.json";
 import bonded from "@/assets/site/m-bonded.jpg.asset.json";
@@ -9,17 +7,17 @@ import bonded from "@/assets/site/m-bonded.jpg.asset.json";
 export const Route = createFileRoute("/logistics")({
   head: () => ({
     meta: [
-      { title: "Logistics Services — King Shipping Trading" },
+      { title: "Logistics — King Shipping Trading" },
       {
         name: "description",
         content:
-          "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery, coordinated from our Lagos head office.",
+          "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery, with bonded storage and real-time tracking.",
       },
-      { property: "og:title", content: "Logistics — Freight Forwarding & Cargo Handling by Sea, Land and Air" },
+      { property: "og:title", content: "Logistics — Seamless Freight and Cargo Solutions" },
       {
         property: "og:description",
         content:
-          "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery.",
+          "Freight forwarding and cargo handling by sea, land and air, moving your goods from origin to final delivery.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,26 +27,29 @@ export const Route = createFileRoute("/logistics")({
   component: LogisticsPage,
 });
 
-const SERVICES = [
+const FEATURED = [
   {
     title: "Freight Forwarding",
     blurb:
       "Freight forwarding by sea, land and air — one coordinated network moving your goods from origin to final delivery.",
     image: freight.url,
+    alt: "Freight being moved through a terminal",
   },
   {
     title: "Cargo Handling",
     blurb: "Professional cargo handling by sea, land and air, managed end to end.",
     image: warehouse.url,
+    alt: "Cargo handled inside a warehouse facility",
   },
   {
     title: "Bonded Terminal",
     blurb: "Secure bonded storage and handling solutions for vessels and cargo in transit.",
     image: bonded.url,
+    alt: "Bonded terminal storage area",
   },
 ] as const;
 
-const TEXT_SERVICES = [
+const SERVICES = [
   [
     "End-to-End Movement",
     "From origin to final delivery, your goods move through one coordinated logistics network.",
@@ -57,99 +58,39 @@ const TEXT_SERVICES = [
     "Global Reach",
     "With a strategic presence across Africa, Asia, Europe, and South America, we serve clients worldwide.",
   ],
-  [
-    "Real-Time Tracking",
-    "Follow your shipment at every stage with our real-time tracking system.",
-  ],
+  ["Real-Time Tracking", "Follow your shipment at every stage with our real-time tracking system."],
 ] as const;
 
 function LogisticsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
-      <main>
-        <section className="relative overflow-hidden bg-foreground text-background">
-          <img
-            src={freight.url}
-            alt="Freight and cargo in motion through a King Shipping Trading logistics corridor"
-            className="absolute inset-0 h-full w-full object-cover opacity-30"
-            width={1600}
-            height={560}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/85 to-foreground/40" />
-          <div className="relative mx-auto max-w-[1400px] px-4 pb-16 pt-20 md:px-6 md:pb-24 md:pt-28 lg:px-10">
-            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary-foreground/70">
-              Freight forwarding · Cargo handling
-            </p>
-            <h1 className="mt-6 max-w-4xl font-display text-[2.4rem] uppercase leading-[0.98] sm:text-6xl md:text-[4.2rem]">
-              Your goods, moved end to end
-            </h1>
-            <p className="mt-8 max-w-3xl text-base leading-relaxed text-background/75 md:text-lg">
-              Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your
-              goods from origin to final delivery. Coordinated from our Lagos head office and backed by
-              a strategic presence across Africa, Asia, Europe, and South America.
-            </p>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-[1400px] px-4 py-16 md:px-6 md:py-24 lg:px-10">
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
-            Logistics services
-          </p>
-          <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service) => (
-              <article key={service.title} className="group bg-card">
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    loading="lazy"
-                    width={640}
-                    height={400}
-                  />
-                </div>
-                <div className="p-6 md:p-8">
-                  <h2 className="font-display text-lg uppercase leading-tight">{service.title}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.blurb}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-px grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {TEXT_SERVICES.map(([title, blurb]) => (
-              <article key={title} className="bg-secondary p-6 md:p-8">
-                <h2 className="font-display text-lg uppercase leading-tight">{title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{blurb}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-primary text-primary-foreground">
-          <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-4 py-14 md:flex-row md:items-center md:justify-between md:px-6 md:py-20 lg:px-10">
-            <h2 className="max-w-2xl font-display text-3xl uppercase leading-[1.05] sm:text-4xl">
-              Request a quote for your next shipment
-            </h2>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                to="/request"
-                className="inline-flex items-center gap-3 bg-primary-foreground px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary"
-              >
-                Request a service <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <a
-                href="tel:+2349161251826"
-                className="inline-flex items-center gap-3 border border-primary-foreground/60 px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-primary-foreground hover:text-primary"
-              >
-                <Phone className="h-4 w-4" aria-hidden /> +234 916 125 1826
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </div>
+    <ServicePageLayout
+      eyebrow="Seamless freight and cargo solutions"
+      title="Your goods, moved end to end"
+      lede="Freight forwarding and cargo handling by sea, land and air — one coordinated network from origin to final delivery."
+      heroImage={freight.url}
+      heroAlt="Freight containers being moved through a terminal"
+      facts={[
+        ["Head office", "Lagos, Nigeria"],
+        ["Modes", "Sea · Land · Air"],
+        ["Coverage", "Africa, Asia, Europe, South America"],
+        ["Visibility", "Real-time tracking"],
+      ]}
+      statement="One coordinated network, from origin to final delivery."
+      statementBody={[
+        "We provide freight forwarding and cargo handling by sea, land and air — moving your goods through a single coordinated logistics network from origin to final delivery, with secure bonded storage where it is needed.",
+        "With a strategic presence across Africa, Asia, Europe, and South America, we serve clients worldwide, and our real-time tracking system lets you follow your shipment at every stage.",
+      ]}
+      statementImage={warehouse.url}
+      statementAlt="Cargo stored and handled inside a warehouse facility"
+      capabilitiesLabel="Logistics services"
+      featured={FEATURED}
+      services={SERVICES}
+      ctaHeading="Request a quote for your next shipment"
+      related={[
+        { to: "/maritime", label: "Maritime Services" },
+        { to: "/oil-gas", label: "Oil & Gas" },
+        { to: "/construction", label: "Construction" },
+      ]}
+    />
   );
 }
