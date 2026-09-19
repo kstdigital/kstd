@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as RequestRouteImport } from './routes/request'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
@@ -44,6 +45,11 @@ const AboutRoute = AboutRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstructionRoute = ConstructionRouteImport.update({
+  id: '/construction',
+  path: '/construction',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaritimeRoute = MaritimeRouteImport.update({
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/construction': typeof ConstructionRoute
   '/maritime': typeof MaritimeRoute
   '/request': typeof RequestRoute
   '/customers': typeof AuthenticatedCustomersRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/construction': typeof ConstructionRoute
   '/maritime': typeof MaritimeRoute
   '/request': typeof RequestRoute
   '/customers': typeof AuthenticatedCustomersRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/construction': typeof ConstructionRoute
   '/maritime': typeof MaritimeRoute
   '/request': typeof RequestRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/construction'
     | '/maritime'
     | '/request'
     | '/customers'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/construction'
     | '/maritime'
     | '/request'
     | '/customers'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/auth'
+    | '/construction'
     | '/maritime'
     | '/request'
     | '/_authenticated/customers'
@@ -232,6 +244,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  ConstructionRoute: typeof ConstructionRoute
   MaritimeRoute: typeof MaritimeRoute
   RequestRoute: typeof RequestRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/construction': {
+      id: '/construction'
+      path: '/construction'
+      fullPath: '/construction'
+      preLoaderRoute: typeof ConstructionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maritime': {
@@ -394,6 +414,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  ConstructionRoute: ConstructionRoute,
   MaritimeRoute: MaritimeRoute,
   RequestRoute: RequestRoute,
   ApiChatRoute: ApiChatRoute,
