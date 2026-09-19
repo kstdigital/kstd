@@ -76,11 +76,16 @@ export const importClientsAndInvoices = createServerFn({ method: "POST" })
       let customerId = existing?.id as string | undefined;
 
       if (customerId) {
-        const patch: Record<string, string> = {};
-        if (row.contact_name) patch["contact_name"] = row.contact_name;
-        if (row.email) patch["email"] = row.email;
-        if (row.phone) patch["phone"] = row.phone;
-        if (row.country) patch["country"] = row.country;
+        const patch: {
+          contact_name?: string;
+          email?: string;
+          phone?: string;
+          country?: string;
+        } = {};
+        if (row.contact_name) patch.contact_name = row.contact_name;
+        if (row.email) patch.email = row.email;
+        if (row.phone) patch.phone = row.phone;
+        if (row.country) patch.country = row.country;
         if (Object.keys(patch).length > 0) {
           const { error } = await supabaseAdmin.from("customers").update(patch).eq("id", customerId);
           if (error) {
