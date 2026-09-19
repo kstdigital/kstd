@@ -133,15 +133,28 @@ function MarketingPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Templates" value={String(TEMPLATES.length)} icon={Megaphone} tone="info" />
+        <StatCard
+          label="Templates"
+          value={String(TEMPLATES.length)}
+          icon={<Megaphone className="h-4 w-4" />}
+        />
         <StatCard
           label="Clients in audience"
           value={String(audience.data?.length ?? 0)}
-          icon={Users}
-          tone="info"
+          icon={<Users className="h-4 w-4" />}
         />
-        <StatCard label="Emails sent (recent)" value={String(sentCount)} icon={MailCheck} tone="success" />
-        <StatCard label="Failed (recent)" value={String(failedCount)} icon={AlertTriangle} tone="warning" />
+        <StatCard
+          label="Emails sent (recent)"
+          value={String(sentCount)}
+          icon={<MailCheck className="h-4 w-4" />}
+          tone="positive"
+        />
+        <StatCard
+          label="Failed (recent)"
+          value={String(failedCount)}
+          icon={<AlertTriangle className="h-4 w-4" />}
+          tone="negative"
+        />
       </div>
 
       <Panel title="Choose a template" description="Each template picks its own audience automatically.">

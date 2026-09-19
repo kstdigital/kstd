@@ -2,6 +2,7 @@ import {
   Banknote,
   LayoutDashboard,
   LifeBuoy,
+  Megaphone,
   Ship,
   Users,
   UserCog,
@@ -67,6 +68,13 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Client progress",
     icon: Rocket,
     roles: ["operations", "customer_service"],
+  },
+  {
+    to: "/marketing",
+    label: "Marketing",
+    hint: "Client emails",
+    icon: Megaphone,
+    roles: ["content_manager", "customer_service", "finance"],
   },
   {
     to: "/staff",
