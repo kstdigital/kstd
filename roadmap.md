@@ -41,4 +41,5 @@
 - [x] Shared SiteHeader/SiteFooter across /, /about, /maritime, /construction
 - [x] New pages: /maritime (13 services), /construction (9 services) from the live site's text
 - [x] Real company photos imported from the current site as CDN assets, lazy-loaded
-- [ ] Oil & Gas and Logistics detail pages: original site has no real copy (404 / lorem ipsum) — need text from the team
+- [x] Oil & Gas (/oil-gas) and Logistics (/logistics) detail pages built from existing company wording (homepage blurbs + About text) — original site still has no dedicated copy there; replace with the team's own wording if/when provided
+- [x] "Request service" removed from the main nav (form still reachable via "Get a quote" button and homepage cards); nav is now Home, About, Maritime, Logistics, Oil & Gas, Construction, Contact
