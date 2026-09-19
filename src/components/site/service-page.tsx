@@ -133,21 +133,27 @@ export function ServicePageLayout({
                   key={service.title}
                   className="group grid items-stretch gap-0 border-t border-border bg-background md:grid-cols-12"
                 >
+                  {service.image ? (
+                    <div
+                      className={`overflow-hidden md:col-span-6 lg:col-span-5 ${
+                        index % 2 === 1 ? "md:order-2" : ""
+                      }`}
+                    >
+                      <img
+                        src={service.image}
+                        alt={service.alt ?? service.title}
+                        className="h-full min-h-[240px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        loading="lazy"
+                        width={800}
+                        height={560}
+                      />
+                    </div>
+                  ) : null}
                   <div
-                    className={`overflow-hidden md:col-span-6 lg:col-span-5 ${
-                      index % 2 === 1 ? "md:order-2" : ""
+                    className={`flex flex-col justify-center gap-4 p-6 md:p-10 lg:p-14 ${
+                      service.image ? "md:col-span-6 lg:col-span-7" : "md:col-span-12"
                     }`}
                   >
-                    <img
-                      src={service.image}
-                      alt={service.alt ?? service.title}
-                      className="h-full min-h-[240px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      loading="lazy"
-                      width={800}
-                      height={560}
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center gap-4 p-6 md:col-span-6 md:p-10 lg:col-span-7 lg:p-14">
                     <span className="font-display text-sm uppercase tracking-[0.2em] text-primary">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -160,6 +166,7 @@ export function ServicePageLayout({
                   </div>
                 </article>
               ))}
+
             </div>
 
             <div className="mt-px grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
