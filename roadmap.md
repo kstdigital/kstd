@@ -32,5 +32,6 @@
 - [x] Follow-up stage/note/next-date on every service request (Support requests & quotes)
 - [x] Admin-set daily reminder schedule (on/off + hour) in app_settings, honoured by /api/public/send-due-reminders (?force=1 bypasses)
 - [x] Chatbot already wired to real FAQs, quotes and escalation to +234 916 125 1826 / info@kingshippingtradings.com
-- [ ] Real clients + invoices: waiting on the client list from the user (names, contacts, amounts, due dates)
+- [x] Import screen in the workspace (/import): paste or upload CSV of clients + invoices, preview, and a "Delete demo clients" button (Finance / Super Admin only)
+- [ ] Real clients + invoices actually entered by the team through /import, then demo records deleted
 - [ ] Attach the daily run to a schedule against the published URL
