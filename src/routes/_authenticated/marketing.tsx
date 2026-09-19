@@ -264,7 +264,10 @@ function MarketingPage() {
         </Panel>
       </div>
 
+      <BroadcastPanel />
+
       <Panel title="Send history" description="Every marketing email and how it was received.">
+
         {(history.data ?? []).length === 0 ? (
           <EmptyState message="No marketing emails sent yet." />
         ) : (
