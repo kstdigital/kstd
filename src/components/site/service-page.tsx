@@ -10,7 +10,7 @@ const eyebrow = "text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-p
 export type FeaturedService = {
   title: string;
   blurb: string;
-  image: string;
+  image?: string;
   alt?: string;
 };
 
