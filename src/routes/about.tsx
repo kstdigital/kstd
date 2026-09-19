@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Anchor,
@@ -7,14 +6,12 @@ import {
   CheckCircle2,
   Flame,
   MapPin,
-  Menu,
-  Phone,
   Ship,
   Truck,
-  X,
 } from "lucide-react";
-import heroPort from "@/assets/hero-port.jpg";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import heroPort from "@/assets/site/about4.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
