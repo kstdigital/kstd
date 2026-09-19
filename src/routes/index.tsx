@@ -4,16 +4,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import heroImage from "@/assets/site/m-stevedores.jpg.asset.json";
-import aboutImage from "@/assets/site/about.jpg.asset.json";
+import aboutImage from "@/assets/site/l-freight.jpg.asset.json";
 import aboutImageWide from "@/assets/site/about4.jpg.asset.json";
 import process1 from "@/assets/site/process-1.jpg.asset.json";
 import process2 from "@/assets/site/process-2.jpg.asset.json";
 import process3 from "@/assets/site/process-3.jpg.asset.json";
-import faqImage from "@/assets/site/faq1.jpg.asset.json";
-import maritimeImage from "@/assets/site/m-husbandry.jpg.asset.json";
-import logisticsImage from "@/assets/site/l-freight.jpg.asset.json";
-import oilImage from "@/assets/site/oil.jpg.asset.json";
-import constructionImage from "@/assets/site/c-road.jpg.asset.json";
+import faqImage from "@/assets/site/l-warehouse.jpg.asset.json";
+import maritimeImage from "@/assets/site/about.jpg.asset.json";
+import logisticsImage from "@/assets/site/c-road.jpg.asset.json";
+import oilImage from "@/assets/site/m-underwater.jpg.asset.json";
+import constructionImage from "@/assets/site/m-husbandry.jpg.asset.json";
 import {
   AlertTriangle,
   ArrowRight,
@@ -126,7 +126,8 @@ function Hero() {
         </div>
       </div>
       <div className="relative border-t border-background/15">
-        <div className={`${shell} grid gap-px bg-background/15 sm:grid-cols-2 lg:grid-cols-4`}>
+        <div className={shell}>
+          <div className="grid gap-px bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Maritime Services", "Global vessel and port operations support."],
             ["Logistics", "Seamless freight and cargo solutions."],
@@ -137,7 +138,8 @@ function Hero() {
               <h2 className="font-display text-base uppercase leading-tight">{title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-background/60">{blurb}</p>
             </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -152,13 +154,15 @@ function TrustPoints() {
   ];
   return (
     <section className="border-b border-border bg-secondary">
-      <div className={`${shell} grid gap-px bg-border md:grid-cols-3`}>
+      <div className={shell}>
+        <div className="grid gap-px bg-border md:grid-cols-3">
         {points.map((point, i) => (
           <div key={point} className="flex items-start gap-5 bg-secondary px-6 py-10">
             <span className="font-display text-sm text-primary">0{i + 1}</span>
             <p className="text-base font-semibold leading-snug text-foreground">{point}</p>
           </div>
         ))}
+        </div>
       </div>
     </section>
   );
@@ -171,7 +175,7 @@ function About() {
         <div className="grid grid-cols-2 gap-4">
           <img
             src={aboutImage.url}
-            alt="King Shipping Trading operations team at work"
+            alt="Containers stacked at a King Shipping Trading terminal"
             className="h-full w-full object-cover"
             loading="lazy"
             width={640}
@@ -224,7 +228,8 @@ function About() {
 function Stats() {
   return (
     <section className="bg-foreground text-background">
-      <div className={`${shell} grid gap-px bg-background/15 sm:grid-cols-3`}>
+      <div className={shell}>
+        <div className="grid gap-px bg-background/15 sm:grid-cols-3">
         {[
           ["500+", "Clients Worldwide"],
           ["20+", "Countries covered"],
@@ -237,6 +242,7 @@ function Stats() {
             </p>
           </div>
         ))}
+        </div>
       </div>
     </section>
   );
@@ -507,12 +513,14 @@ function Industries() {
   const items = ["Global Logistics", "Maritime Services", "Oil & Gas", "Real time tracking"];
   return (
     <section className="border-y border-border bg-primary text-primary-foreground">
-      <div className={`${shell} grid gap-px bg-primary-foreground/20 sm:grid-cols-2 lg:grid-cols-4`}>
-        {items.map((item) => (
-          <div key={item} className="bg-primary px-6 py-10">
-            <h2 className="font-display text-lg uppercase leading-tight">{item}</h2>
-          </div>
-        ))}
+      <div className={shell}>
+        <div className="grid gap-px bg-primary-foreground/20 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <div key={item} className="bg-primary px-6 py-10">
+              <h2 className="font-display text-lg uppercase leading-tight">{item}</h2>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -613,7 +621,7 @@ function Faq() {
         </div>
         <img
           src={faqImage.url}
-          alt="King Shipping Trading team coordinating a cargo operation"
+          alt="Warehouse storage aisles holding palletised cargo"
           className="h-full w-full object-cover"
           loading="lazy"
           width={800}
