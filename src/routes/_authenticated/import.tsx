@@ -7,7 +7,7 @@ import { EmptyState, Panel, StatCard } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useRoles } from "@/hooks/use-session";
+import { useRoles, useSession } from "@/hooks/use-session";
 import {
   deleteDemoRecords,
   importClientsAndInvoices,
@@ -114,7 +114,8 @@ function parseRows(text: string): { rows: ImportRow[]; problems: string[] } {
 
 function ImportPage() {
   const queryClient = useQueryClient();
-  const { has } = useRoles();
+  const { user } = useSession();
+  const { has } = useRoles(user?.id);
   const canImport = has("finance");
   const runImport = useServerFn(importClientsAndInvoices);
   const runCleanup = useServerFn(deleteDemoRecords);
@@ -171,7 +172,7 @@ function ImportPage() {
         <StatCard
           label="Lines skipped"
           value={String(parsed.problems.length)}
-          tone={parsed.problems.length > 0 ? "negative" : undefined}
+          tone={parsed.problems.length > 0 ? "negative" : "default"}
         />
       </div>
 
