@@ -4,10 +4,10 @@
 export const CONTACT = {
   company: "King Shipping Trading & Marine Services (KSTMS)",
   site: "https://kingshippingtradings.com",
-  phone: "+234 806 000 0000",
+  phone: "+234 916 125 1826",
   email: "info@kingshippingtradings.com",
-  hq: "Lagos, Nigeria",
-  hours: "Monday to Friday, 08:00–18:00 WAT (West Africa Time). Vessel operations run 24/7.",
+  hq: "27 Calucrick Road, Apapa 102272, Lagos, Nigeria",
+  hours: "Monday to Saturday, 7:00am – 7:00pm (West Africa Time). Vessel operations run 24/7.",
 };
 
 export const SUPPORT_FAQS: { q: string; a: string }[] = [

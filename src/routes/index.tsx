@@ -592,7 +592,7 @@ function CtaBand() {
               <MapPin className="mt-0.5 h-5 w-5 flex-none text-primary" />
               <span>
                 <span className="block font-bold uppercase tracking-wide">King Shipping Trading</span>
-                <span className="block text-muted-foreground">Lagos, Nigeria</span>
+                <span className="block text-muted-foreground">27 Calucrick Road, Apapa 102272, Lagos, Nigeria</span>
               </span>
             </li>
             <li className="flex items-start gap-3">
