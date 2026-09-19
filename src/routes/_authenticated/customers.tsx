@@ -376,6 +376,11 @@ King Shipping Trading & Marine Services`,
         <StatCard label="Received" value={formatMoney(totals.paid)} tone="positive" />
       </div>
 
+      <div>
+        <ReminderSchedule canEdit={canRecordPayments} />
+
+      </div>
+
       <Panel
         title="Accounts"
         action={
