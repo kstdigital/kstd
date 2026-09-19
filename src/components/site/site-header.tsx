@@ -7,13 +7,29 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Maritime", href: "/maritime" },
+  { label: "Logistics", href: "/logistics" },
+  { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
-  { label: "Request service", href: "/request" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-type RouteLink = "/" | "/about" | "/request" | "/maritime" | "/construction";
-const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request", "/maritime", "/construction"];
+type RouteLink =
+  | "/"
+  | "/about"
+  | "/request"
+  | "/maritime"
+  | "/construction"
+  | "/logistics"
+  | "/oil-gas";
+const ROUTE_LINKS: RouteLink[] = [
+  "/",
+  "/about",
+  "/request",
+  "/maritime",
+  "/construction",
+  "/logistics",
+  "/oil-gas",
+];
 function isRouteLink(href: string): href is RouteLink {
   return (ROUTE_LINKS as string[]).includes(href);
 }
