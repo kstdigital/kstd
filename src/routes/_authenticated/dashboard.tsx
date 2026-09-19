@@ -3,7 +3,16 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { Bar, EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
-import { ArrowUpRight, Boxes, CircleDollarSign, Clock3, LifeBuoy, Ship, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Boxes,
+  CircleDollarSign,
+  Clock3,
+  LifeBuoy,
+  MailQuestion,
+  Ship,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -62,6 +71,7 @@ function OverviewPage() {
     .filter((inv) => inv.status === "paid")
     .reduce((sum, inv) => sum + Number(inv.amount), 0);
   const balances = customers.reduce((sum, c) => sum + Number(c.balance), 0);
+  const websiteQuotes = requests.filter((r) => r.source === "website");
 
   return (
     <div className="mx-auto max-w-[1500px] space-y-6">
