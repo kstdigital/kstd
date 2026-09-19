@@ -270,6 +270,9 @@ function SupportPage() {
                           <div className="mt-1">
                             <StatusBadge value={r.status} />
                           </div>
+                          <span className="mt-1 block text-xs text-muted-foreground">
+                            Follow-up: {stageLabel(r.follow_up_stage ?? "new")}
+                          </span>
                         </td>
                         <td className="py-3">
                           <Button
