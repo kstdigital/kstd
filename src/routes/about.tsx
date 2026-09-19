@@ -1,17 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import {
-  Anchor,
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Flame,
-  MapPin,
-  Ship,
-  Truck,
-} from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Anchor, ArrowRight, Building2, Flame, MapPin, Phone, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import heroPort from "@/assets/site/about4.jpg.asset.json";
+import statementImage from "@/assets/site/about.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -32,7 +24,6 @@ export const Route = createFileRoute("/about")({
           "Our mission, vision, global network and commitment to safe, innovative maritime and industrial solutions.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/about" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -40,13 +31,22 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+const shell = "mx-auto max-w-[1400px] px-4 md:px-6 lg:px-10";
+const eyebrow = "text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary";
+
+const FACTS = [
+  ["Head office", "Lagos, Nigeria"],
+  ["Clients worldwide", "32K+"],
+  ["Countries covered", "154+"],
+  ["Delivered packages", "8,845"],
+] as const;
 
 const INDUSTRIES = [
   { icon: Anchor, label: "Maritime operations" },
   { icon: Truck, label: "Freight logistics" },
   { icon: Flame, label: "Oil & gas" },
   { icon: Building2, label: "Construction" },
-];
+] as const;
 
 const OFFICES = [
   "Lagos, Nigeria — Head Office",
@@ -59,7 +59,14 @@ const OFFICES = [
   "Brazil",
   "Bangladesh",
   "Greece",
-];
+] as const;
+
+const RELATED = [
+  { to: "/maritime", label: "Maritime services" },
+  { to: "/logistics", label: "Logistics" },
+  { to: "/oil-gas", label: "Oil & gas" },
+  { to: "/construction", label: "Construction" },
+] as const;
 
 function AboutPage() {
   return (
@@ -67,141 +74,221 @@ function AboutPage() {
       <SiteHeader trackHref="/#track" />
 
       <main>
-        <section className="relative min-h-[72vh] overflow-hidden bg-foreground text-background">
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-foreground text-background">
           <img
             src={heroPort.url}
             alt="A container vessel operating in a busy international port"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
-            width={1920}
-            height={1080}
+            className="absolute inset-0 h-full w-full object-cover opacity-45"
+            width={1600}
+            height={760}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/80 to-foreground/20" />
-          <div className="relative mx-auto flex min-h-[72vh] max-w-7xl flex-col justify-end px-4 pb-16 pt-28 md:px-6 md:pb-24">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary-foreground/80">
+          <div className="absolute inset-0 bg-gradient-to-br from-foreground/92 via-foreground/70 to-foreground/30" />
+          <div className={`${shell} relative pb-14 pt-20 md:pb-20 md:pt-28 lg:pt-32`}>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-background/60">
               About King Shipping Trading
             </p>
-            <h1 className="mt-5 max-w-5xl font-display text-5xl text-background sm:text-7xl md:text-8xl">
-              Committed to quality,
-              <br />
-              <span className="text-primary">safety &amp; global impact</span>
+            <h1 className="mt-7 max-w-4xl font-display text-[2.5rem] uppercase leading-[0.96] sm:text-6xl md:text-[4.4rem] lg:text-[5rem]">
+              Committed to quality, safety &amp; global impact
             </h1>
-            <p className="mt-7 max-w-2xl text-base font-medium leading-relaxed text-background/80 md:text-lg">
-              Dedicated to delivering reliable, innovative, and comprehensive solutions to clients worldwide across maritime operations, logistics, oil &amp; gas, and construction.
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-background/75 md:text-lg">
+              Dedicated to delivering reliable, innovative, and comprehensive solutions to clients
+              worldwide across maritime operations, logistics, oil &amp; gas, and construction.
             </p>
           </div>
+          <div className="relative border-t border-background/15 bg-foreground">
+            <div className={shell}>
+              <dl className="grid gap-px bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
+                {FACTS.map(([label, value]) => (
+                  <div key={label} className="bg-foreground/95 px-6 py-7">
+                    <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-background/50">
+                      {label}
+                    </dt>
+                    <dd className="mt-2 font-display text-xl uppercase leading-tight">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </section>
 
-        <section className="border-b border-border">
-          <div className="mx-auto grid max-w-7xl lg:grid-cols-[0.9fr_1.5fr]">
-            <div className="bg-primary p-8 text-primary-foreground md:p-12 lg:p-16">
-              <Ship className="h-10 w-10" />
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.25em] text-primary-foreground/75">
-                Who we are
-              </p>
-              <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-                One network.
-                <br />Global reach.
-                <br />Unified solutions.
+        {/* Who we are */}
+        <section className={`${shell} py-16 md:py-24 lg:py-28`}>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className={eyebrow}>Who we are</p>
+              <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl md:text-[2.9rem]">
+                One network. Global reach. Unified solutions.
+              </h2>
+              <div className="mt-8 max-w-2xl space-y-5 text-[0.98rem] leading-relaxed text-muted-foreground md:text-base">
+                <p>
+                  <strong className="font-semibold text-foreground">King Shipping Trading</strong> is
+                  a globally integrated maritime, logistics, oil &amp; gas, and construction service
+                  provider, headquartered in Lagos, Nigeria. Founded by a consortium of seasoned
+                  maritime professionals, our company has rapidly evolved into a trusted global
+                  partner for end-to-end maritime and industrial solutions.
+                </p>
+                <p>
+                  With a strategic presence across Africa, Asia, Europe, and South America, our
+                  operations are built upon deep industry expertise, agile global connectivity, and a
+                  commitment to operational excellence. We deliver innovative, safe, and
+                  cost-effective solutions tailored to the dynamic needs of shipping, offshore
+                  energy, logistics, infrastructure development, and marine support clients.
+                </p>
+                <p>
+                  Our comprehensive services portfolio, commitment to sustainability, and
+                  customer-first ethos position us not only as service providers, but as strategic
+                  partners to governments, multinational corporations, and private enterprises
+                  worldwide.
+                </p>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <img
+                src={statementImage.url}
+                alt="Port operations supporting vessels alongside the quay"
+                className="aspect-[4/5] w-full object-cover"
+                loading="lazy"
+                width={720}
+                height={900}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Mission & vision */}
+        <section className="border-t border-border bg-secondary/40">
+          <div className={`${shell} py-16 md:py-24`}>
+            <p className={eyebrow}>Mission &amp; vision</p>
+            <div className="mt-12 grid gap-px bg-border lg:grid-cols-2">
+              <article className="bg-foreground p-8 text-background md:p-12 lg:p-14">
+                <span className="font-display text-sm uppercase tracking-[0.2em] text-primary">01</span>
+                <h3 className="mt-6 font-display text-2xl uppercase leading-[1.05] md:text-[2rem]">
+                  Our mission
+                </h3>
+                <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-background/70">
+                  To deliver world class, innovative, and integrated maritime, logistics, oil &amp;
+                  gas, and construction solutions that exceed client expectations, foster
+                  sustainable development, and drive industrial growth across global markets.
+                </p>
+              </article>
+              <article className="bg-primary p-8 text-primary-foreground md:p-12 lg:p-14">
+                <span className="font-display text-sm uppercase tracking-[0.2em] text-primary-foreground/60">
+                  02
+                </span>
+                <h3 className="mt-6 font-display text-2xl uppercase leading-[1.05] md:text-[2rem]">
+                  Our vision
+                </h3>
+                <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-primary-foreground/85">
+                  To become the world’s most trusted African born industrial service provider, known
+                  for operational excellence, strategic partnerships, and transformative impact
+                  across the global maritime and energy value chain.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Industries */}
+        <section className={`${shell} py-16 md:py-24`}>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className={eyebrow}>Industries we serve</p>
+              <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl">
+                Expertise built for complex operations
               </h2>
             </div>
-            <div className="space-y-6 px-4 py-14 text-base leading-relaxed text-muted-foreground md:px-12 md:py-20 lg:px-16">
-              <p>
-                <strong className="font-extrabold text-foreground">King Shipping Trading</strong> is a globally integrated maritime, logistics, oil &amp; gas, and construction service provider, headquartered in Lagos, Nigeria. Founded by a consortium of seasoned maritime professionals, our company has rapidly evolved into a trusted global partner for end-to-end maritime and industrial solutions.
-              </p>
-              <p>
-                With a strategic presence across Africa, Asia, Europe, and South America, our operations are built upon deep industry expertise, agile global connectivity, and a commitment to operational excellence. We deliver innovative, safe, and cost-effective solutions tailored to the dynamic needs of shipping, offshore energy, logistics, infrastructure development, and marine support clients.
-              </p>
-              <p>
-                Our comprehensive services portfolio, commitment to sustainability, and customer-first ethos position us not only as service providers, but as strategic partners to governments, multinational corporations, and private enterprises worldwide.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.4fr] lg:gap-20">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Industries we serve</p>
-              <h2 className="mt-4 font-display text-4xl sm:text-5xl">Expertise built for complex operations</h2>
-            </div>
-            <div className="grid border-l border-t border-border sm:grid-cols-2">
-              {INDUSTRIES.map(({ icon: Icon, label }) => (
-                <div key={label} className="flex min-h-40 flex-col justify-between border-b border-r border-border p-6 md:p-8">
-                  <Icon className="h-7 w-7 text-primary" />
-                  <p className="mt-8 text-lg font-extrabold uppercase text-foreground">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-secondary">
-          <div className="mx-auto grid max-w-7xl gap-px bg-border lg:grid-cols-2">
-            <article className="bg-foreground p-8 text-background md:p-14">
-              <span className="font-display text-7xl text-primary/80">01</span>
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.25em] text-background/60">Our mission</p>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl">Deliver world-class integrated solutions</h2>
-              <p className="mt-6 max-w-xl leading-relaxed text-background/70">
-                To deliver world class, innovative, and integrated maritime, logistics, oil &amp; gas, and construction solutions that exceed client expectations, foster sustainable development, and drive industrial growth across global markets.
-              </p>
-            </article>
-            <article className="bg-primary p-8 text-primary-foreground md:p-14">
-              <span className="font-display text-7xl text-primary-foreground/40">02</span>
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.25em] text-primary-foreground/70">Our vision</p>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl">The world’s most trusted African-born provider</h2>
-              <p className="mt-6 max-w-xl leading-relaxed text-primary-foreground/80">
-                To become the world’s most trusted African born industrial service provider, known for operational excellence, strategic partnerships, and transformative impact across the global maritime and energy value chain.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Our global network</p>
-              <h2 className="mt-4 font-display text-4xl sm:text-5xl">Positioned to respond anywhere, anytime</h2>
-              <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-                King Shipping Trading provides seamless global operations from our head office in Nigeria and through regional offices across Africa, Asia, Europe, and South America. This network allows our experienced teams to respond swiftly and effectively to every client demand.
-              </p>
-            </div>
-            <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
-              {OFFICES.map((office) => (
-                <div key={office} className="flex items-center gap-3 bg-background px-5 py-5 font-bold">
-                  <MapPin className="h-4 w-4 shrink-0 text-primary" />
-                  {office}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-y border-border bg-secondary">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {[
-              ["32K+", "Clients worldwide"],
-              ["154+", "Countries covered"],
-              ["8,845", "Delivered packages"],
-            ].map(([value, label]) => (
-              <div key={label} className="p-8 text-center md:p-12">
-                <p className="font-display text-5xl text-primary md:text-6xl">{value}</p>
-                <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+            <div className="lg:col-span-7">
+              <div className="grid gap-px bg-border sm:grid-cols-2">
+                {INDUSTRIES.map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="flex min-h-40 flex-col justify-between bg-background p-6 md:p-8"
+                  >
+                    <Icon className="h-6 w-6 text-primary" aria-hidden />
+                    <p className="mt-8 font-display text-lg uppercase leading-tight">{label}</p>
+                  </div>
+                ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Global network */}
+        <section className="border-t border-border bg-secondary/40">
+          <div className={`${shell} py-16 md:py-24`}>
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <p className={eyebrow}>Our global network</p>
+                <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl">
+                  Positioned to respond anywhere, anytime
+                </h2>
+                <p className="mt-8 max-w-xl text-[0.98rem] leading-relaxed text-muted-foreground">
+                  King Shipping Trading provides seamless global operations from our head office in
+                  Nigeria and through regional offices across Africa, Asia, Europe, and South
+                  America. This network allows our experienced teams to respond swiftly and
+                  effectively to every client demand.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <div className="grid gap-px bg-border sm:grid-cols-2">
+                  {OFFICES.map((office) => (
+                    <p
+                      key={office}
+                      className="flex items-center gap-3 bg-background px-6 py-5 text-sm font-medium"
+                    >
+                      <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                      {office}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Divisions */}
+        <section className={`${shell} py-14 md:py-20`}>
+          <p className={eyebrow}>Our divisions</p>
+          <div className="mt-8 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {RELATED.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group flex items-center justify-between gap-4 bg-background px-6 py-7 transition-colors hover:bg-secondary"
+              >
+                <span className="font-display text-lg uppercase leading-tight">{item.label}</span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </Link>
             ))}
           </div>
         </section>
 
+        {/* CTA */}
         <section className="bg-primary text-primary-foreground">
-          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 md:flex-row md:items-center md:justify-between md:px-6 md:py-20">
-            <div>
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-primary-foreground/70">
-                <CheckCircle2 className="h-4 w-4" /> Built on lasting partnerships
-              </p>
-              <h2 className="mt-4 max-w-3xl font-display text-4xl sm:text-5xl">Bring your next operation to a global team you can trust.</h2>
+          <div
+            className={`${shell} flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-20`}
+          >
+            <h2 className="max-w-2xl font-display text-3xl uppercase leading-[1.05] sm:text-4xl">
+              Bring your next operation to a global team you can trust.
+            </h2>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/request"
+                className="inline-flex items-center gap-3 bg-primary-foreground px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary"
+              >
+                Request a quote <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <a
+                href="tel:+2349161251826"
+                className="inline-flex items-center gap-3 border border-primary-foreground/60 px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-primary-foreground hover:text-primary"
+              >
+                <Phone className="h-4 w-4" aria-hidden /> +234 916 125 1826
+              </a>
             </div>
-            <a href="/#contact" className="inline-flex shrink-0 items-center justify-center gap-3 border border-primary-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] transition-colors hover:bg-primary-foreground hover:text-primary">
-              Request a quote <ArrowRight className="h-4 w-4" />
-            </a>
           </div>
         </section>
       </main>

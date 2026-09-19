@@ -4,6 +4,7 @@ const ZEPTOMAIL_API = "https://api.zeptomail.com/v1.1/email";
 export const SENDERS = {
   accounts: { address: "accounts@kingshippingtradings.com", name: "King Shipping Trading Accounts" },
   marketing: { address: "marketing@kingshippingtradings.com", name: "King Shipping Trading" },
+  ops: { address: "ops@kingshippingtradings.com", name: "King Shipping Trading Operations" },
 } as const;
 
 export type ZeptoResult =
