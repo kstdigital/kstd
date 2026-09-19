@@ -219,3 +219,67 @@ export const runOverdueRemindersNow = createServerFn({ method: "POST" })
             : "Nothing overdue to chase right now.",
     };
   });
+
+const broadcastInput = z.object({
+  subject: z.string().trim().min(3).max(200),
+  message: z.string().trim().min(10).max(4000),
+  recipients: z
+    .array(z.object({ email: z.string().trim().email(), name: z.string().trim().nullish() }))
+    .min(1)
+    .max(300),
+});
+
+/** Sends a free-form branded broadcast from marketing@ to any list of email addresses. */
+export const sendMarketingBroadcast = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: unknown) => broadcastInput.parse(data))
+  .handler(async ({ data, context }): Promise<CampaignOutcome> => {
+    const { broadcastHtml } = await import("./marketing-email.server");
+    const { sendZeptoMail } = await import("./zeptomail.server");
+
+    let sent = 0;
+    let failed = 0;
+    let skipped = 0;
+
+    const seen = new Set<string>();
+    for (const recipient of data.recipients) {
+      const email = recipient.email.toLowerCase();
+      if (seen.has(email)) continue;
+      seen.add(email);
+
+      const result = await sendZeptoMail({
+        to: recipient.email,
+        toName: recipient.name ?? recipient.email,
+        subject: data.subject,
+        html: broadcastHtml(data.message, recipient.name ?? null),
+        sender: "marketing",
+      });
+
+      if (result.sent) sent += 1;
+      else if (result.reason === "missing_token") skipped += 1;
+      else failed += 1;
+
+      await context.supabase.from("marketing_sends").insert({
+        customer_id: null,
+        template: "broadcast",
+        subject: data.subject,
+        to_email: recipient.email,
+        to_name: recipient.name ?? null,
+        status: result.sent ? "sent" : result.reason === "missing_token" ? "pending" : "failed",
+        provider_message_id: result.sent ? result.messageId : null,
+        error: result.sent ? null : result.error,
+        created_by: context.userId,
+      });
+    }
+
+    return {
+      sent,
+      failed,
+      skipped,
+      message:
+        `${sent} email${sent === 1 ? "" : "s"} sent from marketing@` +
+        (failed ? `, ${failed} failed` : "") +
+        (skipped ? `, ${skipped} skipped` : "") +
+        ".",
+    };
+  });
