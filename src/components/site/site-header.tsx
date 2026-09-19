@@ -111,6 +111,26 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
         </div>
       </div>
 
+      <div className="hidden border-b border-border lg:block">
+        <nav
+          aria-label="Main"
+          className="mx-auto flex max-w-[1400px] items-center gap-8 px-4 py-3 md:px-6 lg:px-10"
+        >
+          {NAV_LINKS.map((item) =>
+            isRouteLink(item.href) ? (
+              <Link key={item.label} to={item.href} className={linkClass}>
+                {item.label}
+              </Link>
+            ) : (
+              <a key={item.label} href={item.href} className={linkClass}>
+                {item.label}
+              </a>
+            ),
+          )}
+        </nav>
+      </div>
+
+
       {menuOpen && (
         <nav aria-label="Mobile" className="border-b border-border bg-background lg:hidden">
           {NAV_LINKS.map((item) =>
