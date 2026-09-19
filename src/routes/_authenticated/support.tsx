@@ -447,6 +447,108 @@ function SupportPage() {
           </div>
         </form>
       </Panel>
+     </div>
+  );
+}
+
+type FollowUpPatch = {
+  follow_up_stage?: string;
+  follow_up_note?: string | null;
+  follow_up_due?: string | null;
+};
+
+type FollowUpRequest = {
+  id: string;
+  follow_up_stage?: string | null;
+  follow_up_note?: string | null;
+  follow_up_due?: string | null;
+  follow_up_at?: string | null;
+};
+
+function FollowUpEditor({
+  request,
+  saving,
+  onSave,
+}: {
+  request: FollowUpRequest;
+  saving: boolean;
+  onSave: (patch: FollowUpPatch) => void;
+}) {
+  const [stage, setStage] = useState(request.follow_up_stage ?? "new");
+  const [note, setNote] = useState(request.follow_up_note ?? "");
+  const [due, setDue] = useState(request.follow_up_due ?? "");
+
+  return (
+    <div className="border border-border bg-card p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-bold uppercase text-muted-foreground">Follow-up</p>
+        {request.follow_up_at && (
+          <p className="text-xs text-muted-foreground">
+            Last updated {new Date(request.follow_up_at).toLocaleString()}
+          </p>
+        )}
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-1.5">
+          <Label>Stage</Label>
+          <Select value={stage} onValueChange={setStage}>
+            <SelectTrigger className="h-9">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {FOLLOW_UP_STAGES.map((s) => (
+                <SelectItem key={s.id} value={s.id}>
+                  {s.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1.5">
+          <Label>Next follow-up date</Label>
+          <Input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="h-9" />
+        </div>
+        <div className="space-y-1.5 sm:col-span-2">
+          <Label>What happened</Label>
+          <Textarea
+            value={note}
+            rows={2}
+            maxLength={2000}
+            placeholder="Called the client, quote to follow…"
+            onChange={(e) => setNote(e.target.value)}
+          />
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          disabled={saving}
+          onClick={() =>
+            onSave({
+              follow_up_stage: stage,
+              follow_up_note: note.trim() || null,
+              follow_up_due: due || null,
+            })
+          }
+        >
+          {saving ? "Saving…" : "Save follow-up"}
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={saving}
+          onClick={() => {
+            setStage("resolved");
+            onSave({
+              follow_up_stage: "resolved",
+              follow_up_note: note.trim() || null,
+              follow_up_due: null,
+            });
+          }}
+        >
+          Mark resolved &amp; close
+        </Button>
+      </div>
     </div>
   );
 }
