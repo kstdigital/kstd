@@ -76,16 +76,14 @@ const OFFICES = [
 ];
 
 function AboutPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div className="min-h-screen bg-background">
-      <AboutHeader menuOpen={menuOpen} onToggle={() => setMenuOpen((open) => !open)} />
+      <SiteHeader trackHref="/#track" />
 
       <main>
         <section className="relative min-h-[72vh] overflow-hidden bg-foreground text-background">
           <img
-            src={heroPort}
+            src={heroPort.url}
             alt="A container vessel operating in a busy international port"
             className="absolute inset-0 h-full w-full object-cover opacity-55"
             width={1920}
