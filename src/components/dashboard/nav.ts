@@ -7,6 +7,7 @@ import {
   Users,
   UserCog,
   Rocket,
+  Upload,
 } from "lucide-react";
 import type { AppRole } from "@/hooks/use-session";
 
@@ -19,7 +20,8 @@ export type NavItem = {
     | "/support"
     | "/onboarding"
     | "/marketing"
-    | "/staff";
+    | "/staff"
+    | "/import";
   label: string;
   hint: string;
   icon: typeof Ship;
@@ -75,6 +77,13 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Client emails",
     icon: Megaphone,
     roles: ["content_manager", "customer_service", "finance"],
+  },
+  {
+    to: "/import",
+    label: "Import data",
+    hint: "Clients & invoices",
+    icon: Upload,
+    roles: ["finance"],
   },
   {
     to: "/staff",
