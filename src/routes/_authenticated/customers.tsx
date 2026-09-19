@@ -238,6 +238,49 @@ function CustomersPage() {
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const settings = useQuery({
+    queryKey: ["customer-settings", selectedId],
+    enabled: Boolean(selectedId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("customers")
+        .select("reminder_emails_enabled, reminder_interval_days, marketing_opt_in")
+        .eq("id", selectedId!)
+        .single();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const updateSettings = useMutation({
+    mutationFn: async (patch: {
+      reminder_emails_enabled?: boolean;
+      reminder_interval_days?: number;
+      marketing_opt_in?: boolean;
+    }) => {
+      if (!selectedId) throw new Error("Select a customer first.");
+      const { error } = await supabase.from("customers").update(patch).eq("id", selectedId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Reminder settings saved");
+      void queryClient.invalidateQueries({ queryKey: ["customer-settings", selectedId] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const sendNow = useMutation({
+    mutationFn: async () => {
+      if (!selectedId) throw new Error("Select a customer first.");
+      return runRemindersNow({ data: { customer_id: selectedId, force: true } });
+    },
+    onSuccess: (result) => {
+      toast.success(result.message);
+      void queryClient.invalidateQueries({ queryKey: ["customer-reminders", selectedId] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
   const deletePayment = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("payments").delete().eq("id", id);
