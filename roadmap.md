@@ -27,3 +27,10 @@
 - [x] Per-client reminder switch + interval, marketing opt-out, manual "Send now"
 - [x] Branded payment receipt emailed from accounts@ with PDF, right after a payment is recorded
 - [ ] Attach the daily run to a scheduler once the site is published
+
+## Follow-ups (Sep 19)
+- [x] Follow-up stage/note/next-date on every service request (Support requests & quotes)
+- [x] Admin-set daily reminder schedule (on/off + hour) in app_settings, honoured by /api/public/send-due-reminders (?force=1 bypasses)
+- [x] Chatbot already wired to real FAQs, quotes and escalation to +234 916 125 1826 / info@kingshippingtradings.com
+- [ ] Real clients + invoices: waiting on the client list from the user (names, contacts, amounts, due dates)
+- [ ] Attach the daily run to a schedule against the published URL
