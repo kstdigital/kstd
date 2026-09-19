@@ -35,7 +35,7 @@ function isRouteLink(href: string): href is RouteLink {
 }
 
 const linkClass =
-  "text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+  "whitespace-nowrap text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
