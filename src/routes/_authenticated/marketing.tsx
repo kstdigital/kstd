@@ -380,6 +380,23 @@ function BroadcastPanel() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const saveBulk = useMutation({
+    mutationFn: async (rows: ParsedContact[]) => {
+      if (rows.length === 0) throw new Error("No valid email addresses found.");
+      const { error } = await supabase
+        .from("marketing_contacts")
+        .upsert(rows, { onConflict: "email", ignoreDuplicates: true });
+      if (error) throw new Error(error.message);
+      return rows.length;
+    },
+    onSuccess: (count) => {
+      toast.success(`${count} email address${count === 1 ? "" : "es"} saved.`);
+      setBulkText("");
+      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   const removeContact = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("marketing_contacts").delete().eq("id", id);
