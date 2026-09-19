@@ -335,6 +335,13 @@ function SupportPage() {
                                   </dl>
                                 )}
                               </div>
+                              <div className="lg:col-span-3">
+                                <FollowUpEditor
+                                  request={r}
+                                  saving={patchRequest.isPending}
+                                  onSave={(patch) => patchRequest.mutate({ id: r.id, ...patch })}
+                                />
+                              </div>
                             </div>
                           </td>
                         </tr>
