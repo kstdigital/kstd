@@ -326,7 +326,7 @@ function parseContactLines(text: string): ParsedContact[] {
     const parts = line.split(/[,;\t]/).map((p) => p.trim());
     const emailIdx = parts.findIndex((p) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
     if (emailIdx === -1) continue;
-    const email = parts[emailIdx].toLowerCase();
+    const email = (parts[emailIdx] ?? "").toLowerCase();
     if (seen.has(email)) continue;
     seen.add(email);
     const others = parts.filter((_, i) => i !== emailIdx).filter(Boolean);
