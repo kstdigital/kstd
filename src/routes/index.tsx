@@ -268,14 +268,14 @@ const SERVICES = [
     blurb:
       "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery.",
     image: logisticsImage.url,
-    to: "/request" as const,
+    to: "/logistics" as const,
   },
   {
     title: "Oil & Gas",
     blurb:
       "Bunker and fresh water supply, marine waste removal and offshore logistics support for energy operations at berth or at sea.",
     image: oilImage.url,
-    to: "/request" as const,
+    to: "/oil-gas" as const,
   },
 ];
 

@@ -14,7 +14,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConstructionRouteImport } from './routes/construction'
+import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as MaritimeRouteImport } from './routes/maritime'
+import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as RequestRouteImport } from './routes/request'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -52,9 +54,19 @@ const ConstructionRoute = ConstructionRouteImport.update({
   path: '/construction',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LogisticsRoute = LogisticsRouteImport.update({
+  id: '/logistics',
+  path: '/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MaritimeRoute = MaritimeRouteImport.update({
   id: '/maritime',
   path: '/maritime',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OilGasRoute = OilGasRouteImport.update({
+  id: '/oil-gas',
+  path: '/oil-gas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RequestRoute = RequestRouteImport.update({
@@ -124,7 +136,9 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/construction': typeof ConstructionRoute
+  '/logistics': typeof LogisticsRoute
   '/maritime': typeof MaritimeRoute
+  '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -143,7 +157,9 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/construction': typeof ConstructionRoute
+  '/logistics': typeof LogisticsRoute
   '/maritime': typeof MaritimeRoute
+  '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -164,7 +180,9 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/construction': typeof ConstructionRoute
+  '/logistics': typeof LogisticsRoute
   '/maritime': typeof MaritimeRoute
+  '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -185,7 +203,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/construction'
+    | '/logistics'
     | '/maritime'
+    | '/oil-gas'
     | '/request'
     | '/customers'
     | '/dashboard'
@@ -204,7 +224,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/construction'
+    | '/logistics'
     | '/maritime'
+    | '/oil-gas'
     | '/request'
     | '/customers'
     | '/dashboard'
@@ -224,7 +246,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/construction'
+    | '/logistics'
     | '/maritime'
+    | '/oil-gas'
     | '/request'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -245,7 +269,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   ConstructionRoute: typeof ConstructionRoute
+  LogisticsRoute: typeof LogisticsRoute
   MaritimeRoute: typeof MaritimeRoute
+  OilGasRoute: typeof OilGasRoute
   RequestRoute: typeof RequestRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicSendDueRemindersRoute: typeof ApiPublicSendDueRemindersRoute
@@ -288,11 +314,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConstructionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/logistics': {
+      id: '/logistics'
+      path: '/logistics'
+      fullPath: '/logistics'
+      preLoaderRoute: typeof LogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maritime': {
       id: '/maritime'
       path: '/maritime'
       fullPath: '/maritime'
       preLoaderRoute: typeof MaritimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oil-gas': {
+      id: '/oil-gas'
+      path: '/oil-gas'
+      fullPath: '/oil-gas'
+      preLoaderRoute: typeof OilGasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/request': {
@@ -415,7 +455,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   ConstructionRoute: ConstructionRoute,
+  LogisticsRoute: LogisticsRoute,
   MaritimeRoute: MaritimeRoute,
+  OilGasRoute: OilGasRoute,
   RequestRoute: RequestRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicSendDueRemindersRoute: ApiPublicSendDueRemindersRoute,

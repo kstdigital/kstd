@@ -7,19 +7,35 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Maritime", href: "/maritime" },
+  { label: "Logistics", href: "/logistics" },
+  { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
-  { label: "Request service", href: "/request" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-type RouteLink = "/" | "/about" | "/request" | "/maritime" | "/construction";
-const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request", "/maritime", "/construction"];
+type RouteLink =
+  | "/"
+  | "/about"
+  | "/request"
+  | "/maritime"
+  | "/construction"
+  | "/logistics"
+  | "/oil-gas";
+const ROUTE_LINKS: RouteLink[] = [
+  "/",
+  "/about",
+  "/request",
+  "/maritime",
+  "/construction",
+  "/logistics",
+  "/oil-gas",
+];
 function isRouteLink(href: string): href is RouteLink {
   return (ROUTE_LINKS as string[]).includes(href);
 }
 
 const linkClass =
-  "text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+  "whitespace-nowrap text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
