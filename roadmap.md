@@ -35,3 +35,10 @@
 - [x] Import screen in the workspace (/import): paste or upload CSV of clients + invoices, preview, and a "Delete demo clients" button (Finance / Super Admin only)
 - [ ] Real clients + invoices actually entered by the team through /import, then demo records deleted
 - [ ] Attach the daily run to a schedule against the published URL
+
+## Website redesign (Sep 19)
+- [x] Premium editorial redesign of public site; existing copy preserved verbatim (hero, about, stats, testimonials, FAQ, process, contact)
+- [x] Shared SiteHeader/SiteFooter across /, /about, /maritime, /construction
+- [x] New pages: /maritime (13 services), /construction (9 services) from the live site's text
+- [x] Real company photos imported from the current site as CDN assets, lazy-loaded
+- [ ] Oil & Gas and Logistics detail pages: original site has no real copy (404 / lorem ipsum) — need text from the team
