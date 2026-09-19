@@ -2,6 +2,7 @@ import {
   Banknote,
   LayoutDashboard,
   LifeBuoy,
+  Megaphone,
   Ship,
   Users,
   UserCog,
@@ -10,7 +11,15 @@ import {
 import type { AppRole } from "@/hooks/use-session";
 
 export type NavItem = {
-  to: "/dashboard" | "/shipments" | "/customers" | "/invoices" | "/support" | "/onboarding" | "/staff";
+  to:
+    | "/dashboard"
+    | "/shipments"
+    | "/customers"
+    | "/invoices"
+    | "/support"
+    | "/onboarding"
+    | "/marketing"
+    | "/staff";
   label: string;
   hint: string;
   icon: typeof Ship;
@@ -59,6 +68,13 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Client progress",
     icon: Rocket,
     roles: ["operations", "customer_service"],
+  },
+  {
+    to: "/marketing",
+    label: "Marketing",
+    hint: "Client emails",
+    icon: Megaphone,
+    roles: ["content_manager", "customer_service", "finance"],
   },
   {
     to: "/staff",

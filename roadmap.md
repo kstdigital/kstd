@@ -21,3 +21,9 @@
 - [x] Overdue reminder job: raises one reminder per overdue invoice/day, sends, logs status
 - [ ] Turn on automatic daily run (needs publish, then schedule against the live URL)
 - [ ] First staff account + per-role module verification (needs staff email from user)
+
+## Marketing + receipts (19 Sep)
+- [x] Marketing module: new client welcome, overdue balance, shipping update templates from marketing@ (verified delivered)
+- [x] Per-client reminder switch + interval, marketing opt-out, manual "Send now"
+- [x] Branded payment receipt emailed from accounts@ with PDF, right after a payment is recorded
+- [ ] Attach the daily run to a scheduler once the site is published

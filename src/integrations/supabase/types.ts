@@ -101,7 +101,10 @@ export type Database = {
           created_at: string
           email: string | null
           id: string
+          marketing_opt_in: boolean
           phone: string | null
+          reminder_emails_enabled: boolean
+          reminder_interval_days: number
           updated_at: string
         }
         Insert: {
@@ -113,7 +116,10 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          marketing_opt_in?: boolean
           phone?: string | null
+          reminder_emails_enabled?: boolean
+          reminder_interval_days?: number
           updated_at?: string
         }
         Update: {
@@ -125,7 +131,10 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          marketing_opt_in?: boolean
           phone?: string | null
+          reminder_emails_enabled?: boolean
+          reminder_interval_days?: number
           updated_at?: string
         }
         Relationships: []
@@ -237,6 +246,69 @@ export type Database = {
             columns: ["shipment_id"]
             isOneToOne: false
             referencedRelation: "shipments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketing_sends: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          customer_id: string | null
+          error: string | null
+          id: string
+          provider: string
+          provider_message_id: string | null
+          status: string
+          subject: string
+          template: string
+          to_email: string
+          to_name: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          error?: string | null
+          id?: string
+          provider?: string
+          provider_message_id?: string | null
+          status?: string
+          subject: string
+          template: string
+          to_email: string
+          to_name?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string | null
+          error?: string | null
+          id?: string
+          provider?: string
+          provider_message_id?: string | null
+          status?: string
+          subject?: string
+          template?: string
+          to_email?: string
+          to_name?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_sends_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_account_summary"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "marketing_sends_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
             referencedColumns: ["id"]
           },
         ]

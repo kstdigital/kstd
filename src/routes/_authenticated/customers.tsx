@@ -5,6 +5,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { sendPaymentReminder } from "@/lib/reminders.functions";
+import { sendPaymentReceipt } from "@/lib/receipts.functions";
+import { runOverdueRemindersNow } from "@/lib/marketing.functions";
+import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
@@ -66,6 +69,8 @@ function CustomersPage() {
   const canRecordPayments = has("finance");
   const canRemind = has("finance", "customer_service");
   const sendReminder = useServerFn(sendPaymentReminder);
+  const sendReceipt = useServerFn(sendPaymentReceipt);
+  const runRemindersNow = useServerFn(runOverdueRemindersNow);
 
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -190,20 +195,34 @@ function CustomersPage() {
       if (!selectedId) throw new Error("Select a customer first.");
       const amount = Number(payment.amount);
       if (!Number.isFinite(amount) || amount <= 0) throw new Error("Enter a payment amount.");
-      const { error } = await supabase.from("payments").insert({
-        customer_id: selectedId,
-        invoice_id: payment.invoice_id === "none" ? null : payment.invoice_id,
-        amount,
-        currency: payment.currency,
-        method: payment.method,
-        reference: payment.reference.trim() || null,
-        paid_on: payment.paid_on || today(),
-        recorded_by: user?.id ?? null,
-      });
+      const { data: row, error } = await supabase
+        .from("payments")
+        .insert({
+          customer_id: selectedId,
+          invoice_id: payment.invoice_id === "none" ? null : payment.invoice_id,
+          amount,
+          currency: payment.currency,
+          method: payment.method,
+          reference: payment.reference.trim() || null,
+          paid_on: payment.paid_on || today(),
+          recorded_by: user?.id ?? null,
+        })
+        .select("id")
+        .single();
       if (error) throw error;
+
+      // Email the branded receipt from accounts@ straight away.
+      const receipt = await sendReceipt({ data: { payment_id: row.id } }).catch((e: Error) => ({
+        status: "failed" as const,
+        message: e.message,
+      }));
+      return receipt;
     },
-    onSuccess: () => {
+    onSuccess: (receipt) => {
       toast.success("Payment recorded — balance updated");
+      if (receipt.status === "sent") toast.success(receipt.message);
+      else if (receipt.status === "failed") toast.error(`Receipt not emailed: ${receipt.message}`);
+      else toast.info(receipt.message);
       setPayment({
         amount: "",
         currency: "NGN",
@@ -215,6 +234,49 @@ function CustomersPage() {
       void queryClient.invalidateQueries({ queryKey: ["customer-payments", selectedId] });
       void queryClient.invalidateQueries({ queryKey: ["invoices"] });
       invalidateAccounts();
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const settings = useQuery({
+    queryKey: ["customer-settings", selectedId],
+    enabled: Boolean(selectedId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("customers")
+        .select("reminder_emails_enabled, reminder_interval_days, marketing_opt_in")
+        .eq("id", selectedId!)
+        .single();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const updateSettings = useMutation({
+    mutationFn: async (patch: {
+      reminder_emails_enabled?: boolean;
+      reminder_interval_days?: number;
+      marketing_opt_in?: boolean;
+    }) => {
+      if (!selectedId) throw new Error("Select a customer first.");
+      const { error } = await supabase.from("customers").update(patch).eq("id", selectedId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Reminder settings saved");
+      void queryClient.invalidateQueries({ queryKey: ["customer-settings", selectedId] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const sendNow = useMutation({
+    mutationFn: async () => {
+      if (!selectedId) throw new Error("Select a customer first.");
+      return runRemindersNow({ data: { customer_id: selectedId, force: true } });
+    },
+    onSuccess: (result) => {
+      toast.success(result.message);
+      void queryClient.invalidateQueries({ queryKey: ["customer-reminders", selectedId] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -477,6 +539,80 @@ King Shipping Trading & Marine Services`,
                   </li>
                 ))}
               </ul>
+            )}
+          </Panel>
+
+          <Panel
+            title="Reminder settings"
+            description="Automatic overdue reminders run once a day. Set the rhythm for this client."
+            action={
+              canRecordPayments ? (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={sendNow.isPending}
+                  onClick={() => sendNow.mutate()}
+                >
+                  {sendNow.isPending ? "Sending…" : "Send now"}
+                </Button>
+              ) : undefined
+            }
+          >
+            {!settings.data ? (
+              <EmptyState message="Loading settings…" />
+            ) : (
+              <div className="space-y-4 text-sm">
+                <label className="flex items-start gap-3">
+                  <Checkbox
+                    checked={settings.data.reminder_emails_enabled !== false}
+                    disabled={!canRemind}
+                    onCheckedChange={(checked) =>
+                      updateSettings.mutate({ reminder_emails_enabled: Boolean(checked) })
+                    }
+                  />
+                  <span>
+                    <span className="block font-bold">Automatic overdue reminders</span>
+                    <span className="block text-xs text-muted-foreground">
+                      Chases this client's overdue invoices without anyone pressing send.
+                    </span>
+                  </span>
+                </label>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="rem-interval">Days between reminders</Label>
+                  <Input
+                    id="rem-interval"
+                    type="number"
+                    min={1}
+                    max={90}
+                    className="w-28"
+                    disabled={!canRemind}
+                    defaultValue={settings.data.reminder_interval_days ?? 7}
+                    onBlur={(e) => {
+                      const days = Number(e.target.value);
+                      if (Number.isFinite(days) && days >= 1 && days <= 90) {
+                        updateSettings.mutate({ reminder_interval_days: Math.round(days) });
+                      }
+                    }}
+                  />
+                </div>
+
+                <label className="flex items-start gap-3">
+                  <Checkbox
+                    checked={settings.data.marketing_opt_in !== false}
+                    disabled={!canRemind}
+                    onCheckedChange={(checked) =>
+                      updateSettings.mutate({ marketing_opt_in: Boolean(checked) })
+                    }
+                  />
+                  <span>
+                    <span className="block font-bold">Accepts marketing emails</span>
+                    <span className="block text-xs text-muted-foreground">
+                      Turn off and this client is left out of every marketing send.
+                    </span>
+                  </span>
+                </label>
+              </div>
             )}
           </Panel>
 
