@@ -315,6 +315,26 @@ type SavedContact = {
   company: string | null;
 };
 
+type ParsedContact = { email: string; name: string | null; company: string | null };
+
+function parseContactLines(text: string): ParsedContact[] {
+  const seen = new Set<string>();
+  const out: ParsedContact[] = [];
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const parts = line.split(/[,;\t]/).map((p) => p.trim());
+    const emailIdx = parts.findIndex((p) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
+    if (emailIdx === -1) continue;
+    const email = parts[emailIdx].toLowerCase();
+    if (seen.has(email)) continue;
+    seen.add(email);
+    const others = parts.filter((_, i) => i !== emailIdx).filter(Boolean);
+    out.push({ email, name: others[0] ?? null, company: others[1] ?? null });
+  }
+  return out;
+}
+
 function BroadcastPanel() {
   const queryClient = useQueryClient();
   const sendBroadcast = useServerFn(sendMarketingBroadcast);
@@ -322,6 +342,7 @@ function BroadcastPanel() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
+  const [bulkText, setBulkText] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
