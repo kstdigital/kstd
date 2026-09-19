@@ -65,6 +65,7 @@ export function SiteFooter() {
             <li><Link to="/about" className="text-background/75 hover:text-primary">About KSTMS</Link></li>
             <li><Link to="/maritime" className="text-background/75 hover:text-primary">Maritime services</Link></li>
             <li><Link to="/construction" className="text-background/75 hover:text-primary">Construction services</Link></li>
+            <li><Link to="/contact" className="text-background/75 hover:text-primary">Contact us</Link></li>
             <li><Link to="/request" className="text-background/75 hover:text-primary">Request a service</Link></li>
             <li><a href="/#track" className="text-background/75 hover:text-primary">Track &amp; trace</a></li>
             <li><Link to="/auth" className="text-background/75 hover:text-primary">Staff portal</Link></li>

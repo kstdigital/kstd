@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConstructionRouteImport } from './routes/construction'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
@@ -52,6 +53,11 @@ const AuthRoute = AuthRouteImport.update({
 const ConstructionRoute = ConstructionRouteImport.update({
   id: '/construction',
   path: '/construction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogisticsRoute = LogisticsRouteImport.update({
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/construction': typeof ConstructionRoute
+  '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/construction': typeof ConstructionRoute
+  '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/construction': typeof ConstructionRoute
+  '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/construction'
+    | '/contact'
     | '/logistics'
     | '/maritime'
     | '/oil-gas'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/construction'
+    | '/contact'
     | '/logistics'
     | '/maritime'
     | '/oil-gas'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/construction'
+    | '/contact'
     | '/logistics'
     | '/maritime'
     | '/oil-gas'
@@ -269,6 +281,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   ConstructionRoute: typeof ConstructionRoute
+  ContactRoute: typeof ContactRoute
   LogisticsRoute: typeof LogisticsRoute
   MaritimeRoute: typeof MaritimeRoute
   OilGasRoute: typeof OilGasRoute
@@ -312,6 +325,13 @@ declare module '@tanstack/react-router' {
       path: '/construction'
       fullPath: '/construction'
       preLoaderRoute: typeof ConstructionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logistics': {
@@ -455,6 +475,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   ConstructionRoute: ConstructionRoute,
+  ContactRoute: ContactRoute,
   LogisticsRoute: LogisticsRoute,
   MaritimeRoute: MaritimeRoute,
   OilGasRoute: OilGasRoute,
