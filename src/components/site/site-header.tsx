@@ -1,0 +1,145 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Clock, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import kingLogo from "@/assets/king-logo.png.asset.json";
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Maritime", href: "/maritime" },
+  { label: "Construction", href: "/construction" },
+  { label: "Request service", href: "/request" },
+  { label: "Contact", href: "/#contact" },
+] as const;
+
+type RouteLink = "/" | "/about" | "/request" | "/maritime" | "/construction";
+const ROUTE_LINKS: RouteLink[] = ["/", "/about", "/request", "/maritime", "/construction"];
+function isRouteLink(href: string): href is RouteLink {
+  return (ROUTE_LINKS as string[]).includes(href);
+}
+
+const linkClass =
+  "text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+
+export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur">
+      <div className="hidden border-b border-border md:block">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-2.5 text-[0.72rem] font-medium tracking-[0.06em] text-muted-foreground lg:px-10">
+          <div className="flex min-w-0 items-center gap-6">
+            <span className="flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+              27 Calucrick Road, Apapa 102272, Lagos
+            </span>
+            <span className="flex items-center gap-2">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+              Mon – Sat, 7:00am – 7:00pm
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-6">
+            <a href="mailto:ops@kingshippingtradings.com" className="flex items-center gap-2 hover:text-primary">
+              <Mail className="h-3.5 w-3.5 text-primary" aria-hidden />
+              ops@kingshippingtradings.com
+            </a>
+            <a href="tel:+2349161251826" className="flex items-center gap-2 hover:text-primary">
+              <Phone className="h-3.5 w-3.5 text-primary" aria-hidden />
+              +234 916 125 1826
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-b border-border">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 md:px-6 lg:grid-cols-[auto_1fr_auto] lg:px-10">
+          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="King Shipping Trading — home">
+            <img
+              src={kingLogo.url}
+              alt="King Shipping Trading logo"
+              className="h-11 w-11 shrink-0 object-contain"
+              width={44}
+              height={44}
+            />
+            <span className="min-w-0 font-display text-[0.95rem] uppercase leading-[1.05] tracking-tight text-foreground sm:text-lg">
+              King Shipping
+              <br className="hidden sm:block" /> Trading
+            </span>
+          </Link>
+
+          <nav aria-label="Main" className="hidden items-center justify-center gap-8 lg:flex">
+            {NAV_LINKS.map((item) =>
+              isRouteLink(item.href) ? (
+                <Link key={item.label} to={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={item.href} className={linkClass}>
+                  {item.label}
+                </a>
+              ),
+            )}
+          </nav>
+
+          <div className="flex items-center justify-end gap-3">
+            <a
+              href={trackHref}
+              className="hidden items-center gap-2 border border-foreground/20 px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+            >
+              <Search className="h-4 w-4" aria-hidden />
+              Track &amp; Trace
+            </a>
+            <Link
+              to="/request"
+              className="hidden items-center gap-2 bg-primary px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90 md:inline-flex"
+            >
+              Get a quote
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              className="flex h-11 w-11 shrink-0 items-center justify-center border border-border lg:hidden"
+            >
+              {menuOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav aria-label="Mobile" className="border-b border-border bg-background lg:hidden">
+          {NAV_LINKS.map((item) =>
+            isRouteLink(item.href) ? (
+              <Link
+                key={item.label}
+                to={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
+              >
+                {item.label}
+              </a>
+            ),
+          )}
+          <a
+            href={trackHref}
+            onClick={() => setMenuOpen(false)}
+            className="block bg-primary px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] text-primary-foreground"
+          >
+            Track &amp; Trace
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
