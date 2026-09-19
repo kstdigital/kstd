@@ -57,9 +57,9 @@ export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
             <img
               src={kingLogo.url}
               alt="King Shipping Trading logo"
-              className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
-              width={64}
-              height={64}
+              className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+              width={96}
+              height={96}
             />
             <span className="min-w-0 font-display text-[0.95rem] uppercase leading-[1.05] tracking-tight text-foreground sm:text-lg">
               King Shipping
