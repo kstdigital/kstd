@@ -70,7 +70,7 @@ export const Route = createFileRoute("/api/chat")({
             }),
             escalateToHuman: tool({
               description:
-                "Hand the conversation to the King Shipping team. Call this when the customer needs a human, or the matter involves money, claims, damage, compliance or an urgent live shipment problem.",
+                "Hand the conversation to the King Shipping team. Call this when the customer needs a human, or the matter involves money, claims, damage, compliance or an urgent live shipment problem. This creates a support request the team sees in the workspace.",
               inputSchema: z.object({
                 reason: z.string().describe("Why a human is needed"),
                 summary: z.string().describe("Short summary of the customer's issue"),
@@ -82,13 +82,35 @@ export const Route = createFileRoute("/api/chat")({
                   .nullable()
                   .describe("Customer phone or email if they gave one, else null"),
               }),
-              execute: async ({ team }) => ({
-                escalated: true,
-                team,
-                phone: CONTACT.phone,
-                email: CONTACT.email,
-                hours: CONTACT.hours,
-              }),
+              execute: async ({ reason, summary, team, contactDetail }) => {
+                const contact = (contactDetail ?? "").trim();
+                const email = /.+@.+\..+/.test(contact) ? contact.slice(0, 255) : "";
+                const phone = !email && contact ? contact.slice(0, 40) : "";
+
+                const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+                const { error } = await supabaseAdmin.from("service_requests").insert({
+                  service_type: "general_support",
+                  subject: `Chat handover — ${summary.slice(0, 90)}`,
+                  description: `Reason: ${reason}\nSummary: ${summary}\nTeam: ${team}`,
+                  details: { reason: reason.slice(0, 2000), summary: summary.slice(0, 2000), team },
+                  contact_name: "Website visitor",
+                  contact_email: email || "chat-visitor@kingshippingtradings.com",
+                  contact_phone: phone || null,
+                  source: "chatbot",
+                  priority: "normal",
+                  status: "open",
+                });
+                if (error) console.error("Chat escalation insert failed", error);
+
+                return {
+                  escalated: true,
+                  team,
+                  recorded: !error,
+                  phone: CONTACT.phone,
+                  email: CONTACT.email,
+                  hours: CONTACT.hours,
+                };
+              },
             }),
           },
           providerOptions: {
