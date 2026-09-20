@@ -128,7 +128,9 @@ export function SupportChat() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="truncate font-display text-base uppercase text-primary">King Assist</p>
+                  <p className="truncate font-display text-base uppercase text-primary">
+                    King Assist
+                  </p>
                   <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
                 </div>
                 <p className="truncate text-xs text-muted-foreground">Customer support · Lagos</p>
