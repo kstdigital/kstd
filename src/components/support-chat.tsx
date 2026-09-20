@@ -208,7 +208,14 @@ export function SupportChat() {
                 size="icon-sm"
                 title="Close support chat"
                 aria-label="Close support chat"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  try {
+                    window.sessionStorage.setItem("kstms-chat-dismissed", "1");
+                  } catch {
+                    // ignore storage failures
+                  }
+                }}
                 className="text-muted-foreground hover:text-primary"
               >
                 <X />
