@@ -69,6 +69,35 @@ function loadStoredMessages(): UIMessage[] {
   }
 }
 
+type StickApi = {
+  stopScroll: () => void;
+  scrollToBottom: () => void;
+  scrollRef: { current: HTMLElement | null };
+};
+
+// When the panel opens on a fresh welcome, "stick to bottom" would jump straight
+// past the greeting. Disable it and rest the scroll at the top instead; sending
+// a message re-enables normal follow-the-conversation scrolling.
+function ConversationScrollManager({
+  apiRef,
+  startAtTop,
+}: {
+  apiRef: { current: StickApi | null };
+  startAtTop: boolean;
+}) {
+  const { stopScroll, scrollToBottom, scrollRef } = useStickToBottomContext();
+
+  useEffect(() => {
+    apiRef.current = { stopScroll, scrollToBottom, scrollRef };
+    if (!startAtTop) return;
+    stopScroll();
+    const el = scrollRef.current;
+    if (el) el.scrollTop = 0;
+  }, [stopScroll, scrollToBottom, scrollRef, apiRef, startAtTop]);
+
+  return null;
+}
+
 export function SupportChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
