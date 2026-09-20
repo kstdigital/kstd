@@ -210,11 +210,11 @@ export function SupportChat() {
           <div className="h-1.5 shrink-0 bg-brand-yellow" />
           <header className="border-b border-border bg-card px-4 pb-4 pt-3 sm:px-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-border bg-background">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-background">
                 <img
                   src={kingLogo.url}
                   alt="King Shipping Trading"
-                  className="h-10 w-10 object-contain"
+                  className="h-10 w-10 rounded-full object-contain"
                 />
               </div>
               <div className="min-w-0 flex-1">
