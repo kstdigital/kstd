@@ -2,6 +2,7 @@ import {
   Banknote,
   LayoutDashboard,
   LifeBuoy,
+  MailQuestion,
   Megaphone,
   Ship,
   Users,
@@ -18,6 +19,7 @@ export type NavItem = {
     | "/customers"
     | "/invoices"
     | "/support"
+    | "/quotes"
     | "/onboarding"
     | "/marketing"
     | "/staff"
@@ -62,6 +64,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Support",
     hint: "Requests & quotes",
     icon: LifeBuoy,
+    roles: ["customer_service", "operations"],
+  },
+  {
+    to: "/quotes",
+    label: "Quote requests",
+    hint: "Website enquiries",
+    icon: MailQuestion,
     roles: ["customer_service", "operations"],
   },
   {

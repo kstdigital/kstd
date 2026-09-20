@@ -21,7 +21,8 @@ type RouteLink =
   | "/construction"
   | "/logistics"
   | "/oil-gas"
-  | "/contact";
+  | "/contact"
+  | "/track";
 const ROUTE_LINKS: RouteLink[] = [
   "/",
   "/about",
@@ -31,6 +32,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/logistics",
   "/oil-gas",
   "/contact",
+  "/track",
 ];
 function isRouteLink(href: string): href is RouteLink {
   return (ROUTE_LINKS as string[]).includes(href);
@@ -39,7 +41,7 @@ function isRouteLink(href: string): href is RouteLink {
 const linkClass =
   "whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-export function SiteHeader({ trackHref = "/#track" }: { trackHref?: string }) {
+export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
