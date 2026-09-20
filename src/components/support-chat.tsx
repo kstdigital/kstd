@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { useStickToBottomContext } from "use-stick-to-bottom";
 import {
   ArrowUp,
   Building2,
@@ -68,11 +69,41 @@ function loadStoredMessages(): UIMessage[] {
   }
 }
 
+type StickApi = {
+  stopScroll: () => void;
+  scrollToBottom: () => void;
+  scrollRef: { current: HTMLElement | null };
+};
+
+// When the panel opens on a fresh welcome, "stick to bottom" would jump straight
+// past the greeting. Disable it and rest the scroll at the top instead; sending
+// a message re-enables normal follow-the-conversation scrolling.
+function ConversationScrollManager({
+  apiRef,
+  startAtTop,
+}: {
+  apiRef: { current: StickApi | null };
+  startAtTop: boolean;
+}) {
+  const { stopScroll, scrollToBottom, scrollRef } = useStickToBottomContext();
+
+  useEffect(() => {
+    apiRef.current = { stopScroll, scrollToBottom, scrollRef };
+    if (!startAtTop) return;
+    stopScroll();
+    const el = scrollRef.current;
+    if (el) el.scrollTop = 0;
+  }, [stopScroll, scrollToBottom, scrollRef, apiRef, startAtTop]);
+
+  return null;
+}
+
 export function SupportChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [initialMessages] = useState<UIMessage[]>(() => loadStoredMessages());
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const stickApiRef = useRef<StickApi | null>(null);
 
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
   const { messages, sendMessage, status, setMessages, error } = useChat({
@@ -80,6 +111,9 @@ export function SupportChat() {
     messages: initialMessages,
     transport,
   });
+
+  const startAtTop =
+    messages.length === 0 || (messages.length === 1 && messages[0]?.id === "welcome");
 
   // Proactive welcome: open the chat once per session for first-time visitors
   // and greet them, unless they already closed it themselves.
@@ -137,6 +171,7 @@ export function SupportChat() {
     const value = text.trim();
     if (!value || busy) return;
     setInput("");
+    stickApiRef.current?.scrollToBottom();
     await sendMessage({ text: value });
   };
 
@@ -224,6 +259,7 @@ export function SupportChat() {
           </header>
 
           <Conversation className="flex-1 bg-muted/35">
+            <ConversationScrollManager apiRef={stickApiRef} startAtTop={startAtTop} />
             <ConversationContent className="gap-5 px-4 py-5 sm:px-5">
               {messages.map((message) => (
                 <div key={message.id} className="space-y-2">
