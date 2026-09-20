@@ -68,6 +68,42 @@ const RELATED = [
   { to: "/construction", label: "Construction" },
 ] as const;
 
+const HISTORY = [
+  [
+    "Since 2007",
+    "Over a decade at sea",
+    "More than ten years delivering high-quality maritime solutions across West Africa, with a team of seasoned professionals and deep industry knowledge.",
+  ],
+  [
+    "West Africa",
+    "11 countries served",
+    "Operations span 11 West African countries, including Nigeria, Ghana, Togo, Benin and Ivory Coast, with headquarters in Lagos, Nigeria.",
+  ],
+  [
+    "End to end",
+    "Full project handling",
+    "From project planning and procurement to logistics, maritime coordination and final execution for large-scale industrial and infrastructure projects.",
+  ],
+  [
+    "Compliance",
+    "ISM Code standards",
+    "We adhere strictly to international maritime and safety regulations, including ISM Code standards, and follow best practices across every sector.",
+  ],
+] as const;
+
+const TESTIMONIALS = [
+  {
+    name: "Ndukwo",
+    quote:
+      "King Shipping has been an outstanding partner for our logistics needs. Their team's attention to detail, proactive communication, and commitment to on-time delivery have been impressive. They truly understand the importance of reliable shipping and go above and beyond to ensure seamless execution. We appreciate their exceptional service and look forward to continuing our partnership.",
+  },
+  {
+    name: "Philip",
+    quote:
+      "We've had the pleasure of working with King Shipping as a vendor, and their professionalism and expertise have been impressive. Their team is responsive, reliable, and dedicated to providing top-notch service. From logistics to communication, King Shipping has consistently exceeded our expectations. We highly recommend them as a trusted and valued vendor partner.",
+  },
+] as const;
+
 function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
@@ -152,6 +188,41 @@ function AboutPage() {
                 width={720}
                 height={900}
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Our history */}
+        <section className="border-t border-border bg-foreground text-background">
+          <div className={`${shell} py-16 md:py-24`}>
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
+                  Our history
+                </p>
+                <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl">
+                  Operating since 2007
+                </h2>
+                <p className="mt-8 max-w-xl text-[0.98rem] leading-relaxed text-background/70">
+                  Founded by a consortium of seasoned maritime professionals, King Shipping Trading
+                  has over a decade of experience delivering high-quality maritime solutions across
+                  West Africa, and has grown into a trusted global partner for end-to-end maritime
+                  and industrial solutions.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <ol className="grid gap-px bg-background/15 sm:grid-cols-2">
+                  {HISTORY.map(([label, value, body]) => (
+                    <li key={label} className="bg-foreground/95 p-6 md:p-8">
+                      <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-background/50">
+                        {label}
+                      </span>
+                      <h3 className="mt-3 font-display text-xl uppercase leading-tight">{value}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-background/65">{body}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </div>
         </section>
@@ -244,6 +315,34 @@ function AboutPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Client testimonials */}
+        <section className={`${shell} py-16 md:py-24`}>
+          <div className="max-w-3xl">
+            <p className={eyebrow}>Client’s testimonials</p>
+            <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl md:text-[2.9rem]">
+              What our clients are saying
+            </h2>
+            <p className="mt-7 text-[0.98rem] leading-relaxed text-muted-foreground md:text-base">
+              At King Shipping Trading, our clients are at the heart of everything we do. From
+              maritime operations to oil &amp; gas logistics, we’re proud to deliver exceptional
+              service that earns long-term trust. Read what our valued partners and clients have to
+              say about their experience working with us across the globe.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-px bg-border lg:grid-cols-2">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.name} className="bg-secondary p-8 md:p-12">
+                <blockquote className="text-base leading-relaxed text-foreground md:text-lg">
+                  “{t.quote}”
+                </blockquote>
+                <figcaption className="mt-8 border-t border-border pt-6 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  {t.name}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
