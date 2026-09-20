@@ -1,8 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { Headset, MessageSquare, PhoneCall, RotateCcw, Ship, X } from "lucide-react";
+import {
+  ArrowUp,
+  FileText,
+  Headset,
+  MessageSquare,
+  PhoneCall,
+  RotateCcw,
+  Search,
+  Ship,
+  UserRound,
+  X,
+} from "lucide-react";
 import kingLogo from "@/assets/king-logo.png.asset.json";
+import { Button } from "@/components/ui/button";
 import {
   Conversation,
   ConversationContent,
@@ -22,10 +34,14 @@ import { cn } from "@/lib/utils";
 const STORAGE_KEY = "kstms-support-chat";
 
 const SUGGESTIONS = [
-  "Track shipment MS-4471",
-  "I need a quotation",
-  "What documents do I need for customs?",
-  "Talk to a human",
+  { label: "Track cargo", prompt: "I want to track a shipment", icon: Search },
+  { label: "Get a quote", prompt: "I need a quotation", icon: FileText },
+  {
+    label: "Shipping FAQs",
+    prompt: "What documents do I need for customs?",
+    icon: Ship,
+  },
+  { label: "Talk to our team", prompt: "Talk to a human", icon: UserRound },
 ];
 
 function loadStoredMessages(): UIMessage[] {
@@ -80,81 +96,103 @@ export function SupportChat() {
   return (
     <>
       {!open && (
-        <button
+        <Button
           type="button"
+          size="icon"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-lg transition hover:bg-primary/90"
+          className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-lg border border-primary-foreground/15 bg-primary text-primary-foreground shadow-xl transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/95 motion-reduce:transform-none"
           aria-label="Open customer support chat"
         >
-          <MessageSquare className="h-5 w-5" />
-          <span className="hidden sm:inline">Support</span>
-        </button>
+          <MessageSquare className="h-6 w-6" />
+        </Button>
       )}
 
       {open && (
         <div
           className={cn(
-            "fixed z-50 flex flex-col overflow-hidden border border-border bg-background shadow-2xl",
-            "inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[600px] sm:max-h-[85vh] sm:w-[400px]",
+            "fixed z-50 flex flex-col overflow-hidden bg-background shadow-2xl",
+            "inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[680px] sm:max-h-[90vh] sm:w-[430px] sm:rounded-lg sm:border sm:border-border",
           )}
           role="dialog"
           aria-label="King Shipping customer support"
         >
-          <header className="flex items-center gap-3 bg-primary px-4 py-3 text-primary-foreground">
-            <img
-              src={kingLogo.url}
-              alt="King Shipping Trading"
-              className="h-9 w-9 shrink-0 bg-white/95 object-contain p-1"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold uppercase tracking-wide">King Assist</p>
-              <p className="truncate text-xs text-primary-foreground/70">
-                Shipping support · {CONTACT.hq}
-              </p>
+          <div className="h-1.5 shrink-0 bg-brand-yellow" />
+          <header className="border-b border-border bg-card px-4 pb-4 pt-3 sm:px-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-border bg-background">
+                <img
+                  src={kingLogo.url}
+                  alt="King Shipping Trading"
+                  className="h-10 w-10 object-contain"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <p className="truncate font-display text-base uppercase text-primary">
+                    King Assist
+                  </p>
+                  <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+                </div>
+                <p className="truncate text-xs text-muted-foreground">Customer support · Lagos</p>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                title="Clear conversation"
+                aria-label="Clear conversation"
+                onClick={() => setMessages([])}
+                className="text-muted-foreground hover:text-primary"
+              >
+                <RotateCcw />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                title="Close support chat"
+                aria-label="Close support chat"
+                onClick={() => setOpen(false)}
+                className="text-muted-foreground hover:text-primary"
+              >
+                <X />
+              </Button>
             </div>
-            <button
-              type="button"
-              aria-label="Clear conversation"
-              onClick={() => setMessages([])}
-              className="p-1 text-primary-foreground/80 transition hover:text-primary-foreground"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              aria-label="Close support chat"
-              onClick={() => setOpen(false)}
-              className="p-1 text-primary-foreground/80 transition hover:text-primary-foreground"
-            >
-              <X className="h-5 w-5" />
-            </button>
           </header>
 
-          <Conversation className="flex-1">
-            <ConversationContent className="gap-4">
+          <Conversation className="flex-1 bg-muted/35">
+            <ConversationContent className="gap-5 px-4 py-5 sm:px-5">
               {messages.length === 0 && (
-                <div className="space-y-4 py-4">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-primary/10 text-primary">
-                      <Headset className="h-5 w-5" />
-                    </span>
-                    <p className="text-sm text-foreground">
-                      Hello — I'm King Assist. Ask me about our maritime, freight, oil &amp; gas or
-                      construction services, track a shipment, or request a quotation. I can hand
-                      you to our team whenever you need a person.
+                <div className="space-y-6 pb-3 pt-1">
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold uppercase text-primary">How can we help?</p>
+                    <h2 className="max-w-[330px] font-display text-[1.65rem] uppercase leading-[1.05] text-foreground">
+                      Shipping support, when you need it.
+                    </h2>
+                    <p className="max-w-[360px] text-sm leading-6 text-muted-foreground">
+                      Ask about our services, track a shipment, request a quotation or speak with
+                      our team.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {SUGGESTIONS.map((s) => (
-                      <button
-                        key={s}
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {SUGGESTIONS.map(({ label, prompt, icon: Icon }) => (
+                      <Button
+                        key={label}
                         type="button"
-                        onClick={() => void send(s)}
-                        className="border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
+                        variant="outline"
+                        onClick={() => void send(prompt)}
+                        className="h-[88px] min-w-0 flex-col items-start justify-between whitespace-normal rounded-md border-border bg-card p-3 text-left text-xs font-bold text-foreground shadow-none hover:border-primary hover:bg-card hover:text-primary"
                       >
-                        {s}
-                      </button>
+                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-info-soft text-primary">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span>{label}</span>
+                      </Button>
                     ))}
+                  </div>
+                  <div className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
+                    <Headset className="h-4 w-4 text-primary" />
+                    <span>Human support: {CONTACT.hours}</span>
                   </div>
                 </div>
               )}
@@ -169,7 +207,7 @@ export function SupportChat() {
                             className={
                               message.role === "assistant"
                                 ? "bg-transparent p-0 text-foreground"
-                                : undefined
+                                : "rounded-md bg-primary px-4 py-3 text-primary-foreground"
                             }
                           >
                             <MessageResponse>{part.text}</MessageResponse>
@@ -188,7 +226,7 @@ export function SupportChat() {
                       return (
                         <div
                           key={`${message.id}-${index}`}
-                          className="border border-border bg-muted/40 p-3 text-xs"
+                          className="rounded-md border border-border bg-card p-3 text-xs shadow-sm"
                         >
                           <p className="flex items-center gap-2 font-bold uppercase tracking-wide text-primary">
                             <Ship className="h-4 w-4" />
@@ -210,7 +248,7 @@ export function SupportChat() {
                       return (
                         <div
                           key={`${message.id}-${index}`}
-                          className="border-l-4 border-primary bg-primary/5 p-3 text-xs"
+                          className="rounded-md border border-primary/20 border-l-4 border-l-brand-yellow bg-card p-3 text-xs shadow-sm"
                         >
                           <p className="flex items-center gap-2 font-bold uppercase tracking-wide text-primary">
                             <PhoneCall className="h-4 w-4" />
@@ -229,7 +267,14 @@ export function SupportChat() {
                 </div>
               ))}
 
-              {status === "submitted" && <Shimmer className="text-sm">Checking for you…</Shimmer>}
+              {status === "submitted" && (
+                <div className="flex items-center gap-2 text-primary">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-info-soft">
+                    <Headset className="h-3.5 w-3.5" />
+                  </span>
+                  <Shimmer className="text-sm">Checking for you…</Shimmer>
+                </div>
+              )}
 
               {error && (
                 <p className="text-xs text-destructive">
@@ -241,23 +286,35 @@ export function SupportChat() {
             <ConversationScrollButton />
           </Conversation>
 
-          <div className="border-t border-border p-3">
+          <div className="border-t border-border bg-card p-3 sm:p-4">
             <PromptInput
               onSubmit={(_message, event) => {
                 event.preventDefault();
                 void send(input);
               }}
+              className="rounded-md border-border bg-background shadow-none focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20"
             >
               <PromptInputTextarea
                 ref={textareaRef}
                 value={input}
                 onChange={(event) => setInput(event.currentTarget.value)}
-                placeholder="Ask about shipping, tracking or a quotation…"
+                placeholder="Message King Assist…"
+                className="min-h-[54px] px-3 pt-3 text-sm"
               />
-              <PromptInputFooter className="justify-end">
-                <PromptInputSubmit status={status} disabled={!input.trim() || busy} />
+              <PromptInputFooter className="justify-between px-2 pb-2">
+                <span className="text-[11px] text-muted-foreground">Enter to send</span>
+                <PromptInputSubmit
+                  status={status}
+                  disabled={!input.trim() || busy}
+                  className="h-9 w-9 rounded-md bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  <ArrowUp className="h-4 w-4" />
+                </PromptInputSubmit>
               </PromptInputFooter>
             </PromptInput>
+            <p className="mt-2 text-center text-[10px] text-muted-foreground">
+              King Shipping Trading customer support
+            </p>
           </div>
         </div>
       )}
