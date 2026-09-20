@@ -143,6 +143,13 @@ function TrackPage() {
                 You receive a tracking reference immediately — and a confirmation email — while our
                 operations desk confirms the details.
               </p>
+              <Link
+                to="/book"
+                className="mt-8 inline-flex items-center gap-3 border border-foreground/25 px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-primary hover:text-primary"
+              >
+                Booking a vessel? Maritime booking form{" "}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
             </div>
             <div className="lg:col-span-7">
               <BookingForm />
