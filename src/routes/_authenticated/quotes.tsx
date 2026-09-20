@@ -134,15 +134,23 @@ function QuotesPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Quote requests" value={String(quotes.length)} icon={MailQuestion} />
+        <StatCard
+          label="Quote requests"
+          value={String(quotes.length)}
+          icon={<MailQuestion className="h-4 w-4" />}
+        />
         <StatCard
           label="Awaiting first contact"
           value={String(awaiting)}
-          icon={Clock3}
-          tone={awaiting ? "negative" : undefined}
+          icon={<Clock3 className="h-4 w-4" />}
+          {...(awaiting ? { tone: "negative" as const } : {})}
         />
-        <StatCard label="Quotes sent" value={String(quoted)} icon={CircleDollarSign} />
-        <StatCard label="Booked" value={String(won)} icon={Send} />
+        <StatCard
+          label="Quotes sent"
+          value={String(quoted)}
+          icon={<CircleDollarSign className="h-4 w-4" />}
+        />
+        <StatCard label="Booked" value={String(won)} icon={<Send className="h-4 w-4" />} />
       </div>
 
       <Panel
