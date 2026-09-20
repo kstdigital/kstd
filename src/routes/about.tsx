@@ -107,7 +107,7 @@ const TESTIMONIALS = [
 function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader trackHref="/#track" />
+      <SiteHeader />
 
       <main>
         {/* Hero */}
