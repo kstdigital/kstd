@@ -225,42 +225,6 @@ export function SupportChat() {
 
           <Conversation className="flex-1 bg-muted/35">
             <ConversationContent className="gap-5 px-4 py-5 sm:px-5">
-              {(messages.length === 0 ||
-                (messages.length === 1 && messages[0]?.id === "welcome")) && (
-                <div className="space-y-6 pb-3 pt-1">
-                  <div className="space-y-2">
-                    <p className="text-xs font-bold uppercase text-primary">Explore our services</p>
-                    <h2 className="max-w-[330px] font-display text-[1.65rem] uppercase leading-[1.05] text-foreground">
-                      What service do you need?
-                    </h2>
-                    <p className="max-w-[360px] text-sm leading-6 text-muted-foreground">
-                      Learn about King Shipping Trading’s maritime, logistics, Oil &amp; Gas and
-                      construction services.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {SUGGESTIONS.map(({ label, prompt, icon: Icon }) => (
-                      <Button
-                        key={label}
-                        type="button"
-                        variant="outline"
-                        onClick={() => void send(prompt)}
-                        className="h-[88px] min-w-0 flex-col items-start justify-between whitespace-normal rounded-md border-border bg-card p-3 text-left text-xs font-bold text-foreground shadow-none hover:border-primary hover:bg-card hover:text-primary"
-                      >
-                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-info-soft text-primary">
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <span>{label}</span>
-                      </Button>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
-                    <Headset className="h-4 w-4 text-primary" />
-                    <span>Human support: {CONTACT.hours}</span>
-                  </div>
-                </div>
-              )}
-
               {messages.map((message) => (
                 <div key={message.id} className="space-y-2">
                   {message.parts.map((part, index) => {
@@ -330,6 +294,42 @@ export function SupportChat() {
                   })}
                 </div>
               ))}
+
+              {(messages.length === 0 ||
+                (messages.length === 1 && messages[0]?.id === "welcome")) && (
+                <div className="space-y-6 pb-3 pt-1">
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold uppercase text-primary">Explore our services</p>
+                    <h2 className="max-w-[330px] font-display text-[1.65rem] uppercase leading-[1.05] text-foreground">
+                      What service do you need?
+                    </h2>
+                    <p className="max-w-[360px] text-sm leading-6 text-muted-foreground">
+                      Learn about King Shipping Trading’s maritime, logistics, Oil &amp; Gas and
+                      construction services.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {SUGGESTIONS.map(({ label, prompt, icon: Icon }) => (
+                      <Button
+                        key={label}
+                        type="button"
+                        variant="outline"
+                        onClick={() => void send(prompt)}
+                        className="h-[88px] min-w-0 flex-col items-start justify-between whitespace-normal rounded-md border-border bg-card p-3 text-left text-xs font-bold text-foreground shadow-none hover:border-primary hover:bg-card hover:text-primary"
+                      >
+                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-info-soft text-primary">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span>{label}</span>
+                      </Button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
+                    <Headset className="h-4 w-4 text-primary" />
+                    <span>Human support: {CONTACT.hours}</span>
+                  </div>
+                </div>
+              )}
 
               {status === "submitted" && (
                 <div className="flex items-center gap-2 text-primary">
