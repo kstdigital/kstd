@@ -112,6 +112,9 @@ export function SupportChat() {
     transport,
   });
 
+  const startAtTop =
+    messages.length === 0 || (messages.length === 1 && messages[0]?.id === "welcome");
+
   // Proactive welcome: open the chat once per session for first-time visitors
   // and greet them, unless they already closed it themselves.
   useEffect(() => {
