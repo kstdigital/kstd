@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { useStickToBottomContext } from "use-stick-to-bottom";
 import {
   ArrowUp,
   Building2,
