@@ -19,12 +19,14 @@ import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedImportRouteImport } from './routes/_authenticated/import'
 import { Route as AuthenticatedInvoicesRouteImport } from './routes/_authenticated/invoices'
 import { Route as AuthenticatedMarketingRouteImport } from './routes/_authenticated/marketing'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedQuotesRouteImport } from './routes/_authenticated/quotes'
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
@@ -80,6 +82,11 @@ const RequestRoute = RequestRouteImport.update({
   path: '/request',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCustomersRoute = AuthenticatedCustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
@@ -108,6 +115,11 @@ const AuthenticatedMarketingRoute = AuthenticatedMarketingRouteImport.update({
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedQuotesRoute = AuthenticatedQuotesRouteImport.update({
+  id: '/quotes',
+  path: '/quotes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedShipmentsRoute = AuthenticatedShipmentsRouteImport.update({
@@ -147,12 +159,14 @@ export interface FileRoutesByFullPath {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/track': typeof TrackRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/import': typeof AuthenticatedImportRoute
   '/invoices': typeof AuthenticatedInvoicesRoute
   '/marketing': typeof AuthenticatedMarketingRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/support': typeof AuthenticatedSupportRoute
@@ -169,12 +183,14 @@ export interface FileRoutesByTo {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/track': typeof TrackRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/import': typeof AuthenticatedImportRoute
   '/invoices': typeof AuthenticatedInvoicesRoute
   '/marketing': typeof AuthenticatedMarketingRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/support': typeof AuthenticatedSupportRoute
@@ -193,12 +209,14 @@ export interface FileRoutesById {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/track': typeof TrackRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/import': typeof AuthenticatedImportRoute
   '/_authenticated/invoices': typeof AuthenticatedInvoicesRoute
   '/_authenticated/marketing': typeof AuthenticatedMarketingRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/quotes': typeof AuthenticatedQuotesRoute
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
@@ -217,12 +235,14 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/track'
     | '/customers'
     | '/dashboard'
     | '/import'
     | '/invoices'
     | '/marketing'
     | '/onboarding'
+    | '/quotes'
     | '/shipments'
     | '/staff'
     | '/support'
@@ -239,12 +259,14 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/track'
     | '/customers'
     | '/dashboard'
     | '/import'
     | '/invoices'
     | '/marketing'
     | '/onboarding'
+    | '/quotes'
     | '/shipments'
     | '/staff'
     | '/support'
@@ -262,12 +284,14 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/track'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
     | '/_authenticated/import'
     | '/_authenticated/invoices'
     | '/_authenticated/marketing'
     | '/_authenticated/onboarding'
+    | '/_authenticated/quotes'
     | '/_authenticated/shipments'
     | '/_authenticated/staff'
     | '/_authenticated/support'
@@ -286,6 +310,7 @@ export interface RootRouteChildren {
   MaritimeRoute: typeof MaritimeRoute
   OilGasRoute: typeof OilGasRoute
   RequestRoute: typeof RequestRoute
+  TrackRoute: typeof TrackRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicSendDueRemindersRoute: typeof ApiPublicSendDueRemindersRoute
 }
@@ -362,6 +387,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/customers': {
       id: '/_authenticated/customers'
       path: '/customers'
@@ -402,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/quotes': {
+      id: '/_authenticated/quotes'
+      path: '/quotes'
+      fullPath: '/quotes'
+      preLoaderRoute: typeof AuthenticatedQuotesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/shipments': {
@@ -449,6 +488,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInvoicesRoute: typeof AuthenticatedInvoicesRoute
   AuthenticatedMarketingRoute: typeof AuthenticatedMarketingRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedQuotesRoute: typeof AuthenticatedQuotesRoute
   AuthenticatedShipmentsRoute: typeof AuthenticatedShipmentsRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
   AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
@@ -461,6 +501,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInvoicesRoute: AuthenticatedInvoicesRoute,
   AuthenticatedMarketingRoute: AuthenticatedMarketingRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedQuotesRoute: AuthenticatedQuotesRoute,
   AuthenticatedShipmentsRoute: AuthenticatedShipmentsRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
   AuthenticatedSupportRoute: AuthenticatedSupportRoute,
@@ -480,6 +521,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaritimeRoute: MaritimeRoute,
   OilGasRoute: OilGasRoute,
   RequestRoute: RequestRoute,
+  TrackRoute: TrackRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicSendDueRemindersRoute: ApiPublicSendDueRemindersRoute,
 }

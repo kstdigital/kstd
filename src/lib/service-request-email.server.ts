@@ -38,3 +38,33 @@ ${
 <p style="color:#7a8395;font-size:12px;margin-top:16px">King Shipping Trading &amp; Marine Services · 27 Calucrick Road, Apapa 102272, Lagos, Nigeria</p>
 </div></body></html>`;
 }
+
+/** Staff reply to a quote request, sent from ops@. */
+export function quoteReplyHtml(input: {
+  contactName: string;
+  requestNumber: string;
+  message: string;
+}) {
+  const paragraphs = input.message
+    .split(/\n{2,}/)
+    .map(
+      (block) =>
+        `<p style="margin:0 0 14px;line-height:1.6">${escapeHtml(block).replace(/\n/g, "<br />")}</p>`,
+    )
+    .join("");
+
+  return `<!doctype html><html><body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
+<div style="max-width:620px;margin:0 auto;padding:24px">
+<div style="background:#12224a;color:#ffffff;padding:18px 20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">King Shipping Trading &amp; Marine Services</div>
+<div style="border:1px solid #e3e7ef;border-top:none;padding:22px 20px;font-size:15px">
+<p style="margin:0 0 14px;line-height:1.6">Dear ${escapeHtml(input.contactName)},</p>
+<p style="margin:0 0 14px;line-height:1.6">Regarding your request <strong>${escapeHtml(
+    input.requestNumber,
+  )}</strong>:</p>
+${paragraphs}
+<p style="margin:0 0 14px;line-height:1.6">You can reply to this email or call +234 916 125 1826 (Monday – Saturday, 7:00am – 7:00pm).</p>
+<p style="margin:0;line-height:1.6">Kind regards,<br />Operations Team<br />King Shipping Trading</p>
+</div>
+<p style="color:#7a8395;font-size:12px;margin-top:16px">King Shipping Trading &amp; Marine Services · 27 Calucrick Road, Apapa 102272, Lagos, Nigeria</p>
+</div></body></html>`;
+}

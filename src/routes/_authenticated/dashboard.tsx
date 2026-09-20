@@ -121,7 +121,7 @@ function OverviewPage() {
         title="Quote requests from the website"
         description="Every “Get a quote” submission, newest first — open one to follow it up."
         action={
-          <Link to="/support" className="text-xs font-bold uppercase text-primary">
+          <Link to="/quotes" className="text-xs font-bold uppercase text-primary">
             Manage all
           </Link>
         }
