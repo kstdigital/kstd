@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png.asset.json";
+import supportAgent from "@/assets/support-agent.png";
 import { Button } from "@/components/ui/button";
 import {
   Conversation,
