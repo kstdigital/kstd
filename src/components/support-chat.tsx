@@ -7,7 +7,6 @@ import {
   Container,
   Fuel,
   Headset,
-  MessageSquare,
   PhoneCall,
   RotateCcw,
   Ship,
