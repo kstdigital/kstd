@@ -225,7 +225,8 @@ export function SupportChat() {
 
           <Conversation className="flex-1 bg-muted/35">
             <ConversationContent className="gap-5 px-4 py-5 sm:px-5">
-              {messages.length === 0 && (
+              {(messages.length === 0 ||
+                (messages.length === 1 && messages[0]?.id === "welcome")) && (
                 <div className="space-y-6 pb-3 pt-1">
                   <div className="space-y-2">
                     <p className="text-xs font-bold uppercase text-primary">Explore our services</p>
