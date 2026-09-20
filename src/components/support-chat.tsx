@@ -171,6 +171,7 @@ export function SupportChat() {
     const value = text.trim();
     if (!value || busy) return;
     setInput("");
+    stickApiRef.current?.scrollToBottom();
     await sendMessage({ text: value });
   };
 
