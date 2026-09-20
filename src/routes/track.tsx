@@ -3,6 +3,8 @@ import { ArrowRight, Clock, Mail, Phone, Search } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
+import { BookingForm } from "@/components/site/booking-form";
+
 import heroImage from "@/assets/site/l-freight.jpg.asset.json";
 import supportImage from "@/assets/site/l-warehouse.jpg.asset.json";
 
@@ -127,6 +129,27 @@ function TrackPage() {
             </div>
           </div>
         </section>
+
+        {/* Book a shipment */}
+        <section id="book" className="border-t border-border bg-secondary/30">
+          <div className={`${shell} grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16`}>
+            <div className="lg:col-span-5">
+              <p className={eyebrow}>Book a shipment</p>
+              <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl">
+                Submit a shipment, track it the same minute
+              </h2>
+              <p className="mt-8 max-w-xl text-[0.98rem] leading-relaxed text-muted-foreground">
+                Tell us where the cargo moves from and to, what it is and when you want it to sail.
+                You receive a tracking reference immediately — and a confirmation email — while our
+                operations desk confirms the details.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <BookingForm />
+            </div>
+          </div>
+        </section>
+
 
         {/* Help split */}
         <section className="border-t border-border bg-secondary/40">
