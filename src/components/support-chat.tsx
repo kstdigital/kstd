@@ -7,13 +7,13 @@ import {
   Container,
   Fuel,
   Headset,
-  MessageSquare,
   PhoneCall,
   RotateCcw,
   Ship,
   X,
 } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png.asset.json";
+import supportAgent from "@/assets/support-agent.png";
 import { Button } from "@/components/ui/button";
 import {
   Conversation,
@@ -108,15 +108,24 @@ export function SupportChat() {
   return (
     <>
       {!open && (
-        <Button
+        <button
           type="button"
-          size="icon"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-lg border border-primary-foreground/15 bg-primary text-primary-foreground shadow-xl transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/95 motion-reduce:transform-none"
+          className="group fixed bottom-5 right-5 z-50 block h-16 w-16 overflow-hidden rounded-full border-2 border-primary bg-background shadow-xl transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
           aria-label="Open customer support chat"
         >
-          <MessageSquare className="h-6 w-6" />
-        </Button>
+          <img
+            src={supportAgent}
+            alt="Talk to King Shipping Trading support"
+            width={128}
+            height={128}
+            className="h-full w-full object-cover object-top"
+          />
+          <span
+            className="absolute bottom-0 right-0 h-4 w-4 rounded-full border-2 border-background bg-success"
+            aria-hidden="true"
+          />
+        </button>
       )}
 
       {open && (
