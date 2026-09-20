@@ -3,14 +3,14 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import {
   ArrowUp,
-  FileText,
+  Building2,
+  Container,
+  Fuel,
   Headset,
   MessageSquare,
   PhoneCall,
   RotateCcw,
-  Search,
   Ship,
-  UserRound,
   X,
 } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png.asset.json";
@@ -34,14 +34,26 @@ import { cn } from "@/lib/utils";
 const STORAGE_KEY = "kstms-support-chat";
 
 const SUGGESTIONS = [
-  { label: "Track cargo", prompt: "I want to track a shipment", icon: Search },
-  { label: "Get a quote", prompt: "I need a quotation", icon: FileText },
   {
-    label: "Shipping FAQs",
-    prompt: "What documents do I need for customs?",
+    label: "Maritime services",
+    prompt: "Tell me about King Shipping Trading's maritime services",
     icon: Ship,
   },
-  { label: "Talk to our team", prompt: "Talk to a human", icon: UserRound },
+  {
+    label: "Logistics services",
+    prompt: "Tell me about King Shipping Trading's logistics services",
+    icon: Container,
+  },
+  {
+    label: "Oil & Gas services",
+    prompt: "Tell me about King Shipping Trading's Oil & Gas services",
+    icon: Fuel,
+  },
+  {
+    label: "Construction services",
+    prompt: "Tell me about King Shipping Trading's construction services",
+    icon: Building2,
+  },
 ];
 
 function loadStoredMessages(): UIMessage[] {
@@ -133,7 +145,7 @@ export function SupportChat() {
                   </p>
                   <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
                 </div>
-                <p className="truncate text-xs text-muted-foreground">Customer support · Lagos</p>
+                <p className="truncate text-xs text-muted-foreground">Services desk · Lagos</p>
               </div>
               <Button
                 type="button"
@@ -165,13 +177,13 @@ export function SupportChat() {
               {messages.length === 0 && (
                 <div className="space-y-6 pb-3 pt-1">
                   <div className="space-y-2">
-                    <p className="text-xs font-bold uppercase text-primary">How can we help?</p>
+                    <p className="text-xs font-bold uppercase text-primary">Explore our services</p>
                     <h2 className="max-w-[330px] font-display text-[1.65rem] uppercase leading-[1.05] text-foreground">
-                      Shipping support, when you need it.
+                      What service do you need?
                     </h2>
                     <p className="max-w-[360px] text-sm leading-6 text-muted-foreground">
-                      Ask about our services, track a shipment, request a quotation or speak with
-                      our team.
+                      Learn about King Shipping Trading’s maritime, logistics, Oil &amp; Gas and
+                      construction services.
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -298,7 +310,7 @@ export function SupportChat() {
                 ref={textareaRef}
                 value={input}
                 onChange={(event) => setInput(event.currentTarget.value)}
-                placeholder="Message King Assist…"
+                placeholder="Ask about our services…"
                 className="min-h-[54px] px-3 pt-3 text-sm"
               />
               <PromptInputFooter className="justify-between px-2 pb-2">
@@ -313,7 +325,7 @@ export function SupportChat() {
               </PromptInputFooter>
             </PromptInput>
             <p className="mt-2 text-center text-[10px] text-muted-foreground">
-              King Shipping Trading customer support
+              King Shipping Trading services assistant
             </p>
           </div>
         </div>
