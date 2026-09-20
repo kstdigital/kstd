@@ -259,6 +259,7 @@ export function SupportChat() {
           </header>
 
           <Conversation className="flex-1 bg-muted/35">
+            <ConversationScrollManager apiRef={stickApiRef} startAtTop={startAtTop} />
             <ConversationContent className="gap-5 px-4 py-5 sm:px-5">
               {messages.map((message) => (
                 <div key={message.id} className="space-y-2">
