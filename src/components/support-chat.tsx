@@ -116,7 +116,7 @@ export function SupportChat() {
           aria-label="Open customer support chat"
         >
           <img
-            src={supportAgent.url}
+            src={supportAgent}
             alt="Talk to King Shipping Trading support"
             width={128}
             height={128}
