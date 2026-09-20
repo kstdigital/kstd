@@ -103,6 +103,7 @@ export function SupportChat() {
   const [input, setInput] = useState("");
   const [initialMessages] = useState<UIMessage[]>(() => loadStoredMessages());
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const stickApiRef = useRef<StickApi | null>(null);
 
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
   const { messages, sendMessage, status, setMessages, error } = useChat({
