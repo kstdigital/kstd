@@ -81,6 +81,41 @@ export function SupportChat() {
     transport,
   });
 
+  // Proactive welcome: open the chat once per session for first-time visitors
+  // and greet them, unless they already closed it themselves.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let dismissed = false;
+    try {
+      dismissed = window.sessionStorage.getItem("kstms-chat-dismissed") === "1";
+    } catch {
+      // ignore storage failures
+    }
+    if (dismissed) return;
+
+    const timer = window.setTimeout(() => {
+      setOpen(true);
+      if (messages.length === 0) {
+        setMessages([
+          {
+            id: "welcome",
+            role: "assistant",
+            parts: [
+              {
+                type: "text",
+                text: "Hello! Welcome to King Shipping Trading. I'm King Assist — how can I help you today? I can tell you about our Maritime, Logistics, Oil & Gas and Construction services, help you track a shipment, or guide you to a quote.",
+              },
+            ],
+          },
+        ]);
+      }
+    }, 2000);
+
+    return () => window.clearTimeout(timer);
+    // run once on mount only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
