@@ -222,7 +222,11 @@ function SupportPage() {
                         <td className="py-3 pr-3">
                           {serviceTitle(r.service_type)}
                           <span className="block text-xs text-muted-foreground">
-                            {r.source === "website" ? "Website form" : "Logged by staff"}
+                            {r.source === "website"
+                              ? "Website form"
+                              : r.source === "chatbot"
+                                ? "Chat handover"
+                                : "Logged by staff"}
                           </span>
                         </td>
                         <td className="py-3 pr-3">
