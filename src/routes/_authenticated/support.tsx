@@ -363,6 +363,22 @@ function SupportPage() {
                                   onSave={(patch) => patchRequest.mutate({ id: r.id, ...patch })}
                                 />
                               </div>
+                              <div className="lg:col-span-3">
+                                {contactEmail ? (
+                                  <RequestReplyForm
+                                    requestId={r.id}
+                                    requestNumber={r.request_number}
+                                    serviceType={r.service_type}
+                                    contactEmail={contactEmail}
+                                  />
+                                ) : (
+                                  <p className="border border-dashed border-border p-3 text-sm text-muted-foreground">
+                                    No email address on this request — reply by phone
+                                    {r.contact_phone ? ` (${r.contact_phone})` : ""} or ask the
+                                    visitor for an email address.
+                                  </p>
+                                )}
+                              </div>
                             </div>
                           </td>
                         </tr>
