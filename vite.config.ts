@@ -15,5 +15,7 @@ export default defineConfig({
   vite: {
     // MapLibre ships its own web worker; pre-bundling it breaks the worker URL in dev.
     optimizeDeps: { exclude: ["maplibre-gl"] },
+    // MapLibre's worker is ESM; emit Vite's worker bundle in the same format.
+    worker: { format: "es" },
   },
 });
