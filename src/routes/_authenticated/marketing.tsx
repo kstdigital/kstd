@@ -289,8 +289,10 @@ function MarketingPage() {
           )}
         </Panel>
       </div>
+      </>
+      )}
 
-      <BroadcastPanel />
+      {tab === "broadcast" && <BroadcastPanel />}
 
       <Panel title="Send history" description="Every marketing email and how it was received.">
 
