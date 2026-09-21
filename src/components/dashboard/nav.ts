@@ -49,6 +49,13 @@ export const NAV_ITEMS: NavItem[] = [
     roles: "all",
   },
   {
+    to: "/inbox",
+    label: "Ops inbox",
+    hint: "Threads & replies",
+    icon: Inbox,
+    roles: "all",
+  },
+  {
     to: "/shipments",
     label: "Shipments",
     hint: "Cargo tracking",
