@@ -66,6 +66,7 @@ function MarketingPage() {
   const loadAudience = useServerFn(listMarketingAudience);
   const sendCampaign = useServerFn(sendMarketingCampaign);
 
+  const [tab, setTab] = useState<"campaigns" | "broadcast">("campaigns");
   const [template, setTemplate] = useState<TemplateId>("new_client");
   const active = TEMPLATES.find((t) => t.id === template)!;
   const [subject, setSubject] = useState(active.subject);
