@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
+import { guardScheduledRequest } from "@/lib/cron-guard.server";
 
 /**
  * Scheduled AIS collector. Opens one short-lived server-side AISStream window,
@@ -7,7 +7,7 @@ import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
  * on the ais_status row so two overlapping schedules never run together.
  */
 async function handleCollect(request: Request): Promise<Response> {
-  const denied = await authenticateCronRequest(request);
+  const denied = await guardScheduledRequest(request);
   if (denied) return denied;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
