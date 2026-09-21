@@ -2,6 +2,7 @@ import {
   Banknote,
   Activity,
   LayoutDashboard,
+  Inbox,
   LifeBuoy,
   MailQuestion,
   Megaphone,
