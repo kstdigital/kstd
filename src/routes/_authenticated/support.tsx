@@ -588,3 +588,78 @@ function FollowUpEditor({
     </div>
   );
 }
+
+function RequestReplyForm({
+  requestId,
+  requestNumber,
+  serviceType,
+  contactEmail,
+}: {
+  requestId: string;
+  requestNumber: string;
+  serviceType: string;
+  contactEmail: string;
+}) {
+  const queryClient = useQueryClient();
+  const sendReply = useServerFn(replyToQuoteRequest);
+  const [subject, setSubject] = useState(
+    `Your request ${requestNumber} — ${serviceTitle(serviceType)}`,
+  );
+  const [message, setMessage] = useState("");
+
+  const mutation = useMutation({
+    mutationFn: async () =>
+      sendReply({
+        data: { request_id: requestId, subject, message, follow_up_stage: "contacted" },
+      }),
+    onSuccess: (result) => {
+      if (result.ok) {
+        toast.success(result.message);
+        setMessage("");
+        void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
+      } else {
+        toast.error(result.message);
+      }
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  return (
+    <form
+      className="space-y-3 border border-border bg-card p-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        mutation.mutate();
+      }}
+    >
+      <p className="text-xs font-bold uppercase text-muted-foreground">
+        Reply to {contactEmail} from ops@kingshippingtradings.com
+      </p>
+      <div className="space-y-1.5">
+        <Label htmlFor={`subject-${requestId}`}>Subject</Label>
+        <Input
+          id={`subject-${requestId}`}
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          maxLength={200}
+          required
+        />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor={`message-${requestId}`}>Message</Label>
+        <Textarea
+          id={`message-${requestId}`}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          rows={5}
+          maxLength={6000}
+          placeholder="Write your reply to this visitor…"
+          required
+        />
+      </div>
+      <Button type="submit" disabled={mutation.isPending}>
+        {mutation.isPending ? "Sending…" : "Send reply"}
+      </Button>
+    </form>
+  );
+}
