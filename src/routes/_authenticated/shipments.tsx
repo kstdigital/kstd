@@ -15,7 +15,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import { Textarea } from "@/components/ui/textarea";
+
 const STATUSES = ["booking", "loading", "in_transit", "delayed", "arrived", "delivered"];
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function prettyStatus(value: string) {
+  return value.replace(/_/g, " ");
+}
 
 export const Route = createFileRoute("/_authenticated/shipments")({
   head: () => ({
