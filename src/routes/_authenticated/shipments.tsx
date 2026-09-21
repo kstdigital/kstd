@@ -89,14 +89,69 @@ function ShipmentsPage() {
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const { data: updates = [] } = useQuery({
+    queryKey: ["shipment-updates"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("shipment_updates")
+        .select("*, shipments(reference)")
+        .order("happened_on", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(40);
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const logUpdate = useMutation({
+    mutationFn: async (input: {
+      shipment_id: string;
+      status: string;
+      happened_on: string;
+      note: string;
+    }) => {
+      const { error } = await supabase.from("shipment_updates").insert({
+        shipment_id: input.shipment_id,
+        status: input.status,
+        happened_on: input.happened_on,
+        note: input.note.trim() || null,
+      });
+      if (error) throw error;
+      const { error: shipmentError } = await supabase
+        .from("shipments")
+        .update({
+          status: input.status,
+          last_update: input.note.trim() || `Status updated to ${input.status.replace(/_/g, " ")}`,
+        })
+        .eq("id", input.shipment_id);
+      if (shipmentError) throw shipmentError;
+    },
+    onSuccess: () => {
+      toast.success("Update logged — the client can see it on the booking status page");
+      setUpdateForm({ shipment_id: "", status: "in_transit", happened_on: today(), note: "" });
+      void queryClient.invalidateQueries({ queryKey: ["shipment-updates"] });
+      void queryClient.invalidateQueries({ queryKey: ["shipments"] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
   const updateShipment = useMutation({
     mutationFn: async (input: { id: string; status?: string; progress_percent?: number }) => {
       const { id, ...patch } = input;
       const { error } = await supabase.from("shipments").update(patch).eq("id", id);
       if (error) throw error;
+      if (patch.status) {
+        await supabase.from("shipment_updates").insert({
+          shipment_id: id,
+          status: patch.status,
+          happened_on: today(),
+          note: `Status set to ${patch.status.replace(/_/g, " ")} by the operations desk.`,
+        });
+      }
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["shipments"] });
+      void queryClient.invalidateQueries({ queryKey: ["shipment-updates"] });
       void queryClient.invalidateQueries({ queryKey: ["overview"] });
     },
     onError: (error: Error) => toast.error(error.message),
