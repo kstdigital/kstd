@@ -43,3 +43,11 @@
 - [x] Real company photos imported from the current site as CDN assets, lazy-loaded
 - [x] Oil & Gas (/oil-gas) and Logistics (/logistics) detail pages built from existing company wording (homepage blurbs + About text) — original site still has no dedicated copy there; replace with the team's own wording if/when provided
 - [x] "Request service" removed from the main nav (form still reachable via "Get a quote" button and homepage cards); nav is now Home, About, Maritime, Logistics, Oil & Gas, Construction, Contact
+
+## Invite-only admin access + booking status (Sep 20)
+- [x] Invite-only staff accounts: Super Admin invites by email (temp password), resend invite, block access (src/lib/staff-admin.functions.ts, staff.tsx)
+- [x] Two-step staff sign-in: password then 6-digit emailed code, required every time (login_codes, staff-auth.functions.ts, auth.tsx)
+- [x] Public sign-up removed from /auth
+- [x] Public booking status page /status — stage (booked / underway / arrived), dates, dated update log
+- [x] Staff log dated shipment updates on the Shipments page (shipment_updates); status changes auto-log
+- [ ] First real Super Admin invite (needs the user's email) and per-role module check
