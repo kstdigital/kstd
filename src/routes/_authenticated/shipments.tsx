@@ -55,6 +55,12 @@ function ShipmentsPage() {
     vessel_name: "",
     customer_id: "",
   });
+  const [updateForm, setUpdateForm] = useState({
+    shipment_id: "",
+    status: "in_transit",
+    happened_on: today(),
+    note: "",
+  });
 
   const { data: shipments = [], isLoading } = useQuery({
     queryKey: ["shipments"],
