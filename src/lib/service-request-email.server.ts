@@ -39,6 +39,40 @@ ${
 </div></body></html>`;
 }
 
+/** Internal alert to the operations desk when the chatbot hands a visitor over. */
+export function handoverAlertHtml(input: {
+  requestNumber: string;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  summary: string;
+  note?: string | null;
+}) {
+  const row = (label: string, value: string | null) =>
+    `<tr><td style="padding:6px 12px 6px 0;color:#7a8395;font-size:13px;vertical-align:top">${escapeHtml(
+      label,
+    )}</td><td style="padding:6px 0;font-size:14px">${escapeHtml(value || "Not provided")}</td></tr>`;
+
+  return `<!doctype html><html><body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
+<div style="max-width:620px;margin:0 auto;padding:24px">
+<div style="background:#12224a;color:#ffffff;padding:18px 20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">Chat handover — action needed</div>
+<div style="border:1px solid #e3e7ef;border-top:none;padding:22px 20px;font-size:15px">
+<p style="margin:0 0 14px;line-height:1.6">King Assist has passed a website visitor to the team. Request <strong>${escapeHtml(
+    input.requestNumber,
+  )}</strong>.</p>
+<table style="border-collapse:collapse;margin:0 0 18px;width:100%"><tbody>
+${row("Name", input.name)}
+${row("Phone", input.phone)}
+${row("Email", input.email)}
+${row("What they need", input.summary)}
+${input.note ? row("Visitor note", input.note) : ""}
+</tbody></table>
+<p style="margin:0;line-height:1.6">Open Support requests &amp; quotes in the workspace to reply.</p>
+</div>
+<p style="color:#7a8395;font-size:12px;margin-top:16px">King Shipping Trading &amp; Marine Services · 27 Calucrick Road, Apapa 102272, Lagos, Nigeria</p>
+</div></body></html>`;
+}
+
 /** Staff reply to a quote request, sent from ops@. */
 export function quoteReplyHtml(input: {
   contactName: string;

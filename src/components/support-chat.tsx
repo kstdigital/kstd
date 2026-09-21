@@ -30,7 +30,126 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { CONTACT } from "@/lib/kst-knowledge";
+import { submitChatHandoverDetails } from "@/lib/chat-handover.functions";
 import { cn } from "@/lib/utils";
+
+type HandoverState = "idle" | "sending" | "done" | "error";
+
+/** Short contact form shown in chat once King Assist hands over to the team. */
+function HandoverDetailsForm({
+  requestId,
+  requestNumber,
+}: {
+  requestId: string;
+  requestNumber: string | null;
+}) {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [note, setNote] = useState("");
+  const [state, setState] = useState<HandoverState>("idle");
+  const [feedback, setFeedback] = useState("");
+
+  if (state === "done") {
+    return (
+      <p className="rounded-md bg-success-soft p-2.5 text-[11px] leading-5 text-foreground">
+        {feedback}
+        {requestNumber ? ` Your reference is ${requestNumber}.` : ""}
+      </p>
+    );
+  }
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (state === "sending") return;
+    setState("sending");
+    setFeedback("");
+    try {
+      const result = await submitChatHandoverDetails({
+        data: {
+          request_id: requestId,
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          ...(note.trim() ? { note: note.trim() } : {}),
+        },
+      });
+      if (result.ok) {
+        setFeedback(result.message);
+        setState("done");
+      } else {
+        setFeedback(result.message);
+        setState("error");
+      }
+    } catch {
+      setFeedback("Please check your name, phone number and email address.");
+      setState("error");
+    }
+  };
+
+  const field =
+    "w-full rounded-md border border-border bg-background px-2.5 py-2 text-xs text-foreground outline-none focus:border-primary";
+
+  return (
+    <form onSubmit={submit} className="space-y-2 border-t border-border pt-3">
+      <p className="text-[11px] font-bold uppercase tracking-wide text-primary">
+        Leave your details
+      </p>
+      <label className="block text-[11px] text-muted-foreground" htmlFor="ho-name">
+        Full name
+      </label>
+      <input
+        id="ho-name"
+        className={field}
+        value={name}
+        onChange={(e) => setName(e.currentTarget.value)}
+        required
+        autoComplete="name"
+      />
+      <label className="block text-[11px] text-muted-foreground" htmlFor="ho-phone">
+        Phone number
+      </label>
+      <input
+        id="ho-phone"
+        className={field}
+        value={phone}
+        onChange={(e) => setPhone(e.currentTarget.value)}
+        required
+        inputMode="tel"
+        autoComplete="tel"
+      />
+      <label className="block text-[11px] text-muted-foreground" htmlFor="ho-email">
+        Email address
+      </label>
+      <input
+        id="ho-email"
+        type="email"
+        className={field}
+        value={email}
+        onChange={(e) => setEmail(e.currentTarget.value)}
+        required
+        autoComplete="email"
+      />
+      <label className="block text-[11px] text-muted-foreground" htmlFor="ho-note">
+        Anything else? (optional)
+      </label>
+      <textarea
+        id="ho-note"
+        className={cn(field, "min-h-[56px] resize-none")}
+        value={note}
+        onChange={(e) => setNote(e.currentTarget.value)}
+      />
+      {state === "error" && <p className="text-[11px] text-destructive">{feedback}</p>}
+      <Button
+        type="submit"
+        disabled={state === "sending"}
+        className="h-9 w-full rounded-md bg-primary text-xs text-primary-foreground hover:bg-primary/90"
+      >
+        {state === "sending" ? "Sending…" : "Send my details"}
+      </Button>
+    </form>
+  );
+}
 
 const STORAGE_KEY = "kstms-support-chat";
 
@@ -309,19 +428,31 @@ export function SupportChat() {
                     }
 
                     if (part.type === "tool-escalateToHuman" && part.state === "output-available") {
+                      const out = part.output as {
+                        requestId?: string | null;
+                        requestNumber?: string | null;
+                      };
                       return (
                         <div
                           key={`${message.id}-${index}`}
-                          className="rounded-md border border-primary/20 border-l-4 border-l-brand-yellow bg-card p-3 text-xs shadow-sm"
+                          className="space-y-3 rounded-md border border-primary/20 border-l-4 border-l-brand-yellow bg-card p-3 text-xs shadow-sm"
                         >
-                          <p className="flex items-center gap-2 font-bold uppercase tracking-wide text-primary">
-                            <PhoneCall className="h-4 w-4" />
-                            Passed to our team
-                          </p>
-                          <p className="mt-1 text-foreground">
-                            {CONTACT.phone} · {CONTACT.email}
-                          </p>
-                          <p className="text-muted-foreground">{CONTACT.hours}</p>
+                          <div>
+                            <p className="flex items-center gap-2 font-bold uppercase tracking-wide text-primary">
+                              <PhoneCall className="h-4 w-4" />
+                              Passed to our team
+                            </p>
+                            <p className="mt-1 text-foreground">
+                              {CONTACT.phone} · {CONTACT.email}
+                            </p>
+                            <p className="text-muted-foreground">{CONTACT.hours}</p>
+                          </div>
+                          {out?.requestId && (
+                            <HandoverDetailsForm
+                              requestId={out.requestId}
+                              requestNumber={out.requestNumber ?? null}
+                            />
+                          )}
                         </div>
                       );
                     }
