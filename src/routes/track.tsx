@@ -5,8 +5,8 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
 import { BookingForm } from "@/components/site/booking-form";
 
-import heroImage from "@/assets/site/l-freight.jpg.asset.json";
-import supportImage from "@/assets/site/l-warehouse.jpg.asset.json";
+import heroImage from "@/assets/site/l-freight.jpg";
+import supportImage from "@/assets/site/l-warehouse.jpg";
 
 export const Route = createFileRoute("/track")({
   head: () => ({
@@ -56,7 +56,7 @@ function TrackPage() {
         {/* Hero + tracking form */}
         <section className="relative overflow-hidden bg-foreground text-background">
           <img
-            src={heroImage.url}
+            src={heroImage}
             alt="Freight containers being handled at a terminal"
             className="absolute inset-0 h-full w-full object-cover opacity-45"
             width={1600}
@@ -169,7 +169,7 @@ function TrackPage() {
           <div className={`${shell} grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16`}>
             <div className="lg:col-span-5">
               <img
-                src={supportImage.url}
+                src={supportImage}
                 alt="Warehouse team preparing cargo for onward transport"
                 className="aspect-[4/5] w-full object-cover"
                 loading="lazy"

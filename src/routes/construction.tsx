@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePageLayout } from "@/components/site/service-page";
-import about4 from "@/assets/site/about4.jpg.asset.json";
-import hero from "@/assets/site/hero.jpg.asset.json";
+import about4 from "@/assets/site/about4.jpg";
+import hero from "@/assets/site/hero.jpg";
 
 export const Route = createFileRoute("/construction")({
   head: () => ({
@@ -68,7 +68,7 @@ function ConstructionPage() {
       eyebrow="Infrastructure & building development"
       title="Building infrastructure that lasts"
       lede="Road and bridge construction, culverts, schools, hospitals, housing and real estate development — delivered with precision, safety and efficiency."
-      heroImage={about4.url}
+      heroImage={about4}
       heroAlt="Heavy transport and infrastructure work on a construction project"
       facts={[
         ["Head office", "Lagos, Nigeria"],
@@ -81,7 +81,7 @@ function ConstructionPage() {
         "Our construction division delivers road and bridge construction, culvert installation, school and hospital projects, residential housing and real estate development for communities, private clients and government contracts.",
         "From land development to property construction, and from new build to ongoing maintenance of roads, buildings and public utilities, every project is executed with precision, safety and efficiency.",
       ]}
-      statementImage={hero.url}
+      statementImage={hero}
       statementAlt="King Shipping Trading project and transport operations"
       capabilitiesLabel="Construction services"
       featured={FEATURED}

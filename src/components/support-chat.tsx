@@ -13,7 +13,7 @@ import {
   Ship,
   X,
 } from "lucide-react";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import kingLogo from "@/assets/king-logo.png";
 import supportAgent from "@/assets/support-agent.png";
 import { Button } from "@/components/ui/button";
 import {
@@ -331,7 +331,7 @@ export function SupportChat() {
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-background">
                 <img
-                  src={kingLogo.url}
+                  src={kingLogo}
                   alt="King Shipping Trading"
                   className="h-10 w-10 rounded-full object-contain"
                 />

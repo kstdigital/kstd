@@ -13,7 +13,7 @@ import {
   Ship,
   Warehouse,
 } from "lucide-react";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import kingLogo from "@/assets/king-logo.png";
 import { SERVICES, type FieldSpec, type ServiceSpec } from "@/lib/service-request-fields";
 import { submitServiceRequest } from "@/lib/service-requests.functions";
 import { Button } from "@/components/ui/button";
@@ -149,7 +149,7 @@ function RequestPage() {
             to="/"
             className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6"
           >
-            <img src={kingLogo.url} alt="King Shipping Trading logo" className="h-9 w-9 object-contain" />
+            <img src={kingLogo} alt="King Shipping Trading logo" className="h-9 w-9 object-contain" />
             <span className="font-display text-base font-bold uppercase sm:text-lg">
               King Shipping Trading
             </span>

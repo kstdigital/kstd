@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import kingLogo from "@/assets/king-logo.png";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -75,7 +75,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
         <div className="mx-auto flex max-w-[1400px] items-center gap-6 px-4 py-3 md:px-6 lg:gap-8 lg:px-10">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="King Shipping Trading — home">
             <img
-              src={kingLogo.url}
+              src={kingLogo}
               alt="King Shipping Trading logo"
               className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20 lg:h-24 lg:w-24"
               width={96}
