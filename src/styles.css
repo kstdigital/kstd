@@ -69,6 +69,12 @@
   --color-warning-soft: var(--warning-soft);
   --color-info-soft: var(--info-soft);
   --color-brand-yellow: var(--brand-yellow);
+  --color-km-chrome: var(--km-chrome);
+  --color-km-chrome-foreground: var(--km-chrome-foreground);
+  --color-km-line: var(--km-line);
+  --color-km-surface: var(--km-surface);
+  --color-km-accent: var(--km-accent);
+  --color-km-muted: var(--km-muted);
 }
 
 :root {
@@ -113,6 +119,13 @@
   --warning-soft: oklch(0.95 0.04 55);
   --info-soft: oklch(0.94 0.035 245);
   --brand-yellow: oklch(0.82 0.17 90);
+  /* KINGMARINE: restrained charcoal/navy maritime palette */
+  --km-chrome: oklch(0.205 0.018 255);
+  --km-chrome-foreground: oklch(0.975 0.003 250);
+  --km-line: oklch(0.885 0.008 250);
+  --km-surface: oklch(0.99 0.002 250);
+  --km-accent: oklch(0.55 0.115 235);
+  --km-muted: oklch(0.52 0.015 255);
 }
 
 .dark {

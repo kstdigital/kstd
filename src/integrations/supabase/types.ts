@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      ais_status: {
+        Row: {
+          connection_state: string
+          coverage: string
+          id: string
+          last_connected_at: string | null
+          last_error: string | null
+          last_message_at: string | null
+          messages_last_run: number
+          provider: string
+          updated_at: string
+          vessels_tracked: number
+        }
+        Insert: {
+          connection_state?: string
+          coverage?: string
+          id?: string
+          last_connected_at?: string | null
+          last_error?: string | null
+          last_message_at?: string | null
+          messages_last_run?: number
+          provider?: string
+          updated_at?: string
+          vessels_tracked?: number
+        }
+        Update: {
+          connection_state?: string
+          coverage?: string
+          id?: string
+          last_connected_at?: string | null
+          last_error?: string | null
+          last_message_at?: string | null
+          messages_last_run?: number
+          provider?: string
+          updated_at?: string
+          vessels_tracked?: number
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           created_at: string
@@ -597,6 +636,42 @@ export type Database = {
           },
         ]
       }
+      ports: {
+        Row: {
+          country: string
+          created_at: string
+          id: string
+          latitude: number
+          locode: string | null
+          longitude: number
+          name: string
+          radius_km: number
+          updated_at: string
+        }
+        Insert: {
+          country: string
+          created_at?: string
+          id?: string
+          latitude: number
+          locode?: string | null
+          longitude: number
+          name: string
+          radius_km?: number
+          updated_at?: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          id?: string
+          latitude?: number
+          locode?: string | null
+          longitude?: number
+          name?: string
+          radius_km?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -931,6 +1006,122 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      vessel_positions: {
+        Row: {
+          course: number | null
+          heading: number | null
+          id: string
+          latitude: number
+          longitude: number
+          mmsi: string
+          recorded_at: string
+          speed: number | null
+          vessel_id: string
+        }
+        Insert: {
+          course?: number | null
+          heading?: number | null
+          id?: string
+          latitude: number
+          longitude: number
+          mmsi: string
+          recorded_at?: string
+          speed?: number | null
+          vessel_id: string
+        }
+        Update: {
+          course?: number | null
+          heading?: number | null
+          id?: string
+          latitude?: number
+          longitude?: number
+          mmsi?: string
+          recorded_at?: string
+          speed?: number | null
+          vessel_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vessel_positions_vessel_id_fkey"
+            columns: ["vessel_id"]
+            isOneToOne: false
+            referencedRelation: "vessels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vessels: {
+        Row: {
+          callsign: string | null
+          course: number | null
+          created_at: string
+          destination: string | null
+          draught: number | null
+          eta: string | null
+          flag: string | null
+          heading: number | null
+          id: string
+          imo: string | null
+          last_updated: string | null
+          latitude: number | null
+          length: number | null
+          longitude: number | null
+          mmsi: string
+          name: string | null
+          navigation_status: string | null
+          ship_type: string | null
+          speed: number | null
+          updated_at: string
+          width: number | null
+        }
+        Insert: {
+          callsign?: string | null
+          course?: number | null
+          created_at?: string
+          destination?: string | null
+          draught?: number | null
+          eta?: string | null
+          flag?: string | null
+          heading?: number | null
+          id?: string
+          imo?: string | null
+          last_updated?: string | null
+          latitude?: number | null
+          length?: number | null
+          longitude?: number | null
+          mmsi: string
+          name?: string | null
+          navigation_status?: string | null
+          ship_type?: string | null
+          speed?: number | null
+          updated_at?: string
+          width?: number | null
+        }
+        Update: {
+          callsign?: string | null
+          course?: number | null
+          created_at?: string
+          destination?: string | null
+          draught?: number | null
+          eta?: string | null
+          flag?: string | null
+          heading?: number | null
+          id?: string
+          imo?: string | null
+          last_updated?: string | null
+          latitude?: number | null
+          length?: number | null
+          longitude?: number | null
+          mmsi?: string
+          name?: string | null
+          navigation_status?: string | null
+          ship_type?: string | null
+          speed?: number | null
+          updated_at?: string
+          width?: number | null
         }
         Relationships: []
       }
