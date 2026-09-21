@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Mail, Phone } from "lucide-react";
@@ -17,6 +18,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SERVICES, fieldLabel, serviceTitle } from "@/lib/service-request-fields";
+import { replyToQuoteRequest } from "@/lib/quotes.functions";
+
+const PLACEHOLDER_EMAIL = "chat-visitor@kingshippingtradings.com";
+
+function realEmail(email: string | null | undefined) {
+  return email && email !== PLACEHOLDER_EMAIL ? email : null;
+}
 
 const STATUSES = ["open", "in_progress", "waiting_customer", "closed"];
 const PRIORITIES = ["low", "normal", "high", "urgent"];
