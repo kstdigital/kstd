@@ -233,11 +233,20 @@ export function VesselMap({
       map.on("mouseleave", "vessel-points", () => {
         map.getCanvas().style.cursor = "";
       });
+      // The map is created inside a flex layout; keep the canvas matched to it.
+      const resizable = map as unknown as { resize: () => void };
+      resizable.resize();
+      if (typeof ResizeObserver !== "undefined" && container.current) {
+        observer = new ResizeObserver(() => resizable.resize());
+        observer.observe(container.current);
+      }
     })();
 
     return () => {
       disposed = true;
       readyRef.current = false;
+      observer?.disconnect();
+      observer = null;
       mapRef.current?.remove();
       mapRef.current = null;
     };
