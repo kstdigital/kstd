@@ -66,6 +66,7 @@ function MarketingPage() {
   const loadAudience = useServerFn(listMarketingAudience);
   const sendCampaign = useServerFn(sendMarketingCampaign);
 
+  const [tab, setTab] = useState<"campaigns" | "broadcast">("campaigns");
   const [template, setTemplate] = useState<TemplateId>("new_client");
   const active = TEMPLATES.find((t) => t.id === template)!;
   const [subject, setSubject] = useState(active.subject);
@@ -157,6 +158,31 @@ function MarketingPage() {
         />
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        {(
+          [
+            { id: "campaigns" as const, label: "Client campaigns", hint: "Templates & audiences" },
+            { id: "broadcast" as const, label: "Marketing broadcast", hint: "Saved address lists" },
+          ]
+        ).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id)}
+            className={`rounded-lg border px-4 py-2.5 text-left transition ${
+              tab === t.id
+                ? "border-primary bg-primary/5"
+                : "border-border bg-muted/40 hover:border-primary/40"
+            }`}
+          >
+            <span className="block text-sm font-bold uppercase">{t.label}</span>
+            <span className="block text-xs text-muted-foreground">{t.hint}</span>
+          </button>
+        ))}
+      </div>
+
+      {tab === "campaigns" && (
+      <>
       <Panel title="Choose a template" description="Each template picks its own audience automatically.">
         <div className="grid gap-3 md:grid-cols-3">
           {TEMPLATES.map((t) => (
@@ -263,8 +289,10 @@ function MarketingPage() {
           )}
         </Panel>
       </div>
+      </>
+      )}
 
-      <BroadcastPanel />
+      {tab === "broadcast" && <BroadcastPanel />}
 
       <Panel title="Send history" description="Every marketing email and how it was received.">
 
