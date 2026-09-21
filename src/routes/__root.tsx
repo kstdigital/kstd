@@ -143,12 +143,34 @@ function RootShell({ children }: { children: ReactNode }) {
 /** KINGMARINE is its own product surface — the website assistant stays off it. */
 const MARINE_PREFIXES = ["/map", "/vessels", "/ports", "/admin/data"];
 
+/** The staff workspace keeps its own surfaces — no website assistant there. */
+const ADMIN_PATHS = [
+  "/auth",
+  "/dashboard",
+  "/live",
+  "/shipments",
+  "/customers",
+  "/invoices",
+  "/quotes",
+  "/support",
+  "/onboarding",
+  "/staff",
+  "/marketing",
+  "/import",
+  "/inbox",
+];
+
+function isExcludedFromChat(pathname: string) {
+  const excluded = [...MARINE_PREFIXES, ...ADMIN_PATHS];
+  return excluded.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s: { location: { pathname: string } }) => s.location.pathname });
-  const isMarine = MARINE_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
+  const isMarine = isExcludedFromChat(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
