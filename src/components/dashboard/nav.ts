@@ -17,6 +17,7 @@ export type NavItem = {
   to:
     | "/dashboard"
     | "/live"
+    | "/inbox"
     | "/shipments"
     | "/customers"
     | "/invoices"
