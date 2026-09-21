@@ -20,6 +20,7 @@ import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -88,6 +89,11 @@ const OilGasRoute = OilGasRouteImport.update({
 const RequestRoute = RequestRouteImport.update({
   id: '/request',
   path: '/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackRoute = TrackRouteImport.update({
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/status'
     | '/track'
     | '/customers'
     | '/dashboard'
@@ -290,6 +300,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/status'
     | '/track'
     | '/customers'
     | '/dashboard'
@@ -318,6 +329,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/status'
     | '/track'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -347,6 +359,7 @@ export interface RootRouteChildren {
   MaritimeRoute: typeof MaritimeRoute
   OilGasRoute: typeof OilGasRoute
   RequestRoute: typeof RequestRoute
+  StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicSendDueRemindersRoute: typeof ApiPublicSendDueRemindersRoute
@@ -429,6 +442,13 @@ declare module '@tanstack/react-router' {
       path: '/request'
       fullPath: '/request'
       preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -584,6 +604,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaritimeRoute: MaritimeRoute,
   OilGasRoute: OilGasRoute,
   RequestRoute: RequestRoute,
+  StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicSendDueRemindersRoute: ApiPublicSendDueRemindersRoute,

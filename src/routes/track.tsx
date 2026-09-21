@@ -76,6 +76,12 @@ function TrackPage() {
             <div className="mt-10 max-w-2xl">
               <TrackBox inputId="track-page-reference" />
             </div>
+            <Link
+              to="/status"
+              className="mt-6 inline-flex text-sm font-semibold text-background underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
+            >
+              Full booking status &amp; dated update log →
+            </Link>
             <a
               href="tel:+2349161251826"
               className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-background hover:text-primary"
