@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CONTACT } from "@/lib/kst-knowledge";
 
-type Search = { ref?: string };
+type Search = { ref?: string | undefined };
 
 export const Route = createFileRoute("/status")({
   validateSearch: (search: Record<string, unknown>): Search => ({
