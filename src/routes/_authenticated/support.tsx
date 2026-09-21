@@ -218,6 +218,7 @@ function SupportPage() {
                 {visible.map((r) => {
                   const details = (r.details ?? {}) as Record<string, string>;
                   const detailEntries = Object.entries(details);
+                  const contactEmail = realEmail(r.contact_email);
                   return (
                     <Fragment key={r.id}>
                       <tr className="border-b border-border/60 align-top">
@@ -310,12 +311,12 @@ function SupportPage() {
                                     {r.contact_company}
                                   </p>
                                 )}
-                                {r.contact_email && (
+                                {contactEmail && (
                                   <a
-                                    href={`mailto:${r.contact_email}`}
+                                    href={`mailto:${contactEmail}`}
                                     className="mt-2 flex items-center gap-2 text-sm text-primary hover:underline"
                                   >
-                                    <Mail className="size-3.5" /> {r.contact_email}
+                                    <Mail className="size-3.5" /> {contactEmail}
                                   </a>
                                 )}
                                 {r.contact_phone && (
@@ -325,6 +326,11 @@ function SupportPage() {
                                   >
                                     <Phone className="size-3.5" /> {r.contact_phone}
                                   </a>
+                                )}
+                                {!contactEmail && !r.contact_phone && (
+                                  <p className="mt-2 text-sm text-muted-foreground">
+                                    The visitor did not leave contact details.
+                                  </p>
                                 )}
                               </div>
                               <div className="lg:col-span-2">
