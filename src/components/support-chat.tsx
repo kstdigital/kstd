@@ -309,19 +309,31 @@ export function SupportChat() {
                     }
 
                     if (part.type === "tool-escalateToHuman" && part.state === "output-available") {
+                      const out = part.output as {
+                        requestId?: string | null;
+                        requestNumber?: string | null;
+                      };
                       return (
                         <div
                           key={`${message.id}-${index}`}
-                          className="rounded-md border border-primary/20 border-l-4 border-l-brand-yellow bg-card p-3 text-xs shadow-sm"
+                          className="space-y-3 rounded-md border border-primary/20 border-l-4 border-l-brand-yellow bg-card p-3 text-xs shadow-sm"
                         >
-                          <p className="flex items-center gap-2 font-bold uppercase tracking-wide text-primary">
-                            <PhoneCall className="h-4 w-4" />
-                            Passed to our team
-                          </p>
-                          <p className="mt-1 text-foreground">
-                            {CONTACT.phone} · {CONTACT.email}
-                          </p>
-                          <p className="text-muted-foreground">{CONTACT.hours}</p>
+                          <div>
+                            <p className="flex items-center gap-2 font-bold uppercase tracking-wide text-primary">
+                              <PhoneCall className="h-4 w-4" />
+                              Passed to our team
+                            </p>
+                            <p className="mt-1 text-foreground">
+                              {CONTACT.phone} · {CONTACT.email}
+                            </p>
+                            <p className="text-muted-foreground">{CONTACT.hours}</p>
+                          </div>
+                          {out?.requestId && (
+                            <HandoverDetailsForm
+                              requestId={out.requestId}
+                              requestNumber={out.requestNumber ?? null}
+                            />
+                          )}
                         </div>
                       );
                     }
