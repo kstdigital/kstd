@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
+import { guardScheduledRequest } from "@/lib/cron-guard.server";
 
 // Scheduled daily: raises reminders for overdue invoices whose client is due
 // one (per-client on/off switch and interval), then emails everything due.
 async function handleSweep(request: Request): Promise<Response> {
-  const denied = await authenticateCronRequest(request);
+  const denied = await guardScheduledRequest(request);
   if (denied) return denied;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
