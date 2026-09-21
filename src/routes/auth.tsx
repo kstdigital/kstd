@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { requestStaffLoginCode, verifyStaffLoginCode } from "@/lib/staff-auth.functions";
 import kingLogo from "@/assets/king-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,50 +33,57 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const requestCode = useServerFn(requestStaffLoginCode);
+  const verifyCode = useServerFn(verifyStaffLoginCode);
+
+  const [step, setStep] = useState<"password" | "code">("password");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
+  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
-  const [sentConfirmation, setSentConfirmation] = useState(false);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) void navigate({ to: "/dashboard", replace: true });
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
-        void navigate({ to: "/dashboard", replace: true });
-      }
-    });
-    return () => sub.subscription.unsubscribe();
   }, [navigate]);
 
-  const submit = async (event: React.FormEvent) => {
+  const submitPassword = async (event: React.FormEvent) => {
     event.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: window.location.origin + "/auth",
-            data: { full_name: fullName },
-          },
-        });
-        if (error) throw error;
-        if (!data.session) {
-          setSentConfirmation(true);
-          toast.success("Account created. Check your email to confirm it.");
-          return;
-        }
-        await afterSignIn(fullName);
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        await afterSignIn();
+      const result = await requestCode({ data: { email, password } });
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
       }
+      setNotice(result.message);
+      setStep("code");
+    } catch {
+      toast.error("Could not start sign-in. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submitCode = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      const result = await verifyCode({ data: { email, code } });
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
+      }
+      const { error } = await supabase.auth.verifyOtp({
+        token_hash: result.tokenHash,
+        type: "email",
+      });
+      if (error) throw error;
+      await ensureProfile();
+      toast.success("Welcome back");
+      void navigate({ to: "/dashboard", replace: true });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Sign in failed");
     } finally {
@@ -113,31 +122,16 @@ function AuthPage() {
             className="mb-4 h-10 w-10 object-contain lg:hidden"
           />
           <h2 className="text-display text-2xl">
-            {mode === "signin" ? "STAFF SIGN IN" : "CREATE STAFF ACCOUNT"}
+            {step === "password" ? "STAFF SIGN IN" : "ENTER YOUR EMAIL CODE"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {mode === "signin"
-              ? "Use your work email and password."
-              : "The first account created becomes Super Admin."}
+            {step === "password"
+              ? "Use your work email and password. Accounts are created by the Super Admin only."
+              : notice}
           </p>
 
-          {sentConfirmation ? (
-            <p className="mt-6 border border-primary/30 bg-primary/5 p-4 text-sm">
-              We sent a confirmation link to <strong>{email}</strong>. Click it, then sign in.
-            </p>
-          ) : (
-            <form className="mt-6 space-y-4" onSubmit={submit}>
-              {mode === "signup" && (
-                <div className="space-y-1.5">
-                  <Label htmlFor="fullName">Full name</Label>
-                  <Input
-                    id="fullName"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    required
-                  />
-                </div>
-              )}
+          {step === "password" ? (
+            <form className="mt-6 space-y-4" onSubmit={submitPassword}>
               <div className="space-y-1.5">
                 <Label htmlFor="email">Work email</Label>
                 <Input
@@ -154,7 +148,7 @@ function AuthPage() {
                 <Input
                   id="password"
                   type="password"
-                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                  autoComplete="current-password"
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -162,27 +156,53 @@ function AuthPage() {
                 />
               </div>
               <Button type="submit" className="w-full" disabled={busy}>
-                {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
+                {busy ? "Checking…" : "Continue"}
               </Button>
+              <p className="text-xs text-muted-foreground">
+                For security, we email you a 6-digit code after your password. It is required every
+                time you sign in.
+              </p>
+            </form>
+          ) : (
+            <form className="mt-6 space-y-4" onSubmit={submitCode}>
+              <div className="space-y-1.5">
+                <Label htmlFor="code">6-digit code</Label>
+                <Input
+                  id="code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                  className="text-center text-lg tracking-[0.5em]"
+                  required
+                />
+              </div>
+              <Button type="submit" className="w-full" disabled={busy || code.length !== 6}>
+                {busy ? "Verifying…" : "Sign in"}
+              </Button>
+              <button
+                type="button"
+                className="text-sm font-semibold text-primary hover:underline"
+                onClick={() => {
+                  setStep("password");
+                  setCode("");
+                  setPassword("");
+                }}
+              >
+                ← Start again
+              </button>
             </form>
           )}
 
-          <button
-            type="button"
-            className="mt-5 text-sm font-semibold text-primary hover:underline"
-            onClick={() => {
-              setMode(mode === "signin" ? "signup" : "signin");
-              setSentConfirmation(false);
-            }}
-          >
-            {mode === "signin"
-              ? "No account yet? Create one"
-              : "Already have an account? Sign in"}
-          </button>
+          <p className="mt-6 border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
+            No account? Staff accounts are created by invitation only. Ask your Super Admin to invite
+            you from Staff &amp; access.
+          </p>
 
           <Link
             to="/"
-            className="mt-6 block text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground"
+            className="mt-4 block text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground"
           >
             ← Back to website
           </Link>
@@ -192,14 +212,14 @@ function AuthPage() {
   );
 }
 
-async function afterSignIn(fullName?: string) {
+async function ensureProfile() {
   const { data } = await supabase.auth.getUser();
   const user = data.user;
   if (!user) return;
   await supabase.from("profiles").upsert(
     {
       id: user.id,
-      full_name: fullName || (user.user_metadata["full_name"] as string) || user.email || "",
+      full_name: (user.user_metadata["full_name"] as string) || user.email || "",
     },
     { onConflict: "id" },
   );
