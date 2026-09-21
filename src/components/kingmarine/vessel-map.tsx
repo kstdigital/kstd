@@ -91,10 +91,15 @@ export function VesselMap({
     if (!container.current) return;
 
     (async () => {
-      const [maplibregl] = await Promise.all([
+      // The bundled maplibre chunk resolves its web worker relative to its own URL,
+      // which does not exist in a production bundle. Point it at the worker Vite emits.
+      const [maplibregl, workerModule] = await Promise.all([
         import("maplibre-gl"),
+        import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"),
         import("maplibre-gl/dist/maplibre-gl.css"),
       ]);
+      const workerUrl = (workerModule as { default?: string }).default;
+      if (workerUrl) maplibregl.setWorkerUrl(workerUrl);
       if (disposed || !container.current) return;
 
       const map = new maplibregl.Map({
