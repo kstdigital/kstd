@@ -93,24 +93,50 @@ export const Route = createFileRoute("/api/chat")({
                 const name = (customerName ?? "").trim().slice(0, 120);
 
                 const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-                const { error } = await supabaseAdmin.from("service_requests").insert({
-                  service_type: "general_support",
-                  subject: `Chat handover — ${summary.slice(0, 90)}`,
-                  description: `Reason: ${reason}\nSummary: ${summary}\nTeam: ${team}`,
-                  details: { reason: reason.slice(0, 2000), summary: summary.slice(0, 2000), team },
-                  contact_name: name || "Website visitor",
-                  contact_email: email || null,
-                  contact_phone: phone || null,
-                  source: "chatbot",
-                  priority: "normal",
-                  status: "open",
-                });
+                const { data: inserted, error } = await supabaseAdmin
+                  .from("service_requests")
+                  .insert({
+                    service_type: "general_support",
+                    subject: `Chat handover — ${summary.slice(0, 90)}`,
+                    description: `Reason: ${reason}\nSummary: ${summary}\nTeam: ${team}`,
+                    details: { reason: reason.slice(0, 2000), summary: summary.slice(0, 2000), team },
+                    contact_name: name || "Website visitor",
+                    contact_email: email || null,
+                    contact_phone: phone || null,
+                    source: "chatbot",
+                    priority: "normal",
+                    status: "open",
+                  })
+                  .select("id, request_number")
+                  .maybeSingle();
                 if (error) console.error("Chat escalation insert failed", error);
+
+                if (inserted) {
+                  const { sendZeptoMail } = await import("@/lib/zeptomail.server");
+                  const { handoverAlertHtml } = await import("@/lib/service-request-email.server");
+                  const alert = await sendZeptoMail({
+                    to: "ops@kingshippingtradings.com",
+                    toName: "King Shipping Operations",
+                    sender: "ops",
+                    subject: `Chat handover ${inserted.request_number} — ${name || "website visitor"}`,
+                    html: handoverAlertHtml({
+                      requestNumber: inserted.request_number,
+                      name: name || null,
+                      phone: phone || null,
+                      email: email || null,
+                      summary,
+                    }),
+                  });
+                  if (!alert.sent) console.error("Chat handover alert failed", alert.error);
+                }
 
                 return {
                   escalated: true,
                   team,
                   recorded: !error,
+                  requestId: inserted?.id ?? null,
+                  requestNumber: inserted?.request_number ?? null,
+                  needsDetails: !(name && (email || phone)),
                   phone: CONTACT.phone,
                   email: CONTACT.email,
                   hours: CONTACT.hours,
