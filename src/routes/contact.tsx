@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Mail, MapPin, Phone, Search } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import heroPort from "@/assets/site/m-husbandry.jpg.asset.json";
+import heroPort from "@/assets/site/m-husbandry.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -60,7 +60,7 @@ function ContactPage() {
         {/* Hero */}
         <section className="relative overflow-hidden bg-foreground text-background">
           <img
-            src={heroPort.url}
+            src={heroPort}
             alt="Vessel alongside a berth during port operations"
             className="absolute inset-0 h-full w-full object-cover opacity-45"
             width={1600}

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePageLayout } from "@/components/site/service-page";
-import freight from "@/assets/site/l-freight.jpg.asset.json";
-import warehouse from "@/assets/site/l-warehouse.jpg.asset.json";
-import bonded from "@/assets/site/m-bonded.jpg.asset.json";
+import freight from "@/assets/site/l-freight.jpg";
+import warehouse from "@/assets/site/l-warehouse.jpg";
+import bonded from "@/assets/site/m-bonded.jpg";
 
 export const Route = createFileRoute("/logistics")({
   head: () => ({
@@ -32,19 +32,19 @@ const FEATURED = [
     title: "Freight Forwarding",
     blurb:
       "Freight forwarding by sea, land and air — one coordinated network moving your goods from origin to final delivery.",
-    image: freight.url,
+    image: freight,
     alt: "Freight being moved through a terminal",
   },
   {
     title: "Cargo Handling",
     blurb: "Professional cargo handling by sea, land and air, managed end to end.",
-    image: warehouse.url,
+    image: warehouse,
     alt: "Cargo handled inside a warehouse facility",
   },
   {
     title: "Bonded Terminal",
     blurb: "Secure bonded storage and handling solutions for vessels and cargo in transit.",
-    image: bonded.url,
+    image: bonded,
     alt: "Bonded terminal storage area",
   },
 ] as const;
@@ -67,7 +67,7 @@ function LogisticsPage() {
       eyebrow="Seamless freight and cargo solutions"
       title="Your goods, moved end to end"
       lede="Freight forwarding and cargo handling by sea, land and air — one coordinated network from origin to final delivery."
-      heroImage={freight.url}
+      heroImage={freight}
       heroAlt="Freight containers being moved through a terminal"
       facts={[
         ["Head office", "Lagos, Nigeria"],
@@ -80,7 +80,7 @@ function LogisticsPage() {
         "We provide freight forwarding and cargo handling by sea, land and air — moving your goods through a single coordinated logistics network from origin to final delivery, with secure bonded storage where it is needed.",
         "With a strategic presence across Africa, Asia, Europe, and South America, we serve clients worldwide, and our real-time tracking system lets you follow your shipment at every stage.",
       ]}
-      statementImage={warehouse.url}
+      statementImage={warehouse}
       statementAlt="Cargo stored and handled inside a warehouse facility"
       capabilitiesLabel="Logistics services"
       featured={FEATURED}

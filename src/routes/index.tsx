@@ -2,17 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
-import heroImage from "@/assets/site/m-stevedores-bright.jpg.asset.json";
-import aboutImage from "@/assets/site/l-freight.jpg.asset.json";
-import aboutImageWide from "@/assets/site/about4.jpg.asset.json";
-import process1 from "@/assets/site/process-1.jpg.asset.json";
-import process2 from "@/assets/site/process-2.jpg.asset.json";
-import process3 from "@/assets/site/process-3.jpg.asset.json";
-import faqImage from "@/assets/site/l-warehouse.jpg.asset.json";
-import maritimeImage from "@/assets/site/about.jpg.asset.json";
-import logisticsImage from "@/assets/site/c-road.jpg.asset.json";
-import oilImage from "@/assets/site/m-underwater.jpg.asset.json";
-import constructionImage from "@/assets/site/m-husbandry.jpg.asset.json";
+import heroImage from "@/assets/site/m-stevedores-bright.jpg";
+import aboutImage from "@/assets/site/l-freight.jpg";
+import aboutImageWide from "@/assets/site/about4.jpg";
+import process1 from "@/assets/site/process-1.jpg";
+import process2 from "@/assets/site/process-2.jpg";
+import process3 from "@/assets/site/process-3.jpg";
+import faqImage from "@/assets/site/l-warehouse.jpg";
+import maritimeImage from "@/assets/site/about.jpg";
+import logisticsImage from "@/assets/site/c-road.jpg";
+import oilImage from "@/assets/site/m-underwater.jpg";
+import constructionImage from "@/assets/site/m-husbandry.jpg";
 import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, Phone, Search } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -67,7 +67,7 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-foreground text-background">
       <img
-        src={heroImage.url}
+        src={heroImage}
         alt="Aerial view of a container terminal with a vessel berthed alongside"
         className="absolute inset-0 h-full w-full object-cover opacity-55"
         width={1600}
@@ -149,7 +149,7 @@ function About() {
       <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-20">
         <div className="grid grid-cols-2 gap-4">
           <img
-            src={aboutImage.url}
+            src={aboutImage}
             alt="Containers stacked at a King Shipping Trading terminal"
             className="h-full w-full object-cover"
             loading="lazy"
@@ -157,7 +157,7 @@ function About() {
             height={800}
           />
           <img
-            src={aboutImageWide.url}
+            src={aboutImageWide}
             alt="Cargo moving through a King Shipping Trading logistics corridor"
             className="mt-10 h-full w-full object-cover"
             loading="lazy"
@@ -228,28 +228,28 @@ const SERVICES = [
     title: "Maritime Services",
     blurb:
       "Ship chandelling, port agency, stevedoring, underwater services and ship management — full support for vessels in port and offshore, 24/7.",
-    image: maritimeImage.url,
+    image: maritimeImage,
     to: "/maritime" as const,
   },
   {
     title: "Construction",
     blurb:
       "Road and bridge construction, culverts, schools, hospitals, housing and real estate development — delivered with precision, safety and efficiency.",
-    image: constructionImage.url,
+    image: constructionImage,
     to: "/construction" as const,
   },
   {
     title: "Logistics",
     blurb:
       "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery.",
-    image: logisticsImage.url,
+    image: logisticsImage,
     to: "/logistics" as const,
   },
   {
     title: "Oil & Gas",
     blurb:
       "Bunker and fresh water supply, marine waste removal and offshore logistics support for energy operations at berth or at sea.",
-    image: oilImage.url,
+    image: oilImage,
     to: "/oil-gas" as const,
   },
 ];
@@ -332,9 +332,9 @@ function Tracking() {
 
 
 const STEPS = [
-  { n: "Step 1", title: "Receive Package", image: process1.url },
-  { n: "Step 2", title: "Transport Packages", image: process2.url },
-  { n: "Step 3", title: "Deliver Packages", image: process3.url },
+  { n: "Step 1", title: "Receive Package", image: process1 },
+  { n: "Step 2", title: "Transport Packages", image: process2 },
+  { n: "Step 3", title: "Deliver Packages", image: process3 },
 ];
 
 function Process() {
@@ -479,7 +479,7 @@ function Faq() {
           </dl>
         </div>
         <img
-          src={faqImage.url}
+          src={faqImage}
           alt="Warehouse storage aisles holding palletised cargo"
           className="h-full w-full object-cover"
           loading="lazy"

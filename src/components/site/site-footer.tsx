@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import kingLogo from "@/assets/king-logo.png";
 
 const BRANCHES = [
   ["Port Harcourt", "No1 Oheato Street D/Line Port Harcourt, Rivers State"],
@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div>
           <Link to="/" className="flex items-center gap-3">
             <img
-              src={kingLogo.url}
+              src={kingLogo}
               alt="King Shipping Trading logo"
               className="h-12 w-12 shrink-0 object-contain"
               width={48}

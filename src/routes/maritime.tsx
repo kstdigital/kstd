@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePageLayout } from "@/components/site/service-page";
-import chandelling from "@/assets/site/m-chandelling.jpg.asset.json";
-import stevedores from "@/assets/site/m-stevedores-bright.jpg.asset.json";
-import husbandry from "@/assets/site/m-husbandry.jpg.asset.json";
-import underwater from "@/assets/site/m-underwater.jpg.asset.json";
-import shipmgmt from "@/assets/site/m-shipmgmt.jpg.asset.json";
-import bunker from "@/assets/site/m-bunker.jpg.asset.json";
-import bonded from "@/assets/site/m-bonded.jpg.asset.json";
-import sludge from "@/assets/site/m-sludge.jpg.asset.json";
-import armed from "@/assets/site/m-armed.jpg.asset.json";
-import mooring from "@/assets/site/m-mooring.jpg.asset.json";
-import charts from "@/assets/site/m-charts.jpg.asset.json";
-import securityBoat from "@/assets/site/m-securityboat.jpg.asset.json";
-import spares from "@/assets/site/m-spares.jpg.asset.json";
+import chandelling from "@/assets/site/m-chandelling.jpg";
+import stevedores from "@/assets/site/m-stevedores-bright.jpg";
+import husbandry from "@/assets/site/m-husbandry.jpg";
+import underwater from "@/assets/site/m-underwater.jpg";
+import shipmgmt from "@/assets/site/m-shipmgmt.jpg";
+import bunker from "@/assets/site/m-bunker.jpg";
+import bonded from "@/assets/site/m-bonded.jpg";
+import sludge from "@/assets/site/m-sludge.jpg";
+import armed from "@/assets/site/m-armed.jpg";
+import mooring from "@/assets/site/m-mooring.jpg";
+import charts from "@/assets/site/m-charts.jpg";
+import securityBoat from "@/assets/site/m-securityboat.jpg";
+import spares from "@/assets/site/m-spares.jpg";
 
 
 export const Route = createFileRoute("/maritime")({
@@ -42,26 +42,26 @@ const FEATURED = [
   {
     title: "Ship Chandelling",
     blurb: "Supplying vessels with quality provisions, equipment, and technical stores at all ports.",
-    image: chandelling.url,
+    image: chandelling,
     alt: "Ship stores and provisions prepared for delivery to a vessel",
   },
   {
     title: "Port Stevedores",
     blurb: "Professional loading and unloading of cargo with speed, safety, and precision.",
-    image: stevedores.url,
+    image: stevedores,
     alt: "Containers being worked alongside a berthed vessel",
   },
   {
     title: "Ship Agency / Husbandry Services",
     blurb:
       "Full vessel support during port calls, including coordination with authorities and crew services.",
-    image: husbandry.url,
+    image: husbandry,
     alt: "Port agency team attending a vessel during a port call",
   },
   {
     title: "Under Water Services",
     blurb: "Expert underwater inspection, repair, and maintenance by certified divers.",
-    image: underwater.url,
+    image: underwater,
     alt: "Certified diver carrying out an underwater hull inspection",
   },
 ] as const;
@@ -70,47 +70,47 @@ const SERVICES = [
   [
     "Sludge-Slop Removal",
     "Safe and compliant disposal of marine waste, sludge, and oily water.",
-    sludge.url,
+    sludge,
   ],
   [
     "Bunker-Fresh Water Supply",
     "Timely delivery of marine fuel and potable water to vessels at berth or offshore.",
-    bunker.url,
+    bunker,
   ],
   [
     "Ship Managment",
     "Comprehensive technical and crew management for efficient vessel operations.",
-    shipmgmt.url,
+    shipmgmt,
   ],
   [
     "Armed Men Onboard",
     "Provision of certified armed security personnel to ensure vessel protection in high-risk zones.",
-    armed.url,
+    armed,
   ],
   [
     "Mooring Ropes",
     "Reliable supply of high-strength mooring ropes and deck equipment.",
-    mooring.url,
+    mooring,
   ],
   [
     "Admiralty Charts Publication",
     "Accurate nautical charts and official publications to support safe navigation.",
-    charts.url,
+    charts,
   ],
   [
     "Security Boat Services",
     "Escort and patrol services for vessel protection and maritime safety.",
-    securityBoat.url,
+    securityBoat,
   ],
   [
     "Ship Spare Parts Supply & Repairs",
     "Sourcing and installation of quality spare parts with skilled repair support.",
-    spares.url,
+    spares,
   ],
   [
     "Bonded Terminal",
     "Secure bonded storage and handling solutions for vessels and cargo in transit.",
-    bonded.url,
+    bonded,
   ],
 ] as const;
 
@@ -121,7 +121,7 @@ function MaritimePage() {
       eyebrow="Trusted experts in global vessel operations"
       title="Comprehensive maritime solutions"
       lede="A full suite of maritime services designed to support seamless vessel operations across international waters — in port and offshore, 24/7."
-      heroImage={stevedores.url}
+      heroImage={stevedores}
       heroAlt="Containers stacked at a port terminal with a vessel alongside"
       facts={[
         ["Head office", "Lagos, Nigeria"],
@@ -134,7 +134,7 @@ function MaritimePage() {
         "At King Shipping Trading, we deliver a full suite of maritime services designed to support seamless vessel operations across international waters. With decades of industry expertise and a global network, we provide reliable and efficient support from ship chandelling and port agency to underwater repairs, security, and ship management.",
         "Whether your vessel is in port or offshore, our skilled teams are ready to serve 24/7 with precision, professionalism, and strict adherence to international standards. We are your trusted partner at sea — ensuring smooth voyages, safe operations, and complete maritime support every step of the way.",
       ]}
-      statementImage={shipmgmt.url}
+      statementImage={shipmgmt}
       statementAlt="Vessel operations managed by the King Shipping Trading team"
       capabilitiesLabel="Maritime services"
       featured={FEATURED}

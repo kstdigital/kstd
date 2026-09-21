@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Anchor, ArrowRight, Building2, Flame, MapPin, Phone, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
-import heroPort from "@/assets/site/about4.jpg.asset.json";
-import statementImage from "@/assets/site/about.jpg.asset.json";
+import heroPort from "@/assets/site/about4.jpg";
+import statementImage from "@/assets/site/about.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -113,7 +113,7 @@ function AboutPage() {
         {/* Hero */}
         <section className="relative overflow-hidden bg-foreground text-background">
           <img
-            src={heroPort.url}
+            src={heroPort}
             alt="A container vessel operating in a busy international port"
             className="absolute inset-0 h-full w-full object-cover opacity-45"
             width={1600}
@@ -181,7 +181,7 @@ function AboutPage() {
             </div>
             <div className="lg:col-span-5">
               <img
-                src={statementImage.url}
+                src={statementImage}
                 alt="Port operations supporting vessels alongside the quay"
                 className="aspect-[4/5] w-full object-cover"
                 loading="lazy"

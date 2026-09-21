@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { MaritimeBookingForm } from "@/components/site/maritime-booking-form";
 
-import heroImage from "@/assets/site/m-mooring.jpg.asset.json";
+import heroImage from "@/assets/site/m-mooring.jpg";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -54,7 +54,7 @@ function BookPage() {
       <main>
         <section className="relative overflow-hidden bg-foreground text-background">
           <img
-            src={heroImage.url}
+            src={heroImage}
             alt="Vessel being moored alongside at the quay"
             className="absolute inset-0 h-full w-full object-cover opacity-45"
             width={1600}

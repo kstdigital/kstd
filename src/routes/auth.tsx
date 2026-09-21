@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { requestStaffLoginCode, verifyStaffLoginCode } from "@/lib/staff-auth.functions";
-import kingLogo from "@/assets/king-logo.png.asset.json";
+import kingLogo from "@/assets/king-logo.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -96,7 +96,7 @@ function AuthPage() {
       <div className="hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:flex">
         <Link to="/" className="flex items-center gap-3">
           <img
-            src={kingLogo.url}
+            src={kingLogo}
             alt="King Shipping Trading"
             className="h-11 w-11 bg-white/95 object-contain p-1"
           />
@@ -117,7 +117,7 @@ function AuthPage() {
       <div className="flex items-center justify-center bg-muted/40 p-6">
         <div className="w-full max-w-sm border border-border bg-card p-8">
           <img
-            src={kingLogo.url}
+            src={kingLogo}
             alt="King Shipping Trading"
             className="mb-4 h-10 w-10 object-contain lg:hidden"
           />
