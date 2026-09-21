@@ -9,7 +9,6 @@ const NAV = [
   { to: "/map", label: "Live map" },
   { to: "/vessels", label: "Vessels" },
   { to: "/ports", label: "Ports" },
-  { to: "/admin/data", label: "Data status" },
 ] as const;
 
 export function KmWordmark() {
