@@ -106,14 +106,14 @@ export const postThreadMessage = createServerFn({ method: "POST" })
     const logLine = `[${stamp}] ${label} — ${authorName}`;
     const note = request.follow_up_note ? `${request.follow_up_note}\n${logLine}` : logLine;
 
-    const patch: Record<string, unknown> = {
+    const nextStatus = data.status ?? (data.kind === "email" ? "in_progress" : undefined);
+    const nextStage = data.follow_up_stage ?? (data.kind === "email" ? "contacted" : undefined);
+    const patch = {
       follow_up_note: note,
       follow_up_at: new Date().toISOString(),
+      ...(nextStatus ? { status: nextStatus } : {}),
+      ...(nextStage ? { follow_up_stage: nextStage } : {}),
     };
-    if (data.status) patch["status"] = data.status;
-    else if (data.kind === "email") patch["status"] = "in_progress";
-    if (data.follow_up_stage) patch["follow_up_stage"] = data.follow_up_stage;
-    else if (data.kind === "email") patch["follow_up_stage"] = "contacted";
 
     await supabase.from("service_requests").update(patch).eq("id", request.id);
 
