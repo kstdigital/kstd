@@ -382,7 +382,7 @@ export async function runCollection(): Promise<{
         const incoming = (vessel as Record<string, unknown>)[field];
         row[field] = incoming ?? prior[field] ?? null;
       }
-      return row;
+      return row as CollectedVessel;
     });
 
     // Upsert in chunks so one oversized request cannot fail the whole run.
