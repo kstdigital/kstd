@@ -1,5 +1,6 @@
 import {
   Banknote,
+  Activity,
   LayoutDashboard,
   LifeBuoy,
   MailQuestion,
@@ -15,6 +16,7 @@ import type { AppRole } from "@/hooks/use-session";
 export type NavItem = {
   to:
     | "/dashboard"
+    | "/live"
     | "/shipments"
     | "/customers"
     | "/invoices"
@@ -36,6 +38,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Overview",
     hint: "Statistics panel",
     icon: LayoutDashboard,
+    roles: "all",
+  },
+  {
+    to: "/live",
+    label: "Live desk",
+    hint: "Bookings & requests",
+    icon: Activity,
     roles: "all",
   },
   {
