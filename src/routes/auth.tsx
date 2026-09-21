@@ -195,11 +195,6 @@ function AuthPage() {
             </form>
           )}
 
-          <p className="mt-6 border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
-            No account? Staff accounts are created by invitation only. Ask your Super Admin to invite
-            you from Staff &amp; access.
-          </p>
-
           <Link
             to="/"
             className="mt-4 block text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground"
