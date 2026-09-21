@@ -16,6 +16,7 @@ import type { AppRole } from "@/hooks/use-session";
 export type NavItem = {
   to:
     | "/dashboard"
+    | "/live"
     | "/shipments"
     | "/customers"
     | "/invoices"
