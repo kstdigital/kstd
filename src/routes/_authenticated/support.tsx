@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Mail, Phone } from "lucide-react";
@@ -17,6 +18,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SERVICES, fieldLabel, serviceTitle } from "@/lib/service-request-fields";
+import { replyToQuoteRequest } from "@/lib/quotes.functions";
+
+const PLACEHOLDER_EMAIL = "chat-visitor@kingshippingtradings.com";
+
+function realEmail(email: string | null | undefined) {
+  return email && email !== PLACEHOLDER_EMAIL ? email : null;
+}
 
 const STATUSES = ["open", "in_progress", "waiting_customer", "closed"];
 const PRIORITIES = ["low", "normal", "high", "urgent"];
@@ -210,6 +218,7 @@ function SupportPage() {
                 {visible.map((r) => {
                   const details = (r.details ?? {}) as Record<string, string>;
                   const detailEntries = Object.entries(details);
+                  const contactEmail = realEmail(r.contact_email);
                   return (
                     <Fragment key={r.id}>
                       <tr className="border-b border-border/60 align-top">
@@ -302,12 +311,12 @@ function SupportPage() {
                                     {r.contact_company}
                                   </p>
                                 )}
-                                {r.contact_email && (
+                                {contactEmail && (
                                   <a
-                                    href={`mailto:${r.contact_email}`}
+                                    href={`mailto:${contactEmail}`}
                                     className="mt-2 flex items-center gap-2 text-sm text-primary hover:underline"
                                   >
-                                    <Mail className="size-3.5" /> {r.contact_email}
+                                    <Mail className="size-3.5" /> {contactEmail}
                                   </a>
                                 )}
                                 {r.contact_phone && (
@@ -317,6 +326,11 @@ function SupportPage() {
                                   >
                                     <Phone className="size-3.5" /> {r.contact_phone}
                                   </a>
+                                )}
+                                {!contactEmail && !r.contact_phone && (
+                                  <p className="mt-2 text-sm text-muted-foreground">
+                                    The visitor did not leave contact details.
+                                  </p>
                                 )}
                               </div>
                               <div className="lg:col-span-2">
@@ -348,6 +362,22 @@ function SupportPage() {
                                   saving={patchRequest.isPending}
                                   onSave={(patch) => patchRequest.mutate({ id: r.id, ...patch })}
                                 />
+                              </div>
+                              <div className="lg:col-span-3">
+                                {contactEmail ? (
+                                  <RequestReplyForm
+                                    requestId={r.id}
+                                    requestNumber={r.request_number}
+                                    serviceType={r.service_type}
+                                    contactEmail={contactEmail}
+                                  />
+                                ) : (
+                                  <p className="border border-dashed border-border p-3 text-sm text-muted-foreground">
+                                    No email address on this request — reply by phone
+                                    {r.contact_phone ? ` (${r.contact_phone})` : ""} or ask the
+                                    visitor for an email address.
+                                  </p>
+                                )}
                               </div>
                             </div>
                           </td>
@@ -556,5 +586,80 @@ function FollowUpEditor({
         </Button>
       </div>
     </div>
+  );
+}
+
+function RequestReplyForm({
+  requestId,
+  requestNumber,
+  serviceType,
+  contactEmail,
+}: {
+  requestId: string;
+  requestNumber: string;
+  serviceType: string;
+  contactEmail: string;
+}) {
+  const queryClient = useQueryClient();
+  const sendReply = useServerFn(replyToQuoteRequest);
+  const [subject, setSubject] = useState(
+    `Your request ${requestNumber} — ${serviceTitle(serviceType)}`,
+  );
+  const [message, setMessage] = useState("");
+
+  const mutation = useMutation({
+    mutationFn: async () =>
+      sendReply({
+        data: { request_id: requestId, subject, message, follow_up_stage: "contacted" },
+      }),
+    onSuccess: (result) => {
+      if (result.ok) {
+        toast.success(result.message);
+        setMessage("");
+        void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
+      } else {
+        toast.error(result.message);
+      }
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  return (
+    <form
+      className="space-y-3 border border-border bg-card p-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        mutation.mutate();
+      }}
+    >
+      <p className="text-xs font-bold uppercase text-muted-foreground">
+        Reply to {contactEmail} from ops@kingshippingtradings.com
+      </p>
+      <div className="space-y-1.5">
+        <Label htmlFor={`subject-${requestId}`}>Subject</Label>
+        <Input
+          id={`subject-${requestId}`}
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          maxLength={200}
+          required
+        />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor={`message-${requestId}`}>Message</Label>
+        <Textarea
+          id={`message-${requestId}`}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          rows={5}
+          maxLength={6000}
+          placeholder="Write your reply to this visitor…"
+          required
+        />
+      </div>
+      <Button type="submit" disabled={mutation.isPending}>
+        {mutation.isPending ? "Sending…" : "Send reply"}
+      </Button>
+    </form>
   );
 }

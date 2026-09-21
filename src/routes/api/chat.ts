@@ -77,15 +77,20 @@ export const Route = createFileRoute("/api/chat")({
                 team: z
                   .enum(["operations", "finance", "customer_service"])
                   .describe("Which team should follow up"),
+                customerName: z
+                  .string()
+                  .nullable()
+                  .describe("The customer's name if they gave one, else null"),
                 contactDetail: z
                   .string()
                   .nullable()
                   .describe("Customer phone or email if they gave one, else null"),
               }),
-              execute: async ({ reason, summary, team, contactDetail }) => {
+              execute: async ({ reason, summary, team, customerName, contactDetail }) => {
                 const contact = (contactDetail ?? "").trim();
                 const email = /.+@.+\..+/.test(contact) ? contact.slice(0, 255) : "";
                 const phone = !email && contact ? contact.slice(0, 40) : "";
+                const name = (customerName ?? "").trim().slice(0, 120);
 
                 const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
                 const { error } = await supabaseAdmin.from("service_requests").insert({
@@ -93,8 +98,8 @@ export const Route = createFileRoute("/api/chat")({
                   subject: `Chat handover — ${summary.slice(0, 90)}`,
                   description: `Reason: ${reason}\nSummary: ${summary}\nTeam: ${team}`,
                   details: { reason: reason.slice(0, 2000), summary: summary.slice(0, 2000), team },
-                  contact_name: "Website visitor",
-                  contact_email: email || "chat-visitor@kingshippingtradings.com",
+                  contact_name: name || "Website visitor",
+                  contact_email: email || null,
                   contact_phone: phone || null,
                   source: "chatbot",
                   priority: "normal",
