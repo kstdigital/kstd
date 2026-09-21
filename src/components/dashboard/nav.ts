@@ -1,5 +1,6 @@
 import {
   Banknote,
+  Activity,
   LayoutDashboard,
   LifeBuoy,
   MailQuestion,
