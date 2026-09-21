@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Port, Vessel, VesselPositionPoint } from "@/lib/ais/types";
 import { AIS_COVERAGE } from "@/lib/ais/config";
 
@@ -81,6 +81,7 @@ export function VesselMap({
   const container = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const readyRef = useRef(false);
+  const [ready, setReady] = useState(false);
   const selectRef = useRef(onSelect);
   selectRef.current = onSelect;
 
@@ -212,6 +213,7 @@ export function VesselMap({
         });
 
         readyRef.current = true;
+        setReady(true);
         map.getSource("vessels")?.setData(vesselFeatures(vessels));
         map.getSource("ports")?.setData({
           type: "FeatureCollection",
@@ -292,7 +294,7 @@ export function VesselMap({
       zoom: focus.zoom ?? 10,
       duration: 700,
     });
-  }, [focus]);
+  }, [focus, ready]);
 
   useEffect(() => {
     if (!mapRef.current || !readyRef.current || !selectedMmsi) return;
