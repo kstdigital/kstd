@@ -41,6 +41,13 @@ export const NAV_ITEMS: NavItem[] = [
     roles: "all",
   },
   {
+    to: "/live",
+    label: "Live desk",
+    hint: "Bookings & requests",
+    icon: Activity,
+    roles: "all",
+  },
+  {
     to: "/shipments",
     label: "Shipments",
     hint: "Cargo tracking",
