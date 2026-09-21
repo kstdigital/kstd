@@ -17,6 +17,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LogisticsRouteImport } from './routes/logistics'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as RequestRouteImport } from './routes/request'
@@ -34,7 +35,13 @@ import { Route as AuthenticatedQuotesRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
+import { Route as AdminDataRouteImport } from './routes/admin.data'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as PortsIndexRouteImport } from './routes/ports.index'
+import { Route as PortsIdRouteImport } from './routes/ports.$id'
+import { Route as VesselsIndexRouteImport } from './routes/vessels.index'
+import { Route as VesselsIdRouteImport } from './routes/vessels.$id'
+import { Route as ApiPublicAisCollectRouteImport } from './routes/api/public/ais-collect'
 import { Route as ApiPublicSendDueRemindersRouteImport } from './routes/api/public/send-due-reminders'
 
 const IndexRoute = IndexRouteImport.update({
@@ -74,6 +81,11 @@ const ContactRoute = ContactRouteImport.update({
 const LogisticsRoute = LogisticsRouteImport.update({
   id: '/logistics',
   path: '/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaritimeRoute = MaritimeRouteImport.update({
@@ -161,9 +173,39 @@ const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AdminDataRoute = AdminDataRouteImport.update({
+  id: '/admin/data',
+  path: '/admin/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortsIndexRoute = PortsIndexRouteImport.update({
+  id: '/ports/',
+  path: '/ports/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortsIdRoute = PortsIdRouteImport.update({
+  id: '/ports/$id',
+  path: '/ports/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VesselsIndexRoute = VesselsIndexRouteImport.update({
+  id: '/vessels/',
+  path: '/vessels/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VesselsIdRoute = VesselsIdRouteImport.update({
+  id: '/vessels/$id',
+  path: '/vessels/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAisCollectRoute = ApiPublicAisCollectRouteImport.update({
+  id: '/api/public/ais-collect',
+  path: '/api/public/ais-collect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSendDueRemindersRoute =
@@ -181,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
+  '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
@@ -198,7 +241,13 @@ export interface FileRoutesByFullPath {
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/support': typeof AuthenticatedSupportRoute
+  '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/ports/$id': typeof PortsIdRoute
+  '/vessels/$id': typeof VesselsIdRoute
+  '/ports/': typeof PortsIndexRoute
+  '/vessels/': typeof VesselsIndexRoute
+  '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
 }
 export interface FileRoutesByTo {
@@ -209,6 +258,7 @@ export interface FileRoutesByTo {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
+  '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
@@ -226,7 +276,13 @@ export interface FileRoutesByTo {
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/support': typeof AuthenticatedSupportRoute
+  '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/ports/$id': typeof PortsIdRoute
+  '/vessels/$id': typeof VesselsIdRoute
+  '/ports': typeof PortsIndexRoute
+  '/vessels': typeof VesselsIndexRoute
+  '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
 }
 export interface FileRoutesById {
@@ -239,6 +295,7 @@ export interface FileRoutesById {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
+  '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
@@ -256,7 +313,13 @@ export interface FileRoutesById {
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
+  '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/ports/$id': typeof PortsIdRoute
+  '/vessels/$id': typeof VesselsIdRoute
+  '/ports/': typeof PortsIndexRoute
+  '/vessels/': typeof VesselsIndexRoute
+  '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
 }
 export interface FileRouteTypes {
@@ -269,6 +332,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/logistics'
+    | '/map'
     | '/maritime'
     | '/oil-gas'
     | '/request'
@@ -286,7 +350,13 @@ export interface FileRouteTypes {
     | '/shipments'
     | '/staff'
     | '/support'
+    | '/admin/data'
     | '/api/chat'
+    | '/ports/$id'
+    | '/vessels/$id'
+    | '/ports/'
+    | '/vessels/'
+    | '/api/public/ais-collect'
     | '/api/public/send-due-reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -297,6 +367,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/logistics'
+    | '/map'
     | '/maritime'
     | '/oil-gas'
     | '/request'
@@ -314,7 +385,13 @@ export interface FileRouteTypes {
     | '/shipments'
     | '/staff'
     | '/support'
+    | '/admin/data'
     | '/api/chat'
+    | '/ports/$id'
+    | '/vessels/$id'
+    | '/ports'
+    | '/vessels'
+    | '/api/public/ais-collect'
     | '/api/public/send-due-reminders'
   id:
     | '__root__'
@@ -326,6 +403,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/logistics'
+    | '/map'
     | '/maritime'
     | '/oil-gas'
     | '/request'
@@ -343,7 +421,13 @@ export interface FileRouteTypes {
     | '/_authenticated/shipments'
     | '/_authenticated/staff'
     | '/_authenticated/support'
+    | '/admin/data'
     | '/api/chat'
+    | '/ports/$id'
+    | '/vessels/$id'
+    | '/ports/'
+    | '/vessels/'
+    | '/api/public/ais-collect'
     | '/api/public/send-due-reminders'
   fileRoutesById: FileRoutesById
 }
@@ -356,12 +440,19 @@ export interface RootRouteChildren {
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   LogisticsRoute: typeof LogisticsRoute
+  MapRoute: typeof MapRoute
   MaritimeRoute: typeof MaritimeRoute
   OilGasRoute: typeof OilGasRoute
   RequestRoute: typeof RequestRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
+  AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
+  PortsIdRoute: typeof PortsIdRoute
+  VesselsIdRoute: typeof VesselsIdRoute
+  PortsIndexRoute: typeof PortsIndexRoute
+  VesselsIndexRoute: typeof VesselsIndexRoute
+  ApiPublicAisCollectRoute: typeof ApiPublicAisCollectRoute
   ApiPublicSendDueRemindersRoute: typeof ApiPublicSendDueRemindersRoute
 }
 
@@ -421,6 +512,13 @@ declare module '@tanstack/react-router' {
       path: '/logistics'
       fullPath: '/logistics'
       preLoaderRoute: typeof LogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maritime': {
@@ -542,11 +640,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSupportRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/admin/data': {
+      id: '/admin/data'
+      path: '/admin/data'
+      fullPath: '/admin/data'
+      preLoaderRoute: typeof AdminDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
       fullPath: '/api/chat'
       preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ports/': {
+      id: '/ports/'
+      path: '/ports'
+      fullPath: '/ports/'
+      preLoaderRoute: typeof PortsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ports/$id': {
+      id: '/ports/$id'
+      path: '/ports/$id'
+      fullPath: '/ports/$id'
+      preLoaderRoute: typeof PortsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vessels/': {
+      id: '/vessels/'
+      path: '/vessels'
+      fullPath: '/vessels/'
+      preLoaderRoute: typeof VesselsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vessels/$id': {
+      id: '/vessels/$id'
+      path: '/vessels/$id'
+      fullPath: '/vessels/$id'
+      preLoaderRoute: typeof VesselsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ais-collect': {
+      id: '/api/public/ais-collect'
+      path: '/api/public/ais-collect'
+      fullPath: '/api/public/ais-collect'
+      preLoaderRoute: typeof ApiPublicAisCollectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/send-due-reminders': {
@@ -601,12 +741,19 @@ const rootRouteChildren: RootRouteChildren = {
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   LogisticsRoute: LogisticsRoute,
+  MapRoute: MapRoute,
   MaritimeRoute: MaritimeRoute,
   OilGasRoute: OilGasRoute,
   RequestRoute: RequestRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
+  AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
+  PortsIdRoute: PortsIdRoute,
+  VesselsIdRoute: VesselsIdRoute,
+  PortsIndexRoute: PortsIndexRoute,
+  VesselsIndexRoute: VesselsIndexRoute,
+  ApiPublicAisCollectRoute: ApiPublicAisCollectRoute,
   ApiPublicSendDueRemindersRoute: ApiPublicSendDueRemindersRoute,
 }
 export const routeTree = rootRouteImport
