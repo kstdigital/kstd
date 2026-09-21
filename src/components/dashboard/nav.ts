@@ -2,6 +2,7 @@ import {
   Banknote,
   Activity,
   LayoutDashboard,
+  Inbox,
   LifeBuoy,
   MailQuestion,
   Megaphone,
@@ -17,6 +18,7 @@ export type NavItem = {
   to:
     | "/dashboard"
     | "/live"
+    | "/inbox"
     | "/shipments"
     | "/customers"
     | "/invoices"
@@ -45,6 +47,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Live desk",
     hint: "Bookings & requests",
     icon: Activity,
+    roles: "all",
+  },
+  {
+    to: "/inbox",
+    label: "Ops inbox",
+    hint: "Threads & replies",
+    icon: Inbox,
     roles: "all",
   },
   {

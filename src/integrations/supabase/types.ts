@@ -594,6 +594,59 @@ export type Database = {
         }
         Relationships: []
       }
+      request_messages: {
+        Row: {
+          author_id: string | null
+          author_name: string | null
+          body: string
+          channel: string
+          created_at: string
+          delivery_status: string
+          direction: string
+          id: string
+          request_id: string
+          subject: string | null
+          to_email: string | null
+          to_name: string | null
+        }
+        Insert: {
+          author_id?: string | null
+          author_name?: string | null
+          body: string
+          channel?: string
+          created_at?: string
+          delivery_status?: string
+          direction?: string
+          id?: string
+          request_id: string
+          subject?: string | null
+          to_email?: string | null
+          to_name?: string | null
+        }
+        Update: {
+          author_id?: string | null
+          author_name?: string | null
+          body?: string
+          channel?: string
+          created_at?: string
+          delivery_status?: string
+          direction?: string
+          id?: string
+          request_id?: string
+          subject?: string | null
+          to_email?: string | null
+          to_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "request_messages_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "service_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       service_requests: {
         Row: {
           assigned_to: string | null
