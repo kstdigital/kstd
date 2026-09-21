@@ -139,14 +139,21 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** KINGMARINE is its own product surface — the website assistant stays off it. */
+const MARINE_PREFIXES = ["/map", "/vessels", "/ports", "/admin/data"];
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isMarine = MARINE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <SupportChat />
+      {!isMarine && <SupportChat />}
     </QueryClientProvider>
   );
 }
