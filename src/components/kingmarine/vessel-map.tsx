@@ -25,8 +25,11 @@ type Props = {
   onSelect?: (mmsi: string) => void;
   track?: VesselPositionPoint[];
   focus?: { longitude: number; latitude: number; zoom?: number } | null;
+  /** Frame the viewport around the vessels actually present, once they load. */
+  autoFit?: boolean;
   className?: string;
 };
+
 
 function vesselFeatures(vessels: Vessel[]) {
   return {
@@ -76,14 +79,17 @@ export function VesselMap({
   onSelect,
   track,
   focus,
+  autoFit = false,
   className,
 }: Props) {
   const container = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const readyRef = useRef(false);
+  const fittedRef = useRef(false);
   const [ready, setReady] = useState(false);
   const selectRef = useRef(onSelect);
   selectRef.current = onSelect;
+
 
   useEffect(() => {
     let disposed = false;
