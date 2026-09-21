@@ -86,6 +86,7 @@ export function VesselMap({
 
   useEffect(() => {
     let disposed = false;
+    let observer: ResizeObserver | null = null;
     if (!container.current) return;
 
     (async () => {
