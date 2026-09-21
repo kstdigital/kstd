@@ -336,15 +336,65 @@ export async function runCollection(): Promise<{
   const positioned = result.vessels.filter((v) => v.latitude != null && v.longitude != null);
 
   if (result.vessels.length > 0) {
+    // Position reports carry no particulars, so merge each update over whatever
+    // the vessel already has. Without this, identity details (type, destination,
+    // callsign, IMO…) are wiped by the next position-only message.
+    const mmsiList = result.vessels.map((v) => v.mmsi);
+    const existingByMmsi = new Map<string, Record<string, unknown>>();
+    for (let i = 0; i < mmsiList.length; i += 300) {
+      const { data } = await supabaseAdmin
+        .from("vessels")
+        .select(
+          "mmsi, imo, name, callsign, ship_type, flag, latitude, longitude, speed, course, heading, navigation_status, destination, eta, draught, length, width",
+        )
+        .in("mmsi", mmsiList.slice(i, i + 300));
+      for (const row of data ?? []) {
+        existingByMmsi.set(String((row as { mmsi: string }).mmsi), row as Record<string, unknown>);
+      }
+    }
+
+    const fields = [
+      "imo",
+      "name",
+      "callsign",
+      "ship_type",
+      "flag",
+      "latitude",
+      "longitude",
+      "speed",
+      "course",
+      "heading",
+      "navigation_status",
+      "destination",
+      "eta",
+      "draught",
+      "length",
+      "width",
+    ] as const;
+
+    const merged = result.vessels.map((vessel) => {
+      const prior = existingByMmsi.get(vessel.mmsi) ?? {};
+      const row: Record<string, unknown> = {
+        mmsi: vessel.mmsi,
+        last_updated: vessel.last_updated,
+      };
+      for (const field of fields) {
+        const incoming = (vessel as Record<string, unknown>)[field];
+        row[field] = incoming ?? prior[field] ?? null;
+      }
+      return row as CollectedVessel;
+    });
+
     // Upsert in chunks so one oversized request cannot fail the whole run.
-    for (let i = 0; i < result.vessels.length; i += 200) {
-      const chunk = result.vessels.slice(i, i + 200);
+    for (let i = 0; i < merged.length; i += 200) {
+      const chunk = merged.slice(i, i + 200);
       const { error } = await supabaseAdmin
         .from("vessels")
         .upsert(chunk, { onConflict: "mmsi" });
       if (error) console.error("vessel upsert failed", error.message);
     }
   }
+
 
   let positionsStored = 0;
   if (positioned.length > 0) {

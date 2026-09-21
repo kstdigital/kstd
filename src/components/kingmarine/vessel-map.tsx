@@ -25,8 +25,11 @@ type Props = {
   onSelect?: (mmsi: string) => void;
   track?: VesselPositionPoint[];
   focus?: { longitude: number; latitude: number; zoom?: number } | null;
+  /** Frame the viewport around the vessels actually present, once they load. */
+  autoFit?: boolean;
   className?: string;
 };
+
 
 function vesselFeatures(vessels: Vessel[]) {
   return {
@@ -76,14 +79,17 @@ export function VesselMap({
   onSelect,
   track,
   focus,
+  autoFit = false,
   className,
 }: Props) {
   const container = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const readyRef = useRef(false);
+  const fittedRef = useRef(false);
   const [ready, setReady] = useState(false);
   const selectRef = useRef(onSelect);
   selectRef.current = onSelect;
+
 
   useEffect(() => {
     let disposed = false;
@@ -266,7 +272,24 @@ export function VesselMap({
   useEffect(() => {
     if (!mapRef.current || !readyRef.current) return;
     mapRef.current.getSource("vessels")?.setData(vesselFeatures(vessels));
-  }, [vessels]);
+
+    if (!autoFit || fittedRef.current || focus || selectedMmsi) return;
+    const points = vessels.filter((v) => v.latitude != null && v.longitude != null);
+    if (points.length === 0) return;
+    const lons = points.map((v) => v.longitude as number);
+    const lats = points.map((v) => v.latitude as number);
+    fittedRef.current = true;
+    mapRef.current.fitBounds(
+      [
+        [Math.min(...lons), Math.min(...lats)],
+        [Math.max(...lons), Math.max(...lats)],
+      ],
+      { padding: 64, maxZoom: 8, duration: 700 },
+    );
+    // Fitting is a one-off framing pass keyed on the vessel data.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vessels, ready]);
+
 
   useEffect(() => {
     if (!mapRef.current || !readyRef.current) return;
