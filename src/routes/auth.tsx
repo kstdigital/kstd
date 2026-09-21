@@ -158,10 +158,6 @@ function AuthPage() {
               <Button type="submit" className="w-full" disabled={busy}>
                 {busy ? "Checking…" : "Continue"}
               </Button>
-              <p className="text-xs text-muted-foreground">
-                For security, we email you a 6-digit code after your password. It is required every
-                time you sign in.
-              </p>
             </form>
           ) : (
             <form className="mt-6 space-y-4" onSubmit={submitCode}>
