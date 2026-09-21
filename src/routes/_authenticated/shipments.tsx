@@ -360,6 +360,104 @@ function ShipmentsPage() {
           </div>
         </form>
       </Panel>
+
+      <Panel title="Log a dated status update">
+        <form
+          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!updateForm.shipment_id) {
+              toast.error("Pick a shipment first");
+              return;
+            }
+            logUpdate.mutate(updateForm);
+          }}
+        >
+          <div className="space-y-1.5">
+            <Label>Shipment</Label>
+            <Select
+              value={updateForm.shipment_id}
+              onValueChange={(shipment_id) => setUpdateForm({ ...updateForm, shipment_id })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select reference" />
+              </SelectTrigger>
+              <SelectContent>
+                {shipments.map((s) => (
+                  <SelectItem key={s.id} value={s.id}>
+                    {s.reference} · {s.origin} → {s.destination}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1.5">
+            <Label>Stage</Label>
+            <Select
+              value={updateForm.status}
+              onValueChange={(status) => setUpdateForm({ ...updateForm, status })}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {STATUSES.map((status) => (
+                  <SelectItem key={status} value={status}>
+                    {prettyStatus(status)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="happened_on">Date</Label>
+            <Input
+              id="happened_on"
+              type="date"
+              value={updateForm.happened_on}
+              onChange={(e) => setUpdateForm({ ...updateForm, happened_on: e.target.value })}
+              required
+            />
+          </div>
+          <div className="space-y-1.5 sm:col-span-2 xl:col-span-4">
+            <Label htmlFor="note">What happened</Label>
+            <Textarea
+              id="note"
+              rows={2}
+              value={updateForm.note}
+              onChange={(e) => setUpdateForm({ ...updateForm, note: e.target.value })}
+              placeholder="Vessel sailed from Lagos Apapa, ETA Tema 12 October."
+            />
+          </div>
+          <div className="sm:col-span-2 xl:col-span-4">
+            <Button type="submit" disabled={logUpdate.isPending}>
+              {logUpdate.isPending ? "Saving…" : "Log update"}
+            </Button>
+          </div>
+        </form>
+      </Panel>
+
+      <Panel title="Recent updates">
+        {updates.length === 0 ? (
+          <EmptyState message="No updates logged yet." />
+        ) : (
+          <ul className="divide-y divide-border">
+            {updates.map((u) => (
+              <li key={u.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-bold">
+                    {u.shipments?.reference ?? "—"} · {prettyStatus(u.status)}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{u.note ?? "No note"}</p>
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {new Date(u.happened_on).toLocaleDateString()}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }
