@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Port, Vessel, VesselPositionPoint } from "@/lib/ais/types";
 import { AIS_COVERAGE } from "@/lib/ais/config";
 
@@ -81,11 +81,13 @@ export function VesselMap({
   const container = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const readyRef = useRef(false);
+  const [ready, setReady] = useState(false);
   const selectRef = useRef(onSelect);
   selectRef.current = onSelect;
 
   useEffect(() => {
     let disposed = false;
+    let observer: ResizeObserver | null = null;
     if (!container.current) return;
 
     (async () => {
@@ -211,6 +213,7 @@ export function VesselMap({
         });
 
         readyRef.current = true;
+        setReady(true);
         map.getSource("vessels")?.setData(vesselFeatures(vessels));
         map.getSource("ports")?.setData({
           type: "FeatureCollection",
@@ -233,11 +236,20 @@ export function VesselMap({
       map.on("mouseleave", "vessel-points", () => {
         map.getCanvas().style.cursor = "";
       });
+      // The map is created inside a flex layout; keep the canvas matched to it.
+      const resizable = map as unknown as { resize: () => void };
+      resizable.resize();
+      if (typeof ResizeObserver !== "undefined" && container.current) {
+        observer = new ResizeObserver(() => resizable.resize());
+        observer.observe(container.current);
+      }
     })();
 
     return () => {
       disposed = true;
       readyRef.current = false;
+      observer?.disconnect();
+      observer = null;
       mapRef.current?.remove();
       mapRef.current = null;
     };
@@ -282,7 +294,7 @@ export function VesselMap({
       zoom: focus.zoom ?? 10,
       duration: 700,
     });
-  }, [focus]);
+  }, [focus, ready]);
 
   useEffect(() => {
     if (!mapRef.current || !readyRef.current || !selectedMmsi) return;
