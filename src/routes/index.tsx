@@ -69,11 +69,11 @@ function Hero() {
       <img
         src={heroImage}
         alt="Tanker vessel underway at sea beneath a dramatic sky"
-        className="absolute inset-0 h-full w-full object-cover opacity-55"
+        className="absolute inset-0 h-full w-full object-cover opacity-80"
         width={1600}
         height={900}
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-foreground/90 via-foreground/70 to-foreground/25" />
+      <div className="absolute inset-0 bg-gradient-to-br from-foreground/85 via-foreground/60 to-foreground/20" />
       <div className={`${shell} relative pb-16 pt-20 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32`}>
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-primary-foreground/70">
           King Shipping Trading · Since 2007
