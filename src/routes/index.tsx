@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
-import heroImage from "@/assets/site/m-stevedores-bright.jpg";
+import heroImage from "@/assets/site/hero-tanker.webp";
 import aboutImage from "@/assets/site/l-freight.jpg";
 import aboutImageWide from "@/assets/site/about4.jpg";
 import process1 from "@/assets/site/process-1.jpg";
@@ -68,12 +68,12 @@ function Hero() {
     <section className="relative overflow-hidden bg-foreground text-background">
       <img
         src={heroImage}
-        alt="Aerial view of a container terminal with a vessel berthed alongside"
-        className="absolute inset-0 h-full w-full object-cover opacity-55"
+        alt="Tanker vessel underway at sea beneath a dramatic sky"
+        className="absolute inset-0 h-full w-full object-cover opacity-80"
         width={1600}
         height={900}
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-foreground/90 via-foreground/70 to-foreground/25" />
+      <div className="absolute inset-0 bg-gradient-to-br from-foreground/85 via-foreground/60 to-foreground/20" />
       <div className={`${shell} relative pb-16 pt-20 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32`}>
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-primary-foreground/70">
           King Shipping Trading · Since 2007
