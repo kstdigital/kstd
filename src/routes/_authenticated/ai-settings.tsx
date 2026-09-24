@@ -161,8 +161,12 @@ function AiSettingsPage() {
             <Label>Provider</Label>
             <Select
               value={
-                provider === "custom" && baseUrl.replace(/\/+$/, "") === "https://api.xkiro.com/v1"
-                  ? "xkiro"
+                provider === "custom"
+                  ? baseUrl.replace(/\/+$/, "") === "https://api.xkiro.com/v1"
+                    ? "xkiro"
+                    : baseUrl.replace(/\/+$/, "") === "https://api.deepseek.com/v1"
+                      ? "deepseek"
+                      : "custom"
                   : provider
               }
               onValueChange={(v) => {
@@ -172,16 +176,23 @@ function AiSettingsPage() {
                   setModel("qwen/qwen3.8-omni-flash:free");
                   return;
                 }
+                if (v === "deepseek") {
+                  setProvider("custom");
+                  setBaseUrl("https://api.deepseek.com/v1");
+                  setModel("deepseek-chat");
+                  return;
+                }
                 setProvider(v as Provider);
                 if (v === "openai") setModel("gpt-4.1-mini");
-                if (v === "custom" && baseUrl === "https://api.xkiro.com/v1") setBaseUrl("");
+                if (v === "custom" && (baseUrl === "https://api.xkiro.com/v1" || baseUrl === "https://api.deepseek.com/v1")) setBaseUrl("");
               }}
             >
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="openai">OpenAI</SelectItem>
+                <SelectItem value="deepseek">DeepSeek (DeepSeek-V3)</SelectItem>
                 <SelectItem value="xkiro">xKiro (Qwen free)</SelectItem>
-                <SelectItem value="custom">Other OpenAI-compatible (OpenRouter, Groq, DeepSeek…)</SelectItem>
+                <SelectItem value="custom">Other OpenAI-compatible (OpenRouter, Groq…)</SelectItem>
               </SelectContent>
             </Select>
           </div>
