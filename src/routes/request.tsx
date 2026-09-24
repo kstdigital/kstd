@@ -48,11 +48,11 @@ export const Route = createFileRoute("/request")({
   head: () => ({
     meta: [
       { title: "Request a Service — King Shipping Trading & Marine Services" },
-        {
-          name: "description",
-          content:
-            "Request any King Shipping Trading service — ship agency, chandelling, underwater services, ship management, freight forwarding, customs, haulage, warehousing, oil & gas support or construction — and our team responds with the right answers.",
-        },
+      {
+        name: "description",
+        content:
+          "Request any King Shipping Trading service — ship agency, chandelling, underwater services, ship management, freight forwarding, customs, haulage, warehousing, oil & gas support or construction — and our team responds with the right answers.",
+      },,
       { property: "og:title", content: "Request a Service — King Shipping Trading" },
       {
         property: "og:description",
