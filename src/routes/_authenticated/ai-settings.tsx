@@ -125,7 +125,12 @@ function AiSettingsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-bold">
-                {data.provider === "openai" ? "OpenAI" : "Custom provider"} · {data.model}
+                {data.provider === "openai"
+                  ? "OpenAI"
+                  : data.baseUrl?.replace(/\/+$/, "") === "https://api.deepseek.com/v1"
+                    ? "DeepSeek"
+                    : "Custom provider"}{" "}
+                · {data.model}
               </p>
               <p className="text-xs text-muted-foreground">
                 Key {data.keyHint}
