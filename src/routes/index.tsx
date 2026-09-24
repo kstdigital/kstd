@@ -148,7 +148,7 @@ function About() {
           <img
             src={aboutImage}
             alt="Mooring line secured on the deck of a King Shipping Trading vessel"
-            className="h-full w-full object-cover"
+            className="aspect-[3/4] w-full rounded-[2px] object-cover"
             loading="lazy"
             width={640}
             height={800}
@@ -156,7 +156,7 @@ function About() {
           <img
             src={aboutImageWide}
             alt="Officers navigating from the bridge of a vessel under King Shipping Trading ship management"
-            className="mt-10 h-full w-full object-cover"
+            className="mt-10 aspect-[3/4] w-full rounded-[2px] object-cover"
             loading="lazy"
             width={640}
             height={800}
