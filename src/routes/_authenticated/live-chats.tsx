@@ -144,7 +144,7 @@ function LiveChatsPage() {
           ) : (
             <ul className="max-h-[65vh] space-y-1 overflow-y-auto">
               {list.map((c) => {
-                const st = STATUS[c.status] ?? STATUS.ai!;
+                const st = STATUS[c.status] ?? STATUS["ai"]!;
                 return (
                   <li key={c.id}>
                     <button
