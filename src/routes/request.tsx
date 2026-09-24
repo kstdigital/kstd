@@ -65,11 +65,21 @@ export const Route = createFileRoute("/request")({
 });
 
 const ICONS: Record<string, typeof Ship> = {
-  freight_forwarding: Container,
   ship_agency: Anchor,
+  ship_chandelling: Package,
+  underwater_services: Waves,
+  ship_management: Wrench,
   cargo_handling: Ship,
+  freight_forwarding: Container,
   customs_clearance: FileCheck2,
+  haulage: Truck,
   warehousing: Warehouse,
+  bunker_supply: Fuel,
+  marine_waste: Recycle,
+  offshore_logistics: LifeBuoy,
+  con_civil: HardHat,
+  con_building: Building2,
+  con_real_estate: Home,
   general: MessageSquare,
 };
 
