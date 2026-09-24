@@ -150,7 +150,7 @@ export const Route = createFileRoute("/api/chat")({
               },
             }),
           },
-          providerOptions: useOwnKey ? undefined : {
+          providerOptions: useOwnKey ? {} : {
             openai: {
               store: false,
               include: ["reasoning.encrypted_content"],
