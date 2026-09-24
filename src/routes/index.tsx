@@ -9,10 +9,10 @@ import process1 from "@/assets/site/process-1.jpg";
 import process2 from "@/assets/site/process-2.jpg";
 import process3 from "@/assets/site/process-3.jpg";
 import faqImage from "@/assets/site/l-warehouse.jpg";
-import maritimeImage from "@/assets/site/about.jpg";
+import maritimeImage from "@/assets/site/m-stevedores-bright.jpg";
 import logisticsImage from "@/assets/site/c-road.jpg";
-import oilImage from "@/assets/site/m-underwater.jpg";
-import constructionImage from "@/assets/site/m-husbandry.jpg";
+import oilImage from "@/assets/site/svc-oil-gas.jpg";
+import constructionImage from "@/assets/site/svc-construction.jpg";
 import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, Phone, Search } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -268,14 +268,14 @@ function Services() {
           Request a quote <ArrowUpRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
-      <div className="mt-12 grid gap-px bg-border sm:grid-cols-2">
+      <div className="mt-12 grid auto-rows-fr gap-px bg-border sm:grid-cols-2">
         {SERVICES.map((service) => (
           <Link
             key={service.title}
             to={service.to}
             className="group grid gap-0 bg-card sm:grid-cols-[1fr_1.1fr] sm:items-stretch"
           >
-            <div className="aspect-[16/10] overflow-hidden sm:aspect-auto">
+            <div className="aspect-[4/3] overflow-hidden sm:aspect-auto sm:h-full">
               <img
                 src={service.image}
                 alt={service.title}
