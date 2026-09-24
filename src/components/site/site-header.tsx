@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Clock, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+const SERVICES_LINKS = [
   { label: "Maritime", href: "/maritime" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
+] as const;
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -91,7 +94,42 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
             aria-label="Main"
             className="hidden min-w-0 flex-1 items-center justify-end gap-4 lg:flex xl:gap-7"
           >
-            {NAV_LINKS.map((item) =>
+            {NAV_LINKS.slice(0, 2).map((item) =>
+              isRouteLink(item.href) ? (
+                <Link key={item.label} to={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={item.href} className={linkClass}>
+                  {item.label}
+                </a>
+              ),
+            )}
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="menu"
+                className={linkClass + " flex items-center gap-1.5 uppercase"}
+              >
+                Services
+                <ChevronDown
+                  className="h-3.5 w-3.5 transition-transform group-hover:rotate-180"
+                  aria-hidden
+                />
+              </button>
+              <div className="invisible absolute right-0 top-full z-50 w-56 translate-y-2 border border-border bg-background opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                {SERVICES_LINKS.map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    className="block border-b border-border px-5 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors last:border-b-0 hover:bg-secondary hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            {NAV_LINKS.slice(2).map((item) =>
               isRouteLink(item.href) ? (
                 <Link key={item.label} to={item.href} className={linkClass}>
                   {item.label}
@@ -133,27 +171,44 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
 
       {menuOpen && (
         <nav aria-label="Mobile" className="border-b border-border bg-background lg:hidden">
-          {NAV_LINKS.map((item) =>
-            isRouteLink(item.href) ? (
-              <Link
-                key={item.label}
-                to={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
-              >
-                {item.label}
-              </a>
-            ),
-          )}
+          {NAV_LINKS.map((item, index) => (
+            <div key={item.label}>
+              {isRouteLink(item.href) ? (
+                <Link
+                  to={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
+                >
+                  {item.label}
+                </a>
+              )}
+              {index === 1 && (
+                <div className="border-b border-border bg-secondary/60">
+                  <p className="px-5 pb-1 pt-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Services
+                  </p>
+                  {SERVICES_LINKS.map((service) => (
+                    <Link
+                      key={service.label}
+                      to={service.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-8 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-foreground/80 hover:bg-secondary hover:text-primary"
+                    >
+                      {service.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
           <a
             href={trackHref}
             onClick={() => setMenuOpen(false)}
