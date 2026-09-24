@@ -2,19 +2,34 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  Anchor,
   ArrowLeft,
   ArrowRight,
-  Anchor,
+  Building2,
   CheckCircle2,
   Container,
   FileCheck2,
+  Fuel,
+  HardHat,
+  Home,
+  LifeBuoy,
   MessageSquare,
+  Package,
   Phone,
+  Recycle,
   Ship,
+  Truck,
+  Waves,
   Warehouse,
+  Wrench,
 } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png";
-import { SERVICES, type FieldSpec, type ServiceSpec } from "@/lib/service-request-fields";
+import {
+  SERVICES,
+  SERVICE_GROUPS,
+  type FieldSpec,
+  type ServiceSpec,
+} from "@/lib/service-request-fields";
 import { submitServiceRequest } from "@/lib/service-requests.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +51,7 @@ export const Route = createFileRoute("/request")({
       {
         name: "description",
         content:
-          "Tell us which service you need — freight forwarding, ship agency, cargo handling, customs clearance or warehousing — and our team responds with the right answers.",
+          "Request any King Shipping Trading service — ship agency, chandelling, underwater services, ship management, freight forwarding, customs, haulage, warehousing, oil & gas support or construction — and our team responds with the right answers.",
       },
       { property: "og:title", content: "Request a Service — King Shipping Trading" },
       {
@@ -51,11 +66,21 @@ export const Route = createFileRoute("/request")({
 });
 
 const ICONS: Record<string, typeof Ship> = {
-  freight_forwarding: Container,
   ship_agency: Anchor,
+  ship_chandelling: Package,
+  underwater_services: Waves,
+  ship_management: Wrench,
   cargo_handling: Ship,
+  freight_forwarding: Container,
   customs_clearance: FileCheck2,
+  haulage: Truck,
   warehousing: Warehouse,
+  bunker_supply: Fuel,
+  marine_waste: Recycle,
+  offshore_logistics: LifeBuoy,
+  con_civil: HardHat,
+  con_building: Building2,
+  con_real_estate: Home,
   general: MessageSquare,
 };
 
@@ -194,25 +219,38 @@ function RequestPage() {
 
       <main className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-14">
         {step === 1 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((spec) => {
-              const Icon = ICONS[spec.id] ?? Ship;
+          <div className="space-y-10">
+            {SERVICE_GROUPS.map((group) => {
+              const groupServices = SERVICES.filter((s) => s.group === group);
+              if (!groupServices.length) return null;
               return (
-                <button
-                  key={spec.id}
-                  type="button"
-                  onClick={() => pick(spec)}
-                  className="group border border-foreground/12 bg-card p-5 text-left transition-colors hover:border-primary"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center bg-primary text-primary-foreground">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-4 font-display text-lg uppercase">{spec.title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{spec.blurb}</p>
-                  <span className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
-                    Select <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </button>
+                <div key={group}>
+                  <h2 className="border-b border-foreground/15 pb-2 font-display text-sm uppercase tracking-[0.18em] text-foreground/60">
+                    {group === "General" ? "Other" : group} services
+                  </h2>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {groupServices.map((spec) => {
+                      const Icon = ICONS[spec.id] ?? Ship;
+                      return (
+                        <button
+                          key={spec.id}
+                          type="button"
+                          onClick={() => pick(spec)}
+                          className="group border border-foreground/12 bg-card p-5 text-left transition-colors hover:border-primary"
+                        >
+                          <span className="flex h-11 w-11 items-center justify-center bg-primary text-primary-foreground">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <h3 className="mt-4 font-display text-lg uppercase">{spec.title}</h3>
+                          <p className="mt-2 text-sm text-muted-foreground">{spec.blurb}</p>
+                          <span className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                            Select <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>
