@@ -91,7 +91,7 @@ function Hero() {
           </a>
           <a
             href="#track"
-            className="inline-flex items-center gap-3 border border-background/35 px-7 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-background"
+            className="inline-flex items-center gap-3 border border-background/35 px-7 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-background lg:hidden"
           >
             <Search className="h-4 w-4" aria-hidden /> Real time tracking
           </a>
