@@ -174,6 +174,12 @@ const SUGGESTIONS = [
     prompt: "Tell me about King Shipping Trading's construction services",
     icon: Building2,
   },
+  {
+    label: "Human support",
+    prompt:
+      "I need to speak with a person from the King Shipping Trading team, not the assistant. Please connect me to human support now.",
+    icon: Headset,
+  },
 ];
 
 function loadStoredMessages(): UIMessage[] {
