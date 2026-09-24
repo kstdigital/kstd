@@ -199,6 +199,14 @@ function AiSettingsPage() {
           <Button type="submit" disabled={saveMut.isPending}>
             <KeyRound /> {saveMut.isPending ? "Testing key…" : "Test & save"}
           </Button>
+          {saveMut.isError && (
+            <p className="text-sm font-medium text-destructive">{(saveMut.error as Error).message}</p>
+          )}
+          {saveMut.data && !saveMut.isPending && (
+            <p className={`text-sm font-medium ${saveMut.data.ok ? "text-primary" : "text-destructive"}`}>
+              {saveMut.data.ok ? "Key tested and saved — the chatbot now uses it." : saveMut.data.error}
+            </p>
+          )}
         </form>
       </Panel>
     </div>
