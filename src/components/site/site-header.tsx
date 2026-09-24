@@ -92,7 +92,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
 
           <nav
             aria-label="Main"
-            className="hidden min-w-0 flex-1 items-center justify-end gap-4 lg:flex xl:gap-7"
+            className="hidden min-w-0 items-center justify-center gap-4 lg:flex xl:gap-7 lg:justify-self-center"
           >
             {NAV_LINKS.slice(0, 2).map((item) =>
               isRouteLink(item.href) ? (
