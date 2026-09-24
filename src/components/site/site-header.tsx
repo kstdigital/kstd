@@ -3,13 +3,16 @@ import { Link } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png";
 
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+const SERVICES_LINKS = [
   { label: "Maritime", href: "/maritime" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
+] as const;
+
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
