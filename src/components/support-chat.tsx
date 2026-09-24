@@ -503,7 +503,7 @@ export function SupportChat() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-md bg-info-soft">
                     <Headset className="h-3.5 w-3.5" />
                   </span>
-                  <Shimmer className="text-sm">Checking for you…</Shimmer>
+                  <Shimmer className="text-sm">Typing…</Shimmer>
                 </div>
               )}
 
