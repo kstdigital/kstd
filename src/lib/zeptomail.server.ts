@@ -48,7 +48,7 @@ export async function sendZeptoMail(input: {
         from: { address: from.address, name: from.name },
         to: [{ email_address: { address: input.to, name: input.toName ?? input.to } }],
         subject: input.subject,
-        htmlbody: input.html,
+        htmlbody: withLogo(input.html),
         ...(input.attachments?.length
           ? {
               attachments: input.attachments.map((file) => ({
@@ -99,4 +99,14 @@ export function reminderHtml(body: string) {
 <div style="border:1px solid #e3e7ef;border-top:none;padding:22px 20px;font-size:15px">${paragraphs}</div>
 <p style="color:#7a8395;font-size:12px;margin-top:16px">King Shipping Trading &amp; Marine Services · Lagos, Nigeria</p>
 </div></body></html>`;
+}
+
+const LOGO_URL = "https://kstd.lovable.app/brand/king-logo.png";
+
+/** Puts the company logo at the top of every outgoing email. */
+function withLogo(html: string) {
+  if (html.includes(LOGO_URL)) return html;
+  const banner = `<div style="text-align:center;padding:20px 0 8px;background:#ffffff"><img src="${LOGO_URL}" alt="King Shipping Trading" width="72" height="72" style="display:inline-block;width:72px;height:72px;border:0"></div>`;
+  const m = html.match(/<body[^>]*>/i);
+  return m ? html.replace(m[0], m[0] + banner) : banner + html;
 }
