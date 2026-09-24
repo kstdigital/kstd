@@ -111,7 +111,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
                 aria-haspopup="menu"
                 className={linkClass + " flex items-center gap-1.5 uppercase"}
               >
-                Services
+                Global Services
                 <ChevronDown
                   className="h-3.5 w-3.5 transition-transform group-hover:rotate-180"
                   aria-hidden
