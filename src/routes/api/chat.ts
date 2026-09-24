@@ -176,15 +176,15 @@ export const Route = createFileRoute("/api/chat")({
           },
         });
 
-        return withLovableAiGatewayRunIdHeader(
-          result.toUIMessageStreamResponse({
-            originalMessages: messages as UIMessage[],
-            headers: getLovableAiGatewayResponseHeaders(undefined, {
-              ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
-            }),
+        const response = result.toUIMessageStreamResponse({
+          originalMessages: messages as UIMessage[],
+          headers: getLovableAiGatewayResponseHeaders(undefined, {
+            ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
           }),
-          runIdFetch,
-        );
+        });
+        // Own-key providers never go through the Lovable gateway, so there is no run id to wait for.
+        if (useOwnKey) return response;
+        return withLovableAiGatewayRunIdHeader(response, runIdFetch);
       },
     },
   },
