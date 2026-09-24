@@ -268,14 +268,14 @@ function Services() {
           Request a quote <ArrowUpRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
-      <div className="mt-12 grid gap-px bg-border sm:grid-cols-2">
+      <div className="mt-12 grid auto-rows-fr gap-px bg-border sm:grid-cols-2">
         {SERVICES.map((service) => (
           <Link
             key={service.title}
             to={service.to}
             className="group grid gap-0 bg-card sm:grid-cols-[1fr_1.1fr] sm:items-stretch"
           >
-            <div className="aspect-[4/3] overflow-hidden sm:aspect-auto sm:h-full sm:min-h-[260px]">
+            <div className="aspect-[4/3] overflow-hidden sm:aspect-auto sm:h-full">
               <img
                 src={service.image}
                 alt={service.title}
