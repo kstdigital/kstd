@@ -75,7 +75,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
       </div>
 
       <div className="border-b border-border">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-6 px-4 py-3 md:px-6 lg:gap-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-4 py-3 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:px-10">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="King Shipping Trading — home">
             <img
               src={kingLogo}
@@ -92,7 +92,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
 
           <nav
             aria-label="Main"
-            className="hidden min-w-0 flex-1 items-center justify-end gap-4 lg:flex xl:gap-7"
+            className="hidden min-w-0 items-center justify-center gap-4 lg:flex xl:gap-7 lg:justify-self-center"
           >
             {NAV_LINKS.slice(0, 2).map((item) =>
               isRouteLink(item.href) ? (
@@ -111,7 +111,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
                 aria-haspopup="menu"
                 className={linkClass + " flex items-center gap-1.5 uppercase"}
               >
-                Services
+                Global Services
                 <ChevronDown
                   className="h-3.5 w-3.5 transition-transform group-hover:rotate-180"
                   aria-hidden
@@ -142,7 +142,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
             )}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center justify-end gap-3 lg:ml-0">
+          <div className="flex shrink-0 items-center justify-end gap-3 lg:justify-self-end">
             <a
               href={trackHref}
               className="hidden items-center gap-2 border border-foreground/20 px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary xl:inline-flex"
@@ -193,7 +193,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
               {index === 1 && (
                 <div className="border-b border-border bg-secondary/60">
                   <p className="px-5 pb-1 pt-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Services
+                    Global Services
                   </p>
                   {SERVICES_LINKS.map((service) => (
                     <Link
