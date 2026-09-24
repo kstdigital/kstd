@@ -94,7 +94,42 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
             aria-label="Main"
             className="hidden min-w-0 flex-1 items-center justify-end gap-4 lg:flex xl:gap-7"
           >
-            {NAV_LINKS.map((item) =>
+            {NAV_LINKS.slice(0, 2).map((item) =>
+              isRouteLink(item.href) ? (
+                <Link key={item.label} to={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.label} href={item.href} className={linkClass}>
+                  {item.label}
+                </a>
+              ),
+            )}
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="menu"
+                className={linkClass + " flex items-center gap-1.5 uppercase"}
+              >
+                Services
+                <ChevronDown
+                  className="h-3.5 w-3.5 transition-transform group-hover:rotate-180"
+                  aria-hidden
+                />
+              </button>
+              <div className="invisible absolute right-0 top-full z-50 w-56 translate-y-2 border border-border bg-background opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                {SERVICES_LINKS.map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    className="block border-b border-border px-5 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-foreground/75 transition-colors last:border-b-0 hover:bg-secondary hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            {NAV_LINKS.slice(2).map((item) =>
               isRouteLink(item.href) ? (
                 <Link key={item.label} to={item.href} className={linkClass}>
                   {item.label}
