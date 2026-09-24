@@ -1158,6 +1158,91 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_chat_messages: {
+        Row: {
+          author_name: string | null
+          chat_id: string
+          content: string
+          created_at: string
+          id: string
+          role: string
+        }
+        Insert: {
+          author_name?: string | null
+          chat_id: string
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+        }
+        Update: {
+          author_name?: string | null
+          chat_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visitor_chat_messages_chat_id_fkey"
+            columns: ["chat_id"]
+            isOneToOne: false
+            referencedRelation: "visitor_chats"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      visitor_chats: {
+        Row: {
+          assigned_staff_id: string | null
+          assigned_staff_name: string | null
+          created_at: string
+          email: string
+          id: string
+          last_message_at: string
+          name: string | null
+          service_request_id: string | null
+          status: string
+          updated_at: string
+          visitor_token: string
+        }
+        Insert: {
+          assigned_staff_id?: string | null
+          assigned_staff_name?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          last_message_at?: string
+          name?: string | null
+          service_request_id?: string | null
+          status?: string
+          updated_at?: string
+          visitor_token: string
+        }
+        Update: {
+          assigned_staff_id?: string | null
+          assigned_staff_name?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          last_message_at?: string
+          name?: string | null
+          service_request_id?: string | null
+          status?: string
+          updated_at?: string
+          visitor_token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visitor_chats_service_request_id_fkey"
+            columns: ["service_request_id"]
+            isOneToOne: false
+            referencedRelation: "service_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       customer_account_summary: {
