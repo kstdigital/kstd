@@ -142,7 +142,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
             )}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center justify-end gap-3 lg:ml-0">
+          <div className="flex shrink-0 items-center justify-end gap-3 lg:justify-self-end">
             <a
               href={trackHref}
               className="hidden items-center gap-2 border border-foreground/20 px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary xl:inline-flex"
