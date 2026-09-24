@@ -12,6 +12,7 @@ import {
   Rocket,
   Upload,
   KeyRound,
+  MessagesSquare,
 } from "lucide-react";
 import type { AppRole } from "@/hooks/use-session";
 
@@ -20,6 +21,7 @@ export type NavItem = {
     | "/dashboard"
     | "/live"
     | "/inbox"
+    | "/live-chats"
     | "/shipments"
     | "/customers"
     | "/invoices"
@@ -50,6 +52,13 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Bookings & requests",
     icon: Activity,
     roles: "all",
+  },
+  {
+    to: "/live-chats",
+    label: "Live chats",
+    hint: "Chat with visitors",
+    icon: MessagesSquare,
+    roles: ["customer_service", "operations"],
   },
   {
     to: "/inbox",

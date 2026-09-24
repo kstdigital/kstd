@@ -43,10 +43,25 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { messages } = (await request.json()) as ChatRequestBody;
+        const body = (await request.json()) as ChatRequestBody & { chatId?: unknown; token?: unknown };
+        const { messages } = body;
         if (!Array.isArray(messages)) {
           return new Response("Messages are required", { status: 400 });
         }
+
+        const chatStore = await import("@/lib/visitor-chat.server");
+        const chat = await chatStore.loadVisitorChat(body.chatId, body.token);
+        if (!chat) return new Response("Please enter your email to start the chat.", { status: 401 });
+        const lastUser = [...(messages as UIMessage[])].reverse().find((m) => m.role === "user");
+        const lastText = (lastUser?.parts ?? [])
+          .map((p) => (p.type === "text" ? p.text : ""))
+          .join("");
+        await chatStore.saveVisitorChatMessage(chat.id, "visitor", lastText);
+        if (chat.status === "staff") {
+          // A team member is handling this chat — King Assist stays quiet.
+          return new Response(null, { status: 204 });
+        }
+
 
         const { loadChatbotAiConfig, resolveBaseUrl } = await import("@/lib/chatbot-ai.server");
         const config = await loadChatbotAiConfig();
@@ -117,9 +132,9 @@ export const Route = createFileRoute("/api/chat")({
               }),
               execute: async ({ reason, summary, team, customerName, contactDetail }) => {
                 const contact = (contactDetail ?? "").trim();
-                const email = /.+@.+\..+/.test(contact) ? contact.slice(0, 255) : "";
+                const email = /.+@.+\..+/.test(contact) ? contact.slice(0, 255) : chat.email;
                 const phone = !email && contact ? contact.slice(0, 40) : "";
-                const name = (customerName ?? "").trim().slice(0, 120);
+                const name = (customerName ?? chat.name ?? "").trim().slice(0, 120);
 
                 const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
                 const { data: inserted, error } = await supabaseAdmin
@@ -139,6 +154,7 @@ export const Route = createFileRoute("/api/chat")({
                   .select("id, request_number")
                   .maybeSingle();
                 if (error) console.error("Chat escalation insert failed", error);
+                await chatStore.markChatWaiting(chat.id, inserted?.id ?? null);
 
                 if (inserted) {
                   const { sendZeptoMail } = await import("@/lib/zeptomail.server");
@@ -186,6 +202,17 @@ export const Route = createFileRoute("/api/chat")({
 
         const response = result.toUIMessageStreamResponse({
           originalMessages: messages as UIMessage[],
+          onFinish: async ({ responseMessage }) => {
+            const text = responseMessage.parts
+              .map((p) => (p.type === "text" ? p.text : ""))
+              .join("\n");
+            const handed = responseMessage.parts.some((p) => p.type === "tool-escalateToHuman");
+            await chatStore.saveVisitorChatMessage(
+              chat.id,
+              "assistant",
+              text || (handed ? "(Passed the conversation to the team.)" : ""),
+            );
+          },
           headers: getLovableAiGatewayResponseHeaders(undefined, {
             ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
           }),
