@@ -427,6 +427,25 @@ export function SupportChat() {
                       );
                     }
 
+                    if (part.type === "tool-showQuoteForm" && part.state === "output-available") {
+                      return (
+                        <div
+                          key={`${message.id}-${index}`}
+                          className="space-y-2 rounded-md border border-primary/20 border-l-4 border-l-brand-yellow bg-card p-3 text-xs shadow-sm"
+                        >
+                          <p className="font-bold uppercase tracking-wide text-primary">
+                            Request a quotation
+                          </p>
+                          <p className="text-muted-foreground">
+                            Fill in our quote form so the team has every detail it needs.
+                          </p>
+                          <Button asChild size="sm" className="w-full">
+                            <a href="/request">Open the Get a quote form</a>
+                          </Button>
+                        </div>
+                      );
+                    }
+
                     if (part.type === "tool-escalateToHuman" && part.state === "output-available") {
                       const out = part.output as {
                         requestId?: string | null;

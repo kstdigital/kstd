@@ -89,6 +89,14 @@ export const Route = createFileRoute("/api/chat")({
               }),
               execute: async ({ reference }) => lookupShipment(reference.trim()),
             }),
+            showQuoteForm: tool({
+              description:
+                "Show the visitor a button that opens the official Get a quote form. Call this whenever the visitor asks for a quote, quotation, price, rate or cost.",
+              inputSchema: z.object({
+                service: z.string().nullable().describe("The service they want a quote for, or null"),
+              }),
+              execute: async ({ service }) => ({ url: "/request", service: service ?? null }),
+            }),
             escalateToHuman: tool({
               description:
                 "Hand the conversation to the King Shipping team. Call this when the customer needs a human, or the matter involves money, claims, damage, compliance or an urgent live shipment problem. This creates a support request the team sees in the workspace.",
