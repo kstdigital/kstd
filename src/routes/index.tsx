@@ -68,7 +68,7 @@ function Hero() {
     <section className="relative overflow-hidden bg-foreground text-background">
       <img
         src={heroImage}
-        alt="Aerial view of a container terminal with a vessel berthed alongside"
+        alt="Tanker vessel underway at sea beneath a dramatic sky"
         className="absolute inset-0 h-full w-full object-cover opacity-55"
         width={1600}
         height={900}
