@@ -60,9 +60,11 @@ function AiSettingsPage() {
 
   useEffect(() => {
     if (!data) return;
-    setProvider(data.provider === "builtin" ? "openai" : data.provider);
-    setModel(data.provider === "builtin" ? "gpt-4.1-mini" : data.model);
-    setBaseUrl(data.baseUrl ?? "");
+    // Always present the form ready for an OpenAI key: provider OpenAI,
+    // model gpt-4.1-mini — the admin only needs to paste the API key.
+    setProvider("openai");
+    setModel("gpt-4.1-mini");
+    setBaseUrl("");
   }, [data]);
 
   const saveMut = useMutation({
