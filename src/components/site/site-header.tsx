@@ -171,27 +171,44 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
 
       {menuOpen && (
         <nav aria-label="Mobile" className="border-b border-border bg-background lg:hidden">
-          {NAV_LINKS.map((item) =>
-            isRouteLink(item.href) ? (
-              <Link
-                key={item.label}
-                to={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
-              >
-                {item.label}
-              </a>
-            ),
-          )}
+          {NAV_LINKS.map((item, index) => (
+            <div key={item.label}>
+              {isRouteLink(item.href) ? (
+                <Link
+                  to={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block border-b border-border px-5 py-4 text-sm font-semibold uppercase tracking-[0.1em] hover:bg-secondary"
+                >
+                  {item.label}
+                </a>
+              )}
+              {index === 1 && (
+                <div className="border-b border-border bg-secondary/60">
+                  <p className="px-5 pb-1 pt-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Services
+                  </p>
+                  {SERVICES_LINKS.map((service) => (
+                    <Link
+                      key={service.label}
+                      to={service.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-8 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-foreground/80 hover:bg-secondary hover:text-primary"
+                    >
+                      {service.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
           <a
             href={trackHref}
             onClick={() => setMenuOpen(false)}
