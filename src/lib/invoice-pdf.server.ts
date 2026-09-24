@@ -1,3 +1,4 @@
+import { KING_LOGO_PNG_BASE64 } from "./brand-logo.server";
 // Invoice / receipt PDF builder. Server-only.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
@@ -66,9 +67,13 @@ export async function buildInvoicePdf(data: InvoiceDocumentData): Promise<Uint8A
 
   // header band
   page.drawRectangle({ x: 0, y: height - 96, width, height: 96, color: NAVY });
-  text(COMPANY.name, left, height - 46, { size: 14, font: bold, color: rgb(1, 1, 1) });
+  const logo = await pdf.embedPng(Uint8Array.from(atob(KING_LOGO_PNG_BASE64), (c) => c.charCodeAt(0)));
+  page.drawCircle({ x: left + 30, y: height - 48, size: 32, color: rgb(1, 1, 1) });
+  page.drawImage(logo, { x: left + 4, y: height - 74, width: 52, height: 52 });
+  const tx = left + 76;
+  text(COMPANY.name, tx, height - 46, { size: 14, font: bold, color: rgb(1, 1, 1) });
   COMPANY.lines.forEach((line, i) => {
-    text(line, left, height - 64 - i * 12, { size: 8.5, color: rgb(0.82, 0.86, 0.94) });
+    text(line, tx, height - 64 - i * 12, { size: 8.5, color: rgb(0.82, 0.86, 0.94) });
   });
   text(data.kind === "receipt" ? "RECEIPT" : "INVOICE", right, height - 46, {
     size: 20,
