@@ -153,15 +153,27 @@ function AiSettingsPage() {
           <div className="space-y-1.5">
             <Label>Provider</Label>
             <Select
-              value={provider}
+              value={
+                provider === "custom" && baseUrl.replace(/\/+$/, "") === "https://api.xkiro.com/v1"
+                  ? "xkiro"
+                  : provider
+              }
               onValueChange={(v) => {
+                if (v === "xkiro") {
+                  setProvider("custom");
+                  setBaseUrl("https://api.xkiro.com/v1");
+                  setModel("qwen/qwen3.8-omni-flash:free");
+                  return;
+                }
                 setProvider(v as Provider);
                 if (v === "openai") setModel("gpt-4.1-mini");
+                if (v === "custom" && baseUrl === "https://api.xkiro.com/v1") setBaseUrl("");
               }}
             >
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="openai">OpenAI</SelectItem>
+                <SelectItem value="xkiro">xKiro (Qwen free)</SelectItem>
                 <SelectItem value="custom">Other OpenAI-compatible (OpenRouter, Groq, DeepSeek…)</SelectItem>
               </SelectContent>
             </Select>
