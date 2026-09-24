@@ -138,27 +138,31 @@ function TrackPage() {
 
         {/* Book a shipment */}
         <section id="book" className="border-t border-border bg-secondary/30">
-          <div className={`${shell} grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16`}>
-            <div className="lg:col-span-5">
+          <div className={`${shell} grid gap-8 py-16 md:py-20 lg:grid-cols-12 lg:items-end lg:gap-16`}>
+            <div className="lg:col-span-7">
               <p className={eyebrow}>Book a shipment</p>
               <h2 className="mt-6 font-display text-[1.75rem] uppercase leading-[1.08] sm:text-4xl">
                 Submit a shipment, track it the same minute
               </h2>
-              <p className="mt-8 max-w-xl text-[0.98rem] leading-relaxed text-muted-foreground">
+              <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-muted-foreground">
                 Tell us where the cargo moves from and to, what it is and when you want it to sail.
                 You receive a tracking reference immediately — and a confirmation email — while our
                 operations desk confirms the details.
               </p>
+            </div>
+            <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+              <Link
+                to="/book-shipment"
+                className="inline-flex items-center gap-3 bg-primary px-7 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Book a shipment <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
               <Link
                 to="/book"
-                className="mt-8 inline-flex items-center gap-3 border border-foreground/25 px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-primary hover:text-primary"
+                className="inline-flex items-center gap-3 border border-foreground/25 px-6 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-primary hover:text-primary"
               >
-                Booking a vessel? Maritime booking form{" "}
-                <ArrowRight className="h-4 w-4" aria-hidden />
+                Booking a vessel? Maritime booking form <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            </div>
-            <div className="lg:col-span-7">
-              <BookingForm />
             </div>
           </div>
         </section>
