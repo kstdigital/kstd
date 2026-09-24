@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
-import heroImage from "@/assets/site/m-stevedores-bright.jpg";
+import heroImage from "@/assets/site/hero-tanker.webp";
 import aboutImage from "@/assets/site/l-freight.jpg";
 import aboutImageWide from "@/assets/site/about4.jpg";
 import process1 from "@/assets/site/process-1.jpg";
