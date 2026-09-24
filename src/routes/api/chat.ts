@@ -7,7 +7,15 @@ import {
 import { CONTACT, SUPPORT_SYSTEM_PROMPT } from "@/lib/kst-knowledge";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createFileRoute } from "@tanstack/react-router";
-import { convertToModelMessages, streamText, stepCountIs, tool, type UIMessage } from "ai";
+import {
+  convertToModelMessages,
+  simulateStreamingMiddleware,
+  streamText,
+  stepCountIs,
+  tool,
+  wrapLanguageModel,
+  type UIMessage,
+} from "ai";
 import { z } from "zod";
 
 type ChatRequestBody = { messages?: unknown };
@@ -52,7 +60,14 @@ export const Route = createFileRoute("/api/chat")({
         const initialRunId = getLovableAiGatewayRunId(request);
         const runIdFetch = createLovableAiGatewayRunIdFetch(initialRunId);
         const model = useOwnKey
-          ? createOpenAI({ baseURL: resolveBaseUrl(config), apiKey: config.apiKey! }).chat(config.model)
+          ? config.provider === "custom"
+            ? // Some OpenAI-compatible providers (e.g. xKiro) hang on streamed replies;
+              // fetch the full answer and stream it to the chat window ourselves.
+              wrapLanguageModel({
+                model: createOpenAI({ baseURL: resolveBaseUrl(config), apiKey: config.apiKey! }).chat(config.model),
+                middleware: simulateStreamingMiddleware(),
+              })
+            : createOpenAI({ baseURL: resolveBaseUrl(config), apiKey: config.apiKey! }).chat(config.model)
           : createOpenAI({
               baseURL: "https://ai.gateway.lovable.dev/v1",
               apiKey: key!,
@@ -161,15 +176,15 @@ export const Route = createFileRoute("/api/chat")({
           },
         });
 
-        return withLovableAiGatewayRunIdHeader(
-          result.toUIMessageStreamResponse({
-            originalMessages: messages as UIMessage[],
-            headers: getLovableAiGatewayResponseHeaders(undefined, {
-              ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
-            }),
+        const response = result.toUIMessageStreamResponse({
+          originalMessages: messages as UIMessage[],
+          headers: getLovableAiGatewayResponseHeaders(undefined, {
+            ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
           }),
-          runIdFetch,
-        );
+        });
+        // Own-key providers never go through the Lovable gateway, so there is no run id to wait for.
+        if (useOwnKey) return response;
+        return withLovableAiGatewayRunIdHeader(response, runIdFetch);
       },
     },
   },
