@@ -140,7 +140,7 @@ function LiveChatsPage() {
           {chats.isLoading ? (
             <p className="text-sm text-muted-foreground">Loading…</p>
           ) : list.length === 0 ? (
-            <EmptyState title="No chats yet" description="Visitor conversations appear here instantly." />
+            <EmptyState message="No chats yet — visitor conversations appear here instantly." />
           ) : (
             <ul className="max-h-[65vh] space-y-1 overflow-y-auto">
               {list.map((c) => {
@@ -173,7 +173,7 @@ function LiveChatsPage() {
 
         <Panel title={current ? current.name || current.email : "Thread"}>
           {!current ? (
-            <EmptyState title="Pick a conversation" description="Select a chat on the left to read the full thread." />
+            <EmptyState message="Select a chat on the left to read the full thread." />
           ) : (
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
