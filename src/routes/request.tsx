@@ -219,25 +219,38 @@ function RequestPage() {
 
       <main className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-14">
         {step === 1 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((spec) => {
-              const Icon = ICONS[spec.id] ?? Ship;
+          <div className="space-y-10">
+            {SERVICE_GROUPS.map((group) => {
+              const groupServices = SERVICES.filter((s) => s.group === group);
+              if (!groupServices.length) return null;
               return (
-                <button
-                  key={spec.id}
-                  type="button"
-                  onClick={() => pick(spec)}
-                  className="group border border-foreground/12 bg-card p-5 text-left transition-colors hover:border-primary"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center bg-primary text-primary-foreground">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-4 font-display text-lg uppercase">{spec.title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{spec.blurb}</p>
-                  <span className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
-                    Select <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </button>
+                <div key={group}>
+                  <h2 className="border-b border-foreground/15 pb-2 font-display text-sm uppercase tracking-[0.18em] text-foreground/60">
+                    {group === "General" ? "Other" : group} services
+                  </h2>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {groupServices.map((spec) => {
+                      const Icon = ICONS[spec.id] ?? Ship;
+                      return (
+                        <button
+                          key={spec.id}
+                          type="button"
+                          onClick={() => pick(spec)}
+                          className="group border border-foreground/12 bg-card p-5 text-left transition-colors hover:border-primary"
+                        >
+                          <span className="flex h-11 w-11 items-center justify-center bg-primary text-primary-foreground">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <h3 className="mt-4 font-display text-lg uppercase">{spec.title}</h3>
+                          <p className="mt-2 text-sm text-muted-foreground">{spec.blurb}</p>
+                          <span className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                            Select <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>
