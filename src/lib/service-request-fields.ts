@@ -13,36 +13,19 @@ export type FieldSpec = {
 export type ServiceSpec = {
   id: string;
   title: string;
+  group: "Maritime" | "Logistics" | "Oil & Gas" | "Construction" | "General";
   blurb: string;
   fields: FieldSpec[];
 };
 
+export const SERVICE_GROUPS = ["Maritime", "Logistics", "Oil & Gas", "Construction", "General"] as const;
+
 export const SERVICES: ServiceSpec[] = [
-  {
-    id: "freight_forwarding",
-    title: "Freight Forwarding",
-    blurb: "Move cargo door to door by sea, air or road with full documentation.",
-    fields: [
-      {
-        name: "mode",
-        label: "Shipping mode",
-        type: "select",
-        required: true,
-        options: ["Sea freight (FCL)", "Sea freight (LCL)", "Air freight", "Road freight", "Multimodal"],
-      },
-      { name: "origin", label: "Pick-up / origin", type: "text", required: true, placeholder: "Shanghai, China" },
-      { name: "destination", label: "Delivery / destination", type: "text", required: true, placeholder: "Apapa, Lagos" },
-      { name: "cargo_description", label: "Cargo description", type: "textarea", required: true, placeholder: "What are we moving?" },
-      { name: "weight", label: "Gross weight", type: "text", placeholder: "18,500 kg" },
-      { name: "volume", label: "Volume", type: "text", placeholder: "34 CBM" },
-      { name: "incoterms", label: "Incoterms", type: "select", options: ["EXW", "FOB", "CFR", "CIF", "DAP", "DDP", "Not sure"] },
-      { name: "ready_date", label: "Cargo ready date", type: "date" },
-      { name: "special_requirements", label: "Special requirements", type: "textarea", placeholder: "Reefer, hazardous, oversized, insurance…" },
-    ],
-  },
+  // ============ MARITIME ============
   {
     id: "ship_agency",
     title: "Ship Agency",
+    group: "Maritime",
     blurb: "Port agency, husbandry and clearance for vessels calling Nigerian ports.",
     fields: [
       { name: "vessel_name", label: "Vessel name", type: "text", required: true, placeholder: "MV Meridian Star" },
@@ -77,8 +60,91 @@ export const SERVICES: ServiceSpec[] = [
     ],
   },
   {
+    id: "ship_chandelling",
+    title: "Ship Chandelling",
+    group: "Maritime",
+    blurb: "Provisions, deck and engine stores, spares and safety equipment delivered to your vessel.",
+    fields: [
+      { name: "vessel_name", label: "Vessel name", type: "text", required: true, placeholder: "MV Meridian Star" },
+      { name: "port", label: "Port / anchorage", type: "text", required: true, placeholder: "Lagos (Apapa)" },
+      { name: "eta", label: "ETA", type: "date", required: true },
+      {
+        name: "provisions",
+        label: "What do you need on board?",
+        type: "checkboxes",
+        required: true,
+        options: [
+          "Provisions & fresh food",
+          "Deck & engine stores",
+          "Spare parts",
+          "Safety equipment",
+          "Bonds, cigarettes & stores",
+          "Other",
+        ],
+      },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
+    id: "underwater_services",
+    title: "Underwater Services",
+    group: "Maritime",
+    blurb: "Hull cleaning, propeller polishing, inspections and underwater repairs by certified divers.",
+    fields: [
+      { name: "vessel_name", label: "Vessel name", type: "text", required: true, placeholder: "MV Meridian Star" },
+      { name: "location", label: "Location", type: "text", required: true, placeholder: "Lagos anchorage / Onne" },
+      {
+        name: "service_type",
+        label: "Service required",
+        type: "select",
+        required: true,
+        options: [
+          "Hull cleaning",
+          "Propeller polishing",
+          "Underwater inspection / survey",
+          "Anode replacement",
+          "Underwater repair",
+          "Salvage support",
+        ],
+      },
+      { name: "preferred_date", label: "Preferred date", type: "date" },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
+    id: "ship_management",
+    title: "Ship Management",
+    group: "Maritime",
+    blurb: "Full technical and crew management, ISM/ISPS compliance and procurement for owners.",
+    fields: [
+      { name: "vessel_name", label: "Vessel name", type: "text", required: true, placeholder: "MV Meridian Star" },
+      {
+        name: "vessel_type",
+        label: "Vessel type",
+        type: "select",
+        required: true,
+        options: ["Container", "Bulk carrier", "Tanker", "General cargo", "Tug / pilot boat", "Offshore support", "Other"],
+      },
+      {
+        name: "services",
+        label: "Management scope",
+        type: "checkboxes",
+        required: true,
+        options: [
+          "Technical management",
+          "Crew management",
+          "ISM / ISPS compliance",
+          "Procurement",
+          "Insurance & documentation",
+        ],
+      },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
     id: "cargo_handling",
     title: "Cargo Handling",
+    group: "Maritime",
     blurb: "Stevedoring, terminal handling and container operations.",
     fields: [
       { name: "cargo_type", label: "Cargo type", type: "text", required: true, placeholder: "Bagged rice, project cargo, steel coils…" },
@@ -97,9 +163,35 @@ export const SERVICES: ServiceSpec[] = [
       { name: "notes", label: "Additional information", type: "textarea" },
     ],
   },
+
+  // ============ LOGISTICS ============
+  {
+    id: "freight_forwarding",
+    title: "Freight Forwarding",
+    group: "Logistics",
+    blurb: "Move cargo door to door by sea, air or road with full documentation.",
+    fields: [
+      {
+        name: "mode",
+        label: "Shipping mode",
+        type: "select",
+        required: true,
+        options: ["Sea freight (FCL)", "Sea freight (LCL)", "Air freight", "Road freight", "Multimodal"],
+      },
+      { name: "origin", label: "Pick-up / origin", type: "text", required: true, placeholder: "Shanghai, China" },
+      { name: "destination", label: "Delivery / destination", type: "text", required: true, placeholder: "Apapa, Lagos" },
+      { name: "cargo_description", label: "Cargo description", type: "textarea", required: true, placeholder: "What are we moving?" },
+      { name: "weight", label: "Gross weight", type: "text", placeholder: "18,500 kg" },
+      { name: "volume", label: "Volume", type: "text", placeholder: "34 CBM" },
+      { name: "incoterms", label: "Incoterms", type: "select", options: ["EXW", "FOB", "CFR", "CIF", "DAP", "DDP", "Not sure"] },
+      { name: "ready_date", label: "Cargo ready date", type: "date" },
+      { name: "special_requirements", label: "Special requirements", type: "textarea", placeholder: "Reefer, hazardous, oversized, insurance…" },
+    ],
+  },
   {
     id: "customs_clearance",
     title: "Customs Clearance",
+    group: "Logistics",
     blurb: "Import and export documentation, duties and release.",
     fields: [
       { name: "direction", label: "Import or export", type: "select", required: true, options: ["Import", "Export"] },
@@ -117,8 +209,35 @@ export const SERVICES: ServiceSpec[] = [
     ],
   },
   {
+    id: "haulage",
+    title: "Haulage & Inland Transport",
+    group: "Logistics",
+    blurb: "Container and bulk haulage from the ports to any destination in Nigeria.",
+    fields: [
+      { name: "cargo_description", label: "What are we moving?", type: "textarea", required: true, placeholder: "2 x 40ft containers of spare parts" },
+      { name: "origin", label: "Pick-up point", type: "text", required: true, placeholder: "Apapa port, Lagos" },
+      { name: "destination", label: "Delivery point", type: "text", required: true, placeholder: "Ibadan, Oyo State" },
+      {
+        name: "vehicle_type",
+        label: "Vehicle type",
+        type: "select",
+        options: [
+          "20ft / 40ft container haulage",
+          "Flatbed",
+          "Tipper",
+          "Low-bed",
+          "Tanker truck",
+          "Not sure",
+        ],
+      },
+      { name: "ready_date", label: "Pick-up date", type: "date" },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
     id: "warehousing",
     title: "Warehousing & Distribution",
+    group: "Logistics",
     blurb: "Storage, inventory handling and onward delivery.",
     fields: [
       { name: "location", label: "Preferred location", type: "text", required: true, placeholder: "Lagos" },
@@ -130,9 +249,139 @@ export const SERVICES: ServiceSpec[] = [
       { name: "notes", label: "Additional information", type: "textarea" },
     ],
   },
+
+  // ============ OIL & GAS ============
+  {
+    id: "bunker_supply",
+    title: "Bunker & Fresh Water Supply",
+    group: "Oil & Gas",
+    blurb: "Marine fuel, lubricants and fresh water delivered to vessels at berth or anchorage.",
+    fields: [
+      { name: "vessel_name", label: "Vessel name", type: "text", required: true, placeholder: "MV Meridian Star" },
+      { name: "port", label: "Port / anchorage", type: "text", required: true, placeholder: "Lagos (Apapa)" },
+      {
+        name: "products",
+        label: "Products required",
+        type: "checkboxes",
+        required: true,
+        options: ["Marine fuel (IFO/MGO)", "Lubricants", "Fresh water", "Other"],
+      },
+      { name: "quantity", label: "Quantity", type: "text", required: true, placeholder: "300 MT MGO / 50 m³ water" },
+      { name: "eta", label: "ETA", type: "date", required: true },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
+    id: "marine_waste",
+    title: "Marine Waste Removal",
+    group: "Oil & Gas",
+    blurb: "Licensed collection and disposal of sludge, slop, bilge water and garbage.",
+    fields: [
+      { name: "vessel_name", label: "Vessel name", type: "text", required: true, placeholder: "MV Meridian Star" },
+      { name: "port", label: "Port / anchorage", type: "text", required: true, placeholder: "Lagos (Apapa)" },
+      {
+        name: "waste_type",
+        label: "Waste type",
+        type: "checkboxes",
+        required: true,
+        options: ["Sludge & slop", "Bilge water", "Garbage", "Oily rags & filters", "Other"],
+      },
+      { name: "volume", label: "Estimated volume", type: "text", placeholder: "40 m³" },
+      { name: "preferred_date", label: "Preferred date", type: "date" },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
+    id: "offshore_logistics",
+    title: "Offshore Logistics Support",
+    group: "Oil & Gas",
+    blurb: "Crew and equipment transfers, supply-base support and marine support vessels.",
+    fields: [
+      { name: "location", label: "Field / rig location", type: "text", required: true, placeholder: "Offshore Escravos" },
+      {
+        name: "scope",
+        label: "Scope of support",
+        type: "checkboxes",
+        required: true,
+        options: [
+          "Crew & provision transfer",
+          "Equipment & spares movement",
+          "Marine support vessels",
+          "Supply base support",
+          "Other",
+        ],
+      },
+      { name: "start_date", label: "Start date", type: "date" },
+      { name: "details", label: "Describe the operation", type: "textarea", required: true },
+    ],
+  },
+
+  // ============ CONSTRUCTION ============
+  {
+    id: "con_civil",
+    title: "Civil Construction",
+    group: "Construction",
+    blurb: "Road and bridge construction, culverts and drainage — built with precision and safety.",
+    fields: [
+      {
+        name: "project_type",
+        label: "Project type",
+        type: "select",
+        required: true,
+        options: ["Road construction", "Bridge construction", "Culverts & drainage", "Other civil works"],
+      },
+      { name: "location", label: "Project location", type: "text", required: true, placeholder: "Lagos–Ibadan expressway" },
+      { name: "scope", label: "Describe the works", type: "textarea", required: true, placeholder: "Scope, length, current stage…" },
+      { name: "timeline", label: "Expected timeline", type: "text", placeholder: "8 months" },
+      { name: "budget", label: "Budget range (optional)", type: "text", placeholder: "₦500m – ₦800m" },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
+    id: "con_building",
+    title: "Building Construction",
+    group: "Construction",
+    blurb: "Schools, hospitals, offices and housing — delivered on time and to standard.",
+    fields: [
+      {
+        name: "building_type",
+        label: "Building type",
+        type: "select",
+        required: true,
+        options: ["School", "Hospital", "Office building", "Housing estate", "Industrial facility", "Other"],
+      },
+      { name: "location", label: "Project location", type: "text", required: true, placeholder: "Lekki, Lagos" },
+      { name: "scope", label: "Describe the project", type: "textarea", required: true, placeholder: "Floors, size, current stage…" },
+      { name: "timeline", label: "Expected timeline", type: "text", placeholder: "14 months" },
+      { name: "budget", label: "Budget range (optional)", type: "text", placeholder: "₦1bn – ₦2bn" },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+  {
+    id: "con_real_estate",
+    title: "Real Estate Development",
+    group: "Construction",
+    blurb: "Land acquisition, property development and management partnerships.",
+    fields: [
+      { name: "project", label: "What are you planning?", type: "text", required: true, placeholder: "20-unit housing scheme" },
+      { name: "location", label: "Location", type: "text", required: true, placeholder: "Ibeju-Lekki, Lagos" },
+      {
+        name: "interest",
+        label: "Your interest",
+        type: "select",
+        required: true,
+        options: ["Buy land", "Develop property", "Joint venture", "Property management"],
+      },
+      { name: "budget", label: "Budget range (optional)", type: "text", placeholder: "₦250m – ₦400m" },
+      { name: "notes", label: "Additional information", type: "textarea" },
+    ],
+  },
+
+  // ============ GENERAL ============
   {
     id: "general",
     title: "General Enquiry",
+    group: "General",
     blurb: "Anything else — pricing, partnerships or advice.",
     fields: [
       { name: "subject", label: "What is this about?", type: "text", required: true },
