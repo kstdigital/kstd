@@ -132,9 +132,9 @@ export const Route = createFileRoute("/api/chat")({
               }),
               execute: async ({ reason, summary, team, customerName, contactDetail }) => {
                 const contact = (contactDetail ?? "").trim();
-                const email = /.+@.+\..+/.test(contact) ? contact.slice(0, 255) : "";
+                const email = /.+@.+\..+/.test(contact) ? contact.slice(0, 255) : chat.email;
                 const phone = !email && contact ? contact.slice(0, 40) : "";
-                const name = (customerName ?? "").trim().slice(0, 120);
+                const name = (customerName ?? chat.name ?? "").trim().slice(0, 120);
 
                 const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
                 const { data: inserted, error } = await supabaseAdmin
@@ -154,6 +154,7 @@ export const Route = createFileRoute("/api/chat")({
                   .select("id, request_number")
                   .maybeSingle();
                 if (error) console.error("Chat escalation insert failed", error);
+                await chatStore.markChatWaiting(chat.id, inserted?.id ?? null);
 
                 if (inserted) {
                   const { sendZeptoMail } = await import("@/lib/zeptomail.server");
@@ -201,6 +202,17 @@ export const Route = createFileRoute("/api/chat")({
 
         const response = result.toUIMessageStreamResponse({
           originalMessages: messages as UIMessage[],
+          onFinish: async ({ responseMessage }) => {
+            const text = responseMessage.parts
+              .map((p) => (p.type === "text" ? p.text : ""))
+              .join("\n");
+            const handed = responseMessage.parts.some((p) => p.type === "tool-escalateToHuman");
+            await chatStore.saveVisitorChatMessage(
+              chat.id,
+              "assistant",
+              text || (handed ? "(Passed the conversation to the team.)" : ""),
+            );
+          },
           headers: getLovableAiGatewayResponseHeaders(undefined, {
             ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
           }),
