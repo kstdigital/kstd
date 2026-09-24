@@ -78,12 +78,8 @@ function Hero() {
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-primary-foreground/70">
           King Shipping Trading · Since 2007
         </p>
-        <h1 className="mt-7 max-w-4xl font-display text-[2.6rem] uppercase leading-[0.96] sm:text-6xl md:text-[4.6rem] lg:text-[5.4rem]">
-          Global reach.
-          <br />
-          Local expertise.
-          <br />
-          <span className="text-primary-foreground/60">Industry strength.</span>
+        <h1 className="mt-7 max-w-5xl font-display text-[2.6rem] uppercase leading-[0.96] sm:text-6xl md:text-[4.6rem] lg:text-[5.4rem]">
+          Global reach. Local&nbsp;expertise. Industry&nbsp;strength.
         </h1>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
