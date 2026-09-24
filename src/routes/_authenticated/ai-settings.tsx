@@ -41,8 +41,7 @@ export const Route = createFileRoute("/_authenticated/ai-settings")({
 
 function AiSettingsPage() {
   const { user } = useSession();
-  const { has, loading } = useRoles(user?.id) as ReturnType<typeof useRoles> & { loading?: boolean };
-  const isAdmin = has("super_admin");
+  const { isSuperAdmin: isAdmin, isLoading: loading } = useRoles(user?.id);
   const qc = useQueryClient();
   const fetchSettings = useServerFn(getChatbotAiSettings);
   const save = useServerFn(saveChatbotAiSettings);
@@ -77,7 +76,10 @@ function AiSettingsPage() {
         },
       }),
     onSuccess: (res) => {
-      if (!res.ok) return toast.error(res.error);
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Key tested and saved — the chatbot now uses it.");
       setApiKey("");
       qc.invalidateQueries({ queryKey: ["chatbot-ai-settings"] });
@@ -88,7 +90,10 @@ function AiSettingsPage() {
   const removeMut = useMutation({
     mutationFn: () => remove(),
     onSuccess: (res) => {
-      if (!res.ok) return toast.error(res.error);
+      if (!res.ok) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Key removed — the chatbot is back on the built-in AI.");
       qc.invalidateQueries({ queryKey: ["chatbot-ai-settings"] });
     },

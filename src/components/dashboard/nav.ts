@@ -11,6 +11,7 @@ import {
   UserCog,
   Rocket,
   Upload,
+  KeyRound,
 } from "lucide-react";
 import type { AppRole } from "@/hooks/use-session";
 
@@ -27,7 +28,8 @@ export type NavItem = {
     | "/onboarding"
     | "/marketing"
     | "/staff"
-    | "/import";
+    | "/import"
+    | "/ai-settings";
   label: string;
   hint: string;
   icon: typeof Ship;
@@ -117,6 +119,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Staff",
     hint: "Accounts & roles",
     icon: UserCog,
+    roles: [],
+  },
+  {
+    to: "/ai-settings",
+    label: "Chatbot AI key",
+    hint: "King Assist provider",
+    icon: KeyRound,
     roles: [],
   },
 ];
