@@ -193,7 +193,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
               {index === 1 && (
                 <div className="border-b border-border bg-secondary/60">
                   <p className="px-5 pb-1 pt-3 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Services
+                    Global Services
                   </p>
                   {SERVICES_LINKS.map((service) => (
                     <Link
