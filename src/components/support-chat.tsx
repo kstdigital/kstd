@@ -31,6 +31,11 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { CONTACT } from "@/lib/kst-knowledge";
 import { submitChatHandoverDetails } from "@/lib/chat-handover.functions";
+import {
+  pollVisitorChat,
+  sendVisitorMessage,
+  startVisitorChat,
+} from "@/lib/visitor-chat.functions";
 import { cn } from "@/lib/utils";
 
 type HandoverState = "idle" | "sending" | "done" | "error";
@@ -152,6 +157,60 @@ function HandoverDetailsForm({
 }
 
 const STORAGE_KEY = "kstms-support-chat";
+const SESSION_KEY = "kstms-chat-session";
+
+type ChatSession = { chatId: string; token: string; email: string; name?: string };
+type ServerMeta = { kind: "staff" | "system"; author?: string | null };
+
+function EmailGate({ onStart }: { onStart: (s: ChatSession) => void }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const field =
+    "w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-primary";
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setErr("");
+    try {
+      const res = await startVisitorChat({
+        data: { email: email.trim(), ...(name.trim() ? { name: name.trim() } : {}) },
+      });
+      if (res.ok) onStart({ chatId: res.chatId, token: res.token, email: email.trim(), name: name.trim() });
+      else setErr(res.message);
+    } catch {
+      setErr("Please enter a valid email address.");
+    }
+    setBusy(false);
+  };
+  return (
+    <form onSubmit={submit} className="space-y-4 px-5 py-6">
+      <div className="space-y-2">
+        <p className="text-xs font-bold uppercase text-primary">Before we start</p>
+        <h2 className="font-display text-[1.5rem] uppercase leading-[1.05] text-foreground">
+          Welcome to King Shipping Trading
+        </h2>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Please enter your email so our team can follow up with you if needed.
+        </p>
+      </div>
+      <div className="space-y-1.5">
+        <label htmlFor="gate-name" className="text-xs text-muted-foreground">Name (optional)</label>
+        <input id="gate-name" className={field} value={name} onChange={(e) => setName(e.currentTarget.value)} autoComplete="name" />
+      </div>
+      <div className="space-y-1.5">
+        <label htmlFor="gate-email" className="text-xs text-muted-foreground">Email address</label>
+        <input id="gate-email" type="email" required className={field} value={email} onChange={(e) => setEmail(e.currentTarget.value)} autoComplete="email" />
+      </div>
+      {err && <p className="text-xs text-destructive">{err}</p>}
+      <Button type="submit" disabled={busy} className="h-10 w-full">
+        {busy ? "Starting…" : "Start chat"}
+      </Button>
+    </form>
+  );
+}
 
 const SUGGESTIONS = [
   {
@@ -230,7 +289,29 @@ export function SupportChat() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const stickApiRef = useRef<StickApi | null>(null);
 
-  const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
+  const [session, setSession] = useState<ChatSession | null>(null);
+  const [chatStatus, setChatStatus] = useState<string>("ai");
+  const sessionRef = useRef<ChatSession | null>(null);
+  sessionRef.current = session;
+  const afterRef = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(SESSION_KEY);
+      if (raw) setSession(JSON.parse(raw) as ChatSession);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const transport = useMemo(
+    () =>
+      new DefaultChatTransport({
+        api: "/api/chat",
+        body: () => ({ chatId: sessionRef.current?.chatId, token: sessionRef.current?.token }),
+      }),
+    [],
+  );
   const { messages, sendMessage, status, setMessages, error } = useChat({
     id: "kstms-support",
     messages: initialMessages,
@@ -292,11 +373,72 @@ export function SupportChat() {
 
   const busy = status === "submitted" || status === "streaming";
 
+  // Pick up team replies and join/leave notices while the chat is open.
+  useEffect(() => {
+    if (!open || !session) return;
+    let stop = false;
+    const tick = async () => {
+      try {
+        const res = await pollVisitorChat({
+          data: { chatId: session.chatId, token: session.token, after: afterRef.current },
+        });
+        if (stop) return;
+        if (!res.ok) {
+          window.localStorage.removeItem(SESSION_KEY);
+          setSession(null);
+          return;
+        }
+        setChatStatus(res.status);
+        if (res.messages.length) {
+          afterRef.current = res.messages[res.messages.length - 1]!.created_at;
+          setMessages((prev) => {
+            const seen = new Set(prev.map((m) => m.id));
+            const add: UIMessage[] = res.messages
+              .filter((m) => !seen.has(`srv-${m.id}`))
+              .map((m) => ({
+                id: `srv-${m.id}`,
+                role: "assistant",
+                metadata: { kind: m.role, author: m.author_name } as ServerMeta,
+                parts: [{ type: "text", text: m.content }],
+              }));
+            return add.length ? [...prev, ...add] : prev;
+          });
+        }
+      } catch {
+        // network hiccup — try again next tick
+      }
+    };
+    void tick();
+    const id = window.setInterval(tick, 3000);
+    return () => {
+      stop = true;
+      window.clearInterval(id);
+    };
+  }, [open, session, setMessages]);
+
+  const startSession = (s: ChatSession) => {
+    try {
+      window.localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    } catch {
+      // ignore
+    }
+    afterRef.current = new Date().toISOString();
+    setSession(s);
+  };
+
   const send = async (text: string) => {
     const value = text.trim();
-    if (!value || busy) return;
+    if (!value || busy || !session) return;
     setInput("");
     stickApiRef.current?.scrollToBottom();
+    if (chatStatus === "staff") {
+      setMessages((prev) => [
+        ...prev,
+        { id: `local-${Date.now()}`, role: "user", parts: [{ type: "text", text: value }] },
+      ]);
+      await sendVisitorMessage({ data: { chatId: session.chatId, token: session.token, content: value } });
+      return;
+    }
     await sendMessage({ text: value });
   };
 
@@ -383,12 +525,39 @@ export function SupportChat() {
             </div>
           </header>
 
+          {!session ? (
+            <div className="flex-1 overflow-y-auto bg-muted/35">
+              <EmailGate onStart={startSession} />
+            </div>
+          ) : (
+          <>
           <Conversation className="flex-1 bg-muted/35">
             <ConversationScrollManager apiRef={stickApiRef} startAtTop={startAtTop} />
             <ConversationContent className="gap-5 px-4 py-5 sm:px-5">
               {messages.map((message) => (
                 <div key={message.id} className="space-y-2">
                   {message.parts.map((part, index) => {
+                    const meta = message.metadata as ServerMeta | undefined;
+                    if (part.type === "text" && meta?.kind === "system") {
+                      return (
+                        <p key={`${message.id}-${index}`} className="text-center text-[11px] text-muted-foreground">
+                          {part.text}
+                        </p>
+                      );
+                    }
+                    if (part.type === "text" && meta?.kind === "staff") {
+                      return (
+                        <div key={`${message.id}-${index}`} className="space-y-1">
+                          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-primary">
+                            <Headset className="h-3.5 w-3.5" />
+                            {meta.author || "King Shipping team"} · Team
+                          </p>
+                          <div className="rounded-md border-l-4 border-l-brand-yellow bg-card px-3 py-2 text-sm text-foreground">
+                            <MessageResponse>{part.text}</MessageResponse>
+                          </div>
+                        </div>
+                      );
+                    }
                     if (part.type === "text") {
                       return (
                         <Message from={message.role} key={`${message.id}-${index}`}>
@@ -572,9 +741,11 @@ export function SupportChat() {
               </PromptInputFooter>
             </PromptInput>
             <p className="mt-2 text-center text-[10px] text-muted-foreground">
-              King Shipping Trading services assistant
+              {chatStatus === "staff" ? "You're chatting with our team" : "King Shipping Trading services assistant"}
             </p>
           </div>
+          </>
+          )}
         </div>
       )}
     </>
