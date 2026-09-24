@@ -43,10 +43,25 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { messages } = (await request.json()) as ChatRequestBody;
+        const body = (await request.json()) as ChatRequestBody & { chatId?: unknown; token?: unknown };
+        const { messages } = body;
         if (!Array.isArray(messages)) {
           return new Response("Messages are required", { status: 400 });
         }
+
+        const chatStore = await import("@/lib/visitor-chat.server");
+        const chat = await chatStore.loadVisitorChat(body.chatId, body.token);
+        if (!chat) return new Response("Please enter your email to start the chat.", { status: 401 });
+        const lastUser = [...(messages as UIMessage[])].reverse().find((m) => m.role === "user");
+        const lastText = (lastUser?.parts ?? [])
+          .map((p) => (p.type === "text" ? p.text : ""))
+          .join("");
+        await chatStore.saveVisitorChatMessage(chat.id, "visitor", lastText);
+        if (chat.status === "staff") {
+          // A team member is handling this chat — King Assist stays quiet.
+          return new Response(null, { status: 204 });
+        }
+
 
         const { loadChatbotAiConfig, resolveBaseUrl } = await import("@/lib/chatbot-ai.server");
         const config = await loadChatbotAiConfig();
