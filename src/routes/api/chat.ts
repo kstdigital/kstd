@@ -40,22 +40,28 @@ export const Route = createFileRoute("/api/chat")({
           return new Response("Messages are required", { status: 400 });
         }
 
+        const { loadChatbotAiConfig, resolveBaseUrl } = await import("@/lib/chatbot-ai.server");
+        const config = await loadChatbotAiConfig();
+        const useOwnKey = config.provider !== "builtin" && !!config.apiKey;
+
         const key = process.env["LOVABLE_API_KEY"];
-        if (!key) {
-          return new Response("Missing LOVABLE_API_KEY", { status: 500 });
+        if (!useOwnKey && !key) {
+          return new Response("The assistant has no AI key configured.", { status: 500 });
         }
 
         const initialRunId = getLovableAiGatewayRunId(request);
         const runIdFetch = createLovableAiGatewayRunIdFetch(initialRunId);
-        const lovable = createOpenAI({
-          baseURL: "https://ai.gateway.lovable.dev/v1",
-          apiKey: key,
-          headers: { "Lovable-API-Key": key, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-          fetch: runIdFetch.fetch,
-        });
+        const model = useOwnKey
+          ? createOpenAI({ baseURL: resolveBaseUrl(config), apiKey: config.apiKey! }).chat(config.model)
+          : createOpenAI({
+              baseURL: "https://ai.gateway.lovable.dev/v1",
+              apiKey: key!,
+              headers: { "Lovable-API-Key": key!, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+              fetch: runIdFetch.fetch,
+            }).responses("openai/gpt-6-astra");
 
         const result = streamText({
-          model: lovable.responses("openai/gpt-6-astra"),
+          model,
           system: SUPPORT_SYSTEM_PROMPT,
           messages: await convertToModelMessages(messages as UIMessage[]),
           stopWhen: stepCountIs(12),
