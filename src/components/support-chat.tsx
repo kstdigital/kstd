@@ -507,7 +507,10 @@ export function SupportChat() {
                         type="button"
                         variant="outline"
                         onClick={() => void send(prompt)}
-                        className="h-[88px] min-w-0 flex-col items-start justify-between whitespace-normal rounded-md border-border bg-card p-3 text-left text-xs font-bold text-foreground shadow-none hover:border-primary hover:bg-card hover:text-primary"
+                        className={cn(
+                          "h-[88px] min-w-0 flex-col items-start justify-between whitespace-normal rounded-md border-border bg-card p-3 text-left text-xs font-bold text-foreground shadow-none hover:border-primary hover:bg-card hover:text-primary",
+                          label === "Human support" && "col-span-2",
+                        )}
                       >
                         <span className="flex h-8 w-8 items-center justify-center rounded-md bg-info-soft text-primary">
                           <Icon className="h-4 w-4" />
