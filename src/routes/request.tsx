@@ -2,19 +2,33 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  Anchor,
   ArrowLeft,
   ArrowRight,
-  Anchor,
+  Building2,
   CheckCircle2,
   Container,
-  FileCheck2,
+  Fuel,
+  HardHat,
+  Home,
+  LifeBuoy,
   MessageSquare,
+  Package,
   Phone,
+  Recycle,
   Ship,
+  Truck,
+  Waves,
   Warehouse,
+  Wrench,
 } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png";
-import { SERVICES, type FieldSpec, type ServiceSpec } from "@/lib/service-request-fields";
+import {
+  SERVICES,
+  SERVICE_GROUPS,
+  type FieldSpec,
+  type ServiceSpec,
+} from "@/lib/service-request-fields";
 import { submitServiceRequest } from "@/lib/service-requests.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
