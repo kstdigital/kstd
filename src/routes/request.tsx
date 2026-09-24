@@ -15,7 +15,6 @@ import {
   LifeBuoy,
   MessageSquare,
   Package,
-  Phone,
   Recycle,
   Ship,
   Truck,
@@ -23,7 +22,8 @@ import {
   Warehouse,
   Wrench,
 } from "lucide-react";
-import kingLogo from "@/assets/king-logo.png";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 import {
   SERVICES,
   SERVICE_GROUPS,
@@ -168,26 +168,7 @@ function RequestPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background">
-        <div className="mx-auto flex max-w-5xl items-stretch justify-between px-4 md:px-6">
-          <Link
-            to="/"
-            className="flex items-center gap-3 bg-primary px-4 py-4 text-primary-foreground md:px-6"
-          >
-            <img src={kingLogo} alt="King Shipping Trading logo" className="h-9 w-9 object-contain" />
-            <span className="font-display text-base font-bold uppercase sm:text-lg">
-              King Shipping Trading
-            </span>
-          </Link>
-          <a
-            href="tel:+2349161251826"
-            className="hidden items-center gap-2 self-center border border-foreground px-5 py-2 text-xs font-bold uppercase tracking-widest hover:border-primary hover:text-primary sm:flex"
-          >
-            <Phone className="h-4 w-4" />
-            +234 916 125 1826
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="border-b border-foreground/10 bg-secondary">
         <div className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-14">
@@ -453,14 +434,7 @@ function RequestPage() {
         )}
       </main>
 
-      <footer className="border-t border-foreground/10 bg-secondary">
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground md:px-6">
-          <span className="font-display uppercase text-foreground">
-            King Shipping Trading &amp; Marine Services
-          </span>
-          <span>Lagos, Nigeria · +234 916 125 1826</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
