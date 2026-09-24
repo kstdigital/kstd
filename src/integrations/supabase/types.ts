@@ -157,6 +157,7 @@ export type Database = {
       chatbot_ai_settings: {
         Row: {
           api_key: string | null
+          base_url: string | null
           created_at: string
           id: string
           model: string
@@ -166,6 +167,7 @@ export type Database = {
         }
         Insert: {
           api_key?: string | null
+          base_url?: string | null
           created_at?: string
           id?: string
           model?: string
@@ -175,6 +177,7 @@ export type Database = {
         }
         Update: {
           api_key?: string | null
+          base_url?: string | null
           created_at?: string
           id?: string
           model?: string
