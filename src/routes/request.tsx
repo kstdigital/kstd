@@ -8,6 +8,7 @@ import {
   Building2,
   CheckCircle2,
   Container,
+  FileCheck2,
   Fuel,
   HardHat,
   Home,
