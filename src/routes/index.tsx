@@ -3,8 +3,8 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
 import heroImage from "@/assets/site/hero-tanker.webp";
-import aboutImage from "@/assets/site/l-freight.jpg";
-import aboutImageWide from "@/assets/site/about4.jpg";
+import aboutImage from "@/assets/site/m-mooring.jpg";
+import aboutImageWide from "@/assets/site/m-shipmgmt.jpg";
 import process1 from "@/assets/site/process-1.jpg";
 import process2 from "@/assets/site/process-2.jpg";
 import process3 from "@/assets/site/process-3.jpg";
@@ -147,16 +147,16 @@ function About() {
         <div className="grid grid-cols-2 gap-4">
           <img
             src={aboutImage}
-            alt="Containers stacked at a King Shipping Trading terminal"
-            className="h-full w-full object-cover"
+            alt="Mooring line secured on the deck of a King Shipping Trading vessel"
+            className="aspect-[3/4] w-full object-cover"
             loading="lazy"
             width={640}
             height={800}
           />
           <img
             src={aboutImageWide}
-            alt="Cargo moving through a King Shipping Trading logistics corridor"
-            className="mt-10 h-full w-full object-cover"
+            alt="Officers navigating from the bridge of a vessel under King Shipping Trading ship management"
+            className="mt-10 aspect-[3/4] w-full object-cover"
             loading="lazy"
             width={640}
             height={800}
