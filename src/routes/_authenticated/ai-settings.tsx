@@ -205,10 +205,16 @@ function AiSettingsPage() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="ai-model">Model</Label>
-            <Input id="ai-model" value={model} onChange={(e) => setModel(e.target.value)} required />
-            <p className="text-xs text-muted-foreground">
-              For OpenAI, gpt-4.1-mini is a good, low-cost choice.
-            </p>
+            {provider === "openai" ? (
+              <>
+                <Input id="ai-model" value="gpt-4.1-mini" readOnly disabled />
+                <p className="text-xs text-muted-foreground">
+                  Fixed to gpt-4.1-mini — just paste your OpenAI API key above and press Test &amp; save.
+                </p>
+              </>
+            ) : (
+              <Input id="ai-model" value={model} onChange={(e) => setModel(e.target.value)} required />
+            )}
           </div>
           <Button type="submit" disabled={saveMut.isPending}>
             <KeyRound /> {saveMut.isPending ? "Testing key…" : "Test & save"}
