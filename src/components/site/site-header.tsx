@@ -75,7 +75,7 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
       </div>
 
       <div className="border-b border-border">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-6 px-4 py-3 md:px-6 lg:gap-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-4 py-3 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:px-10">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="King Shipping Trading — home">
             <img
               src={kingLogo}
