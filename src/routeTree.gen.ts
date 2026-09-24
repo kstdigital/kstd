@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as BookShipmentRouteImport } from './routes/book-shipment'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LogisticsRouteImport } from './routes/logistics'
@@ -67,6 +68,11 @@ const AuthRoute = AuthRouteImport.update({
 const BookRoute = BookRouteImport.update({
   id: '/book',
   path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookShipmentRoute = BookShipmentRouteImport.update({
+  id: '/book-shipment',
+  path: '/book-shipment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConstructionRoute = ConstructionRouteImport.update({
@@ -226,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
+  '/book-shipment': typeof BookShipmentRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
+  '/book-shipment': typeof BookShipmentRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
@@ -300,6 +308,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
+  '/book-shipment': typeof BookShipmentRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/book'
+    | '/book-shipment'
     | '/construction'
     | '/contact'
     | '/logistics'
@@ -374,6 +384,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/book'
+    | '/book-shipment'
     | '/construction'
     | '/contact'
     | '/logistics'
@@ -411,6 +422,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/book'
+    | '/book-shipment'
     | '/construction'
     | '/contact'
     | '/logistics'
@@ -449,6 +461,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   BookRoute: typeof BookRoute
+  BookShipmentRoute: typeof BookShipmentRoute
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   LogisticsRoute: typeof LogisticsRoute
@@ -503,6 +516,13 @@ declare module '@tanstack/react-router' {
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-shipment': {
+      id: '/book-shipment'
+      path: '/book-shipment'
+      fullPath: '/book-shipment'
+      preLoaderRoute: typeof BookShipmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/construction': {
@@ -759,6 +779,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   BookRoute: BookRoute,
+  BookShipmentRoute: BookShipmentRoute,
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   LogisticsRoute: LogisticsRoute,

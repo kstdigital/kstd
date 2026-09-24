@@ -51,5 +51,5 @@
 - [x] Public booking status page /status — stage (booked / underway / arrived), dates, dated update log
 - [x] Staff log dated shipment updates on the Shipments page (shipment_updates); status changes auto-log
 - [ ] First real Super Admin invite (needs the user's email) and per-role module check
-- [ ] Homepage service cards: same-size images matching each service
-- [ ] Track page: "Book a shipment" button linking to its own page
+- [x] Homepage service cards: same-size images matching each service
+- [x] Track page: "Book a shipment" button linking to its own page

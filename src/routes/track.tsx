@@ -3,7 +3,6 @@ import { ArrowRight, Clock, Mail, Phone, Search } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TrackBox } from "@/components/site/track-box";
-import { BookingForm } from "@/components/site/booking-form";
 
 import heroImage from "@/assets/site/l-freight.jpg";
 import supportImage from "@/assets/site/l-warehouse.jpg";
