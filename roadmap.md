@@ -55,3 +55,8 @@
 - [x] Track page: "Book a shipment" button linking to its own page
 - [x] Shrink chatbot panel on desktop and mobile
 - [ ] WhatsApp Business connection (connect card was cancelled — re-offer)
+
+## SEO growth (from uploaded brief)
+- [x] Stage 1: canonical URLs on kingshippingtradings.com, sitemap, company info for Google
+- [ ] Stage 2: SEO audit report (keywords, competitors, 30-day plan) — needs domain live
+- [ ] Stage 3: country/port pages — needs user-approved copy
