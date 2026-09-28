@@ -19,10 +19,11 @@ export const Route = createFileRoute("/logistics")({
         content:
           "Freight forwarding and cargo handling by sea, land and air, moving your goods from origin to final delivery.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/logistics" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/logistics" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/logistics" }],
   }),
   component: LogisticsPage,
 });

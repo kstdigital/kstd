@@ -19,10 +19,11 @@ export const Route = createFileRoute("/contact")({
         content:
           "Head office in Apapa, Lagos, open Monday to Saturday, 7:00am – 7:00pm, with operation offices across Africa and Asia.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/contact" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/contact" }],
   }),
   component: ContactPage,
 });

@@ -21,10 +21,11 @@ export const Route = createFileRoute("/track")({
         property: "og:description",
         content: "Real time tracking for cargo moving by sea, land and air across our network.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/track" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/track" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/track" }],
   }),
   component: TrackPage,
 });

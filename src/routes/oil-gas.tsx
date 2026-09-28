@@ -20,10 +20,11 @@ export const Route = createFileRoute("/oil-gas")({
         content:
           "Bunker and fresh water supply, marine waste removal and offshore logistics support for energy operations at berth or at sea.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/oil-gas" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/oil-gas" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/oil-gas" }],
   }),
   component: OilGasPage,
 });

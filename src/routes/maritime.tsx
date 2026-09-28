@@ -30,10 +30,11 @@ export const Route = createFileRoute("/maritime")({
         content:
           "A full suite of maritime services supporting seamless vessel operations across international waters, in port and offshore, 24/7.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/maritime" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/maritime" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/maritime" }],
   }),
   component: MaritimePage,
 });
