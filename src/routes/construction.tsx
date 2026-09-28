@@ -18,10 +18,11 @@ export const Route = createFileRoute("/construction")({
         content:
           "Roads, bridges, culverts, schools, hospitals, housing and real estate development delivered with precision, safety and efficiency.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/construction" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/construction" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/construction" }],
   }),
   component: ConstructionPage,
 });

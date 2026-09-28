@@ -21,10 +21,11 @@ export const Route = createFileRoute("/book")({
         content:
           "Vessel details, ports and dates in one form. You receive a tracking reference the same minute.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/book" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/book" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/book" }],
   }),
   component: BookPage,
 });

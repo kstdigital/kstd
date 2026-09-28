@@ -23,10 +23,11 @@ export const Route = createFileRoute("/about")({
         content:
           "Our mission, vision, global network and commitment to safe, innovative maritime and industrial solutions.",
       },
+      { property: "og:url", content: "https://kingshippingtradings.com/about" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://kingshippingtradings.com/about" }],
   }),
   component: AboutPage,
 });
