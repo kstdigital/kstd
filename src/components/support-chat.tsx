@@ -469,7 +469,7 @@ export function SupportChat() {
         <div
           className={cn(
             "fixed z-50 flex flex-col overflow-hidden bg-background shadow-2xl",
-            "inset-0 sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[680px] sm:max-h-[90vh] sm:w-[430px] sm:rounded-lg sm:border sm:border-border",
+            "inset-3 rounded-lg border border-border sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[560px] sm:max-h-[82vh] sm:w-[380px]",
           )}
           role="dialog"
           aria-label="King Shipping customer support"
