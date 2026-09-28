@@ -53,3 +53,5 @@
 - [ ] First real Super Admin invite (needs the user's email) and per-role module check
 - [x] Homepage service cards: same-size images matching each service
 - [x] Track page: "Book a shipment" button linking to its own page
+- [x] Shrink chatbot panel on desktop and mobile
+- [ ] WhatsApp Business connection (connect card was cancelled — re-offer)
