@@ -12,6 +12,7 @@ export type FeaturedService = {
   blurb: string;
   image?: string;
   alt?: string;
+  to?: "/ship-chandelling";
 };
 
 export type ServicePageProps = {
@@ -163,6 +164,14 @@ export function ServicePageLayout({
                     <p className="max-w-xl text-[0.98rem] leading-relaxed text-muted-foreground">
                       {service.blurb}
                     </p>
+                    {service.to ? (
+                      <Link
+                        to={service.to}
+                        className="mt-2 inline-flex w-fit items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground"
+                      >
+                        View service <ArrowRight className="h-4 w-4" aria-hidden />
+                      </Link>
+                    ) : null}
                   </div>
                 </article>
               ))}
