@@ -22,6 +22,7 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedAiSettingsRouteImport } from './routes/_authenticated/ai-settings'
@@ -109,6 +110,11 @@ const OilGasRoute = OilGasRouteImport.update({
 const RequestRoute = RequestRouteImport.update({
   id: '/request',
   path: '/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShipChandellingRoute = ShipChandellingRouteImport.update({
+  id: '/ship-chandelling',
+  path: '/ship-chandelling',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatusRoute = StatusRouteImport.update({
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
@@ -284,6 +291,7 @@ export interface FileRoutesByTo {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
@@ -324,6 +332,7 @@ export interface FileRoutesById {
   '/maritime': typeof MaritimeRoute
   '/oil-gas': typeof OilGasRoute
   '/request': typeof RequestRoute
+  '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/_authenticated/ai-settings': typeof AuthenticatedAiSettingsRoute
@@ -364,6 +373,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/ship-chandelling'
     | '/status'
     | '/track'
     | '/ai-settings'
@@ -402,6 +412,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/ship-chandelling'
     | '/status'
     | '/track'
     | '/ai-settings'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/oil-gas'
     | '/request'
+    | '/ship-chandelling'
     | '/status'
     | '/track'
     | '/_authenticated/ai-settings'
@@ -481,6 +493,7 @@ export interface RootRouteChildren {
   MaritimeRoute: typeof MaritimeRoute
   OilGasRoute: typeof OilGasRoute
   RequestRoute: typeof RequestRoute
+  ShipChandellingRoute: typeof ShipChandellingRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
   AdminDataRoute: typeof AdminDataRoute
@@ -584,6 +597,13 @@ declare module '@tanstack/react-router' {
       path: '/request'
       fullPath: '/request'
       preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ship-chandelling': {
+      id: '/ship-chandelling'
+      path: '/ship-chandelling'
+      fullPath: '/ship-chandelling'
+      preLoaderRoute: typeof ShipChandellingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/status': {
@@ -808,6 +828,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaritimeRoute: MaritimeRoute,
   OilGasRoute: OilGasRoute,
   RequestRoute: RequestRoute,
+  ShipChandellingRoute: ShipChandellingRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
   AdminDataRoute: AdminDataRoute,

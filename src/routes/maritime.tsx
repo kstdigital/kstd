@@ -45,6 +45,7 @@ const FEATURED = [
     blurb: "Supplying vessels with quality provisions, equipment, and technical stores at all ports.",
     image: chandelling,
     alt: "Ship stores and provisions prepared for delivery to a vessel",
+    to: "/ship-chandelling",
   },
   {
     title: "Port Stevedores",

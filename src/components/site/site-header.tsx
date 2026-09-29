@@ -5,6 +5,7 @@ import kingLogo from "@/assets/king-logo.png";
 
 const SERVICES_LINKS = [
   { label: "Maritime", href: "/maritime" },
+  { label: "Ship Chandelling", href: "/ship-chandelling" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
@@ -21,6 +22,7 @@ type RouteLink =
   | "/about"
   | "/request"
   | "/maritime"
+  | "/ship-chandelling"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -31,6 +33,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/about",
   "/request",
   "/maritime",
+  "/ship-chandelling",
   "/construction",
   "/logistics",
   "/oil-gas",

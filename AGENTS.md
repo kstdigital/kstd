@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Public service-detail pages use dedicated top-level routes and retain source-site copy verbatim, because each service must remain independently shareable and indexable.
