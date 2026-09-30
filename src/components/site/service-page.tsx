@@ -12,7 +12,7 @@ export type FeaturedService = {
   blurb: string;
   image?: string;
   alt?: string;
-  to?: "/ship-chandelling";
+  to?: "/ship-chandelling" | "/port-stevedores";
 };
 
 export type ServicePageProps = {
