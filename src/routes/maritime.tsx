@@ -52,6 +52,7 @@ const FEATURED = [
     blurb: "Professional loading and unloading of cargo with speed, safety, and precision.",
     image: stevedores,
     alt: "Containers being worked alongside a berthed vessel",
+    to: "/port-stevedores",
   },
   {
     title: "Ship Agency / Husbandry Services",
