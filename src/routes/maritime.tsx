@@ -60,6 +60,7 @@ const FEATURED = [
       "Full vessel support during port calls, including coordination with authorities and crew services.",
     image: husbandry,
     alt: "Port agency team attending a vessel during a port call",
+    to: "/ship-agency-husbandry",
   },
   {
     title: "Under Water Services",
