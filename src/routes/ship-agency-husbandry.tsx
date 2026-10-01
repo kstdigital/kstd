@@ -56,7 +56,7 @@ function ShipAgencyHusbandryPage() {
               Maritime services
             </p>
             <h1 className="mt-5 max-w-5xl break-words font-display text-[2.15rem] uppercase leading-none sm:mt-7 sm:text-5xl md:text-[4.2rem] lg:text-[4.8rem]">
-              Ship Agency / Husbandry Services
+              Ship Agency
             </h1>
             <p className="mt-6 max-w-3xl text-[0.98rem] leading-relaxed text-background/82 sm:mt-8 md:text-lg">
               We act as your local representative to arrange for vessel arrivals and departures; port stays; legal paperwork for intra-port movements in port master and harbor, immigration, customs and port health aspects.
@@ -66,10 +66,10 @@ function ShipAgencyHusbandryPage() {
             <div className={shell}>
               <dl className="grid grid-cols-2 gap-px bg-background/15 lg:grid-cols-4">
                 {[
-                  ["Representation", "Local agency"],
-                  ["Port calls", "Arrival & departure"],
+                  ["Vessel support", "Arrivals & departures"],
+                  ["Port stays", "Local representation"],
+                  ["Documentation", "Port clearance"],
                   ["Operations", "All vessel types"],
-                  ["Standards", "International"],
                 ].map(([label, value]) => (
                   <div key={label} className="min-w-0 bg-foreground/95 px-4 py-5 sm:px-6 sm:py-7">
                     <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-background/55 sm:text-[0.68rem] sm:tracking-[0.2em]">{label}</dt>
@@ -86,7 +86,7 @@ function ShipAgencyHusbandryPage() {
             <div className="lg:col-span-5">
               <p className={eyebrow}>Assessment procedures</p>
               <h2 className="mt-5 break-words font-display text-[1.7rem] uppercase leading-[1.08] sm:text-4xl md:text-[2.9rem]">
-                Vessel cleanliness and marine readiness
+                Assessment procedures
               </h2>
             </div>
             <div className="lg:col-span-7">
@@ -103,7 +103,7 @@ function ShipAgencyHusbandryPage() {
               <div className="lg:col-span-5">
                 <p className={eyebrow}>Ship maintenance</p>
                 <h2 className="mt-5 break-words font-display text-[1.7rem] uppercase leading-[1.08] sm:text-4xl">
-                  Maintenance and repairs in port
+                  Ship maintenance
                 </h2>
                 <p className="mt-6 text-[0.98rem] leading-relaxed text-muted-foreground">
                   Ship maintenance and repairs can range from small tasks to huge undertakings, depending on the kind of attention your ship needs or what you want done. The list of vessel components that require regular cleaning is extensive, but here are the most commonly requested maintenance needs that a ship husbandry staff will work to complete:
@@ -131,7 +131,7 @@ function ShipAgencyHusbandryPage() {
             <div className="lg:col-span-5">
               <p className={eyebrow}>Various preparations and notifications</p>
               <h2 className="mt-5 break-words font-display text-[1.7rem] uppercase leading-[1.08] sm:text-4xl">
-                Port-call coordination and clearance
+                Various preparations and notifications
               </h2>
               <img
                 src={husbandryImage}
@@ -155,7 +155,7 @@ function ShipAgencyHusbandryPage() {
             <div className="lg:col-span-8">
               <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">Ship agency and husbandry</p>
               <h2 className="mt-5 max-w-3xl break-words font-display text-[1.7rem] uppercase leading-[1.08] sm:text-4xl">
-                Arrange your next vessel call with our team
+                Feel free to contact us with questions!
               </h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
