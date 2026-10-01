@@ -23,6 +23,7 @@ import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
@@ -116,6 +117,11 @@ const PortStevedoresRoute = PortStevedoresRouteImport.update({
 const RequestRoute = RequestRouteImport.update({
   id: '/request',
   path: '/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShipAgencyHusbandryRoute = ShipAgencyHusbandryRouteImport.update({
+  id: '/ship-agency-husbandry',
+  path: '/ship-agency-husbandry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShipChandellingRoute = ShipChandellingRouteImport.update({
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
+  '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
+  '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -341,6 +349,7 @@ export interface FileRoutesById {
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
+  '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -383,6 +392,7 @@ export interface FileRouteTypes {
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
+    | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/status'
     | '/track'
@@ -423,6 +433,7 @@ export interface FileRouteTypes {
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
+    | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/status'
     | '/track'
@@ -464,6 +475,7 @@ export interface FileRouteTypes {
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
+    | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/status'
     | '/track'
@@ -506,6 +518,7 @@ export interface RootRouteChildren {
   OilGasRoute: typeof OilGasRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   RequestRoute: typeof RequestRoute
+  ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
@@ -617,6 +630,13 @@ declare module '@tanstack/react-router' {
       path: '/request'
       fullPath: '/request'
       preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ship-agency-husbandry': {
+      id: '/ship-agency-husbandry'
+      path: '/ship-agency-husbandry'
+      fullPath: '/ship-agency-husbandry'
+      preLoaderRoute: typeof ShipAgencyHusbandryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ship-chandelling': {
@@ -849,6 +869,7 @@ const rootRouteChildren: RootRouteChildren = {
   OilGasRoute: OilGasRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   RequestRoute: RequestRoute,
+  ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,

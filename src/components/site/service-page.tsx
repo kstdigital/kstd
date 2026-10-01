@@ -12,7 +12,7 @@ export type FeaturedService = {
   blurb: string;
   image?: string;
   alt?: string;
-  to?: "/ship-chandelling" | "/port-stevedores";
+  to?: "/ship-chandelling" | "/port-stevedores" | "/ship-agency-husbandry";
 };
 
 export type ServicePageProps = {

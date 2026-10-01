@@ -45,6 +45,7 @@
 - [x] "Request service" removed from the main nav (form still reachable via "Get a quote" button and homepage cards); nav is now Home, About, Maritime, Logistics, Oil & Gas, Construction, Contact
 - [x] Add a dedicated Ship Chandelling page using all substantive copy and imagery from the published source page
 - [x] Add a dedicated Port Stevedores page using all substantive copy and imagery from the published source page
+- [x] Add a dedicated Ship Agency / Husbandry page using all substantive copy and imagery from the published source page
 
 ## Invite-only admin access + booking status (Sep 20)
 - [x] Invite-only staff accounts: Super Admin invites by email (temp password), resend invite, block access (src/lib/staff-admin.functions.ts, staff.tsx)

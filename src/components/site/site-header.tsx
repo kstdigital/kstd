@@ -7,6 +7,7 @@ const SERVICES_LINKS = [
   { label: "Maritime", href: "/maritime" },
   { label: "Ship Chandelling", href: "/ship-chandelling" },
   { label: "Port Stevedores", href: "/port-stevedores" },
+  { label: "Ship Agency / Husbandry", href: "/ship-agency-husbandry" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
@@ -25,6 +26,7 @@ type RouteLink =
   | "/maritime"
   | "/ship-chandelling"
   | "/port-stevedores"
+  | "/ship-agency-husbandry"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -37,6 +39,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/maritime",
   "/ship-chandelling",
   "/port-stevedores",
+  "/ship-agency-husbandry",
   "/construction",
   "/logistics",
   "/oil-gas",
