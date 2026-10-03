@@ -73,7 +73,7 @@ function ShipAgencyHusbandryPage() {
                 ].map(([label, value]) => (
                   <div key={label} className="min-w-0 bg-foreground/95 px-4 py-5 sm:px-6 sm:py-7">
                     <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-background/55 sm:text-[0.68rem] sm:tracking-[0.2em]">{label}</dt>
-                    <dd className="mt-2 break-words font-display text-base uppercase leading-tight sm:text-xl">{value}</dd>
+                    <dd className="mt-2 break-words font-display text-sm uppercase leading-tight sm:text-xl">{value}</dd>
                   </div>
                 ))}
               </dl>
