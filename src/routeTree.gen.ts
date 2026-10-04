@@ -27,6 +27,7 @@ import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-hu
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
+import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
 import { Route as AuthenticatedAiSettingsRouteImport } from './routes/_authenticated/ai-settings'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -137,6 +138,11 @@ const StatusRoute = StatusRouteImport.update({
 const TrackRoute = TrackRouteImport.update({
   id: '/track',
   path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnderwaterServicesRoute = UnderwaterServicesRouteImport.update({
+  id: '/underwater-services',
+  path: '/underwater-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAiSettingsRoute = AuthenticatedAiSettingsRouteImport.update({
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
+  '/underwater-services': typeof UnderwaterServicesRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -310,6 +317,7 @@ export interface FileRoutesByTo {
   '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
+  '/underwater-services': typeof UnderwaterServicesRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -353,6 +361,7 @@ export interface FileRoutesById {
   '/ship-chandelling': typeof ShipChandellingRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
+  '/underwater-services': typeof UnderwaterServicesRoute
   '/_authenticated/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -396,6 +405,7 @@ export interface FileRouteTypes {
     | '/ship-chandelling'
     | '/status'
     | '/track'
+    | '/underwater-services'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -437,6 +447,7 @@ export interface FileRouteTypes {
     | '/ship-chandelling'
     | '/status'
     | '/track'
+    | '/underwater-services'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -479,6 +490,7 @@ export interface FileRouteTypes {
     | '/ship-chandelling'
     | '/status'
     | '/track'
+    | '/underwater-services'
     | '/_authenticated/ai-settings'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -522,6 +534,7 @@ export interface RootRouteChildren {
   ShipChandellingRoute: typeof ShipChandellingRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
+  UnderwaterServicesRoute: typeof UnderwaterServicesRoute
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
   PortsIdRoute: typeof PortsIdRoute
@@ -658,6 +671,13 @@ declare module '@tanstack/react-router' {
       path: '/track'
       fullPath: '/track'
       preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/underwater-services': {
+      id: '/underwater-services'
+      path: '/underwater-services'
+      fullPath: '/underwater-services'
+      preLoaderRoute: typeof UnderwaterServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/ai-settings': {
@@ -873,6 +893,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShipChandellingRoute: ShipChandellingRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
+  UnderwaterServicesRoute: UnderwaterServicesRoute,
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
   PortsIdRoute: PortsIdRoute,

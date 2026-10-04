@@ -67,6 +67,7 @@ const FEATURED = [
     blurb: "Expert underwater inspection, repair, and maintenance by certified divers.",
     image: underwater,
     alt: "Certified diver carrying out an underwater hull inspection",
+    to: "/underwater-services",
   },
 ] as const;
 
