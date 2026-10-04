@@ -25,6 +25,7 @@ import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as RequestRouteImport } from './routes/request'
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
+import { Route as SludgeSlopRemovalRouteImport } from './routes/sludge-slop-removal'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
@@ -128,6 +129,11 @@ const ShipAgencyHusbandryRoute = ShipAgencyHusbandryRouteImport.update({
 const ShipChandellingRoute = ShipChandellingRouteImport.update({
   id: '/ship-chandelling',
   path: '/ship-chandelling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SludgeSlopRemovalRoute = SludgeSlopRemovalRouteImport.update({
+  id: '/sludge-slop-removal',
+  path: '/sludge-slop-removal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatusRoute = StatusRouteImport.update({
@@ -273,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/request': typeof RequestRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
+  '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
@@ -315,6 +322,7 @@ export interface FileRoutesByTo {
   '/request': typeof RequestRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
+  '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
@@ -359,6 +367,7 @@ export interface FileRoutesById {
   '/request': typeof RequestRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
+  '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
@@ -403,6 +412,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
+    | '/sludge-slop-removal'
     | '/status'
     | '/track'
     | '/underwater-services'
@@ -445,6 +455,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
+    | '/sludge-slop-removal'
     | '/status'
     | '/track'
     | '/underwater-services'
@@ -488,6 +499,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
+    | '/sludge-slop-removal'
     | '/status'
     | '/track'
     | '/underwater-services'
@@ -532,6 +544,7 @@ export interface RootRouteChildren {
   RequestRoute: typeof RequestRoute
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
+  SludgeSlopRemovalRoute: typeof SludgeSlopRemovalRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
   UnderwaterServicesRoute: typeof UnderwaterServicesRoute
@@ -657,6 +670,13 @@ declare module '@tanstack/react-router' {
       path: '/ship-chandelling'
       fullPath: '/ship-chandelling'
       preLoaderRoute: typeof ShipChandellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sludge-slop-removal': {
+      id: '/sludge-slop-removal'
+      path: '/sludge-slop-removal'
+      fullPath: '/sludge-slop-removal'
+      preLoaderRoute: typeof SludgeSlopRemovalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/status': {
@@ -891,6 +911,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestRoute: RequestRoute,
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
+  SludgeSlopRemovalRoute: SludgeSlopRemovalRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
   UnderwaterServicesRoute: UnderwaterServicesRoute,

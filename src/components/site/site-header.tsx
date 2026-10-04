@@ -9,6 +9,7 @@ const SERVICES_LINKS = [
   { label: "Port Stevedores", href: "/port-stevedores" },
   { label: "Ship Agency / Husbandry", href: "/ship-agency-husbandry" },
   { label: "Underwater Services", href: "/underwater-services" },
+  { label: "Sludge/Slop Removal", href: "/sludge-slop-removal" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
@@ -29,6 +30,7 @@ type RouteLink =
   | "/port-stevedores"
   | "/ship-agency-husbandry"
   | "/underwater-services"
+  | "/sludge-slop-removal"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -43,6 +45,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/port-stevedores",
   "/ship-agency-husbandry",
   "/underwater-services",
+  "/sludge-slop-removal",
   "/construction",
   "/logistics",
   "/oil-gas",
