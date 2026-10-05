@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BookShipmentRouteImport } from './routes/book-shipment'
+import { Route as BunkerFreshWaterSupplyRouteImport } from './routes/bunker-fresh-water-supply'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LogisticsRouteImport } from './routes/logistics'
@@ -79,6 +80,11 @@ const BookRoute = BookRouteImport.update({
 const BookShipmentRoute = BookShipmentRouteImport.update({
   id: '/book-shipment',
   path: '/book-shipment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BunkerFreshWaterSupplyRoute = BunkerFreshWaterSupplyRouteImport.update({
+  id: '/bunker-fresh-water-supply',
+  path: '/bunker-fresh-water-supply',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConstructionRoute = ConstructionRouteImport.update({
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
+  '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
@@ -312,6 +319,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
+  '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
@@ -357,6 +365,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
+  '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/logistics': typeof LogisticsRoute
@@ -402,6 +411,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/book'
     | '/book-shipment'
+    | '/bunker-fresh-water-supply'
     | '/construction'
     | '/contact'
     | '/logistics'
@@ -445,6 +455,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/book'
     | '/book-shipment'
+    | '/bunker-fresh-water-supply'
     | '/construction'
     | '/contact'
     | '/logistics'
@@ -489,6 +500,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/book'
     | '/book-shipment'
+    | '/bunker-fresh-water-supply'
     | '/construction'
     | '/contact'
     | '/logistics'
@@ -534,6 +546,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BookRoute: typeof BookRoute
   BookShipmentRoute: typeof BookShipmentRoute
+  BunkerFreshWaterSupplyRoute: typeof BunkerFreshWaterSupplyRoute
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   LogisticsRoute: typeof LogisticsRoute
@@ -600,6 +613,13 @@ declare module '@tanstack/react-router' {
       path: '/book-shipment'
       fullPath: '/book-shipment'
       preLoaderRoute: typeof BookShipmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bunker-fresh-water-supply': {
+      id: '/bunker-fresh-water-supply'
+      path: '/bunker-fresh-water-supply'
+      fullPath: '/bunker-fresh-water-supply'
+      preLoaderRoute: typeof BunkerFreshWaterSupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/construction': {
@@ -901,6 +921,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BookRoute: BookRoute,
   BookShipmentRoute: BookShipmentRoute,
+  BunkerFreshWaterSupplyRoute: BunkerFreshWaterSupplyRoute,
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   LogisticsRoute: LogisticsRoute,
