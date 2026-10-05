@@ -12,7 +12,17 @@ export type FeaturedService = {
   blurb: string;
   image?: string;
   alt?: string;
-  to?: "/ship-chandelling" | "/port-stevedores" | "/ship-agency-husbandry" | "/underwater-services" | "/sludge-slop-removal" | "/bunker-fresh-water-supply";
+  to?: (typeof ROUTE_LINKS)[number];
+};
+
+const ROUTE_LINKS = [
+  "/ship-chandelling",
+  "/port-stevedores",
+  "/ship-agency-husbandry",
+  "/underwater-services",
+  "/sludge-slop-removal",
+  "/bunker-fresh-water-supply",
+] as const;
 };
 
 export type ServicePageProps = {
