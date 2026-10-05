@@ -4,17 +4,6 @@ import { ArrowRight, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 
-const shell = "mx-auto w-full max-w-[1400px] px-4 sm:px-5 md:px-6 lg:px-10";
-const eyebrow = "text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary";
-
-export type FeaturedService = {
-  title: string;
-  blurb: string;
-  image?: string;
-  alt?: string;
-  to?: (typeof ROUTE_LINKS)[number];
-};
-
 const ROUTE_LINKS = [
   "/ship-chandelling",
   "/port-stevedores",
@@ -23,6 +12,18 @@ const ROUTE_LINKS = [
   "/sludge-slop-removal",
   "/bunker-fresh-water-supply",
 ] as const;
+
+type ServiceRouteLink = (typeof ROUTE_LINKS)[number];
+
+const shell = "mx-auto w-full max-w-[1400px] px-4 sm:px-5 md:px-6 lg:px-10";
+const eyebrow = "text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary";
+
+export type FeaturedService = {
+  title: string;
+  blurb: string;
+  image?: string;
+  alt?: string;
+  to?: ServiceRouteLink;
 };
 
 export type ServicePageProps = {
@@ -38,7 +39,11 @@ export type ServicePageProps = {
   statementAlt: string;
   capabilitiesLabel: string;
   featured: readonly FeaturedService[];
-  services: readonly (readonly [string, string] | readonly [string, string, string])[];
+  services: readonly (
+    | readonly [string, string]
+    | readonly [string, string, string]
+    | readonly [string, string, string, ServiceRouteLink]
+  )[];
   ctaHeading: string;
   related: readonly { to: string; label: string }[];
 };
@@ -189,29 +194,40 @@ export function ServicePageLayout({
             </div>
 
             <div className="mt-px grid gap-px border-t border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(([title, blurb, image], index) => (
-                <article key={title} className="flex min-w-0 flex-col bg-background">
-                  {image ? (
-                    <div className="overflow-hidden">
-                      <img
-                        src={image}
-                        alt={title}
-                        className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03] sm:aspect-[16/10] lg:aspect-auto lg:h-48"
-                        loading="lazy"
-                        width={640}
-                        height={400}
-                      />
+              {services.map((entry, index) => {
+                const [title, blurb, image, to] = entry;
+                return (
+                  <article key={title} className="flex min-w-0 flex-col bg-background">
+                    {image ? (
+                      <div className="overflow-hidden">
+                        <img
+                          src={image}
+                          alt={title}
+                          className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03] sm:aspect-[16/10] lg:aspect-auto lg:h-48"
+                          loading="lazy"
+                          width={640}
+                          height={400}
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 md:p-8">
+                      <span className="font-display text-xs uppercase tracking-[0.2em] text-primary">
+                        {String(featured.length + index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-4 break-words font-display text-lg uppercase leading-tight">{title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{blurb}</p>
+                      {to ? (
+                        <Link
+                          to={to}
+                          className="mt-auto inline-flex w-fit items-center gap-2 pt-4 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground"
+                        >
+                          View service <ArrowRight className="h-4 w-4" aria-hidden />
+                        </Link>
+                      ) : null}
                     </div>
-                  ) : null}
-                  <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 md:p-8">
-                    <span className="font-display text-xs uppercase tracking-[0.2em] text-primary">
-                      {String(featured.length + index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-4 break-words font-display text-lg uppercase leading-tight">{title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{blurb}</p>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
 
             </div>
           </div>

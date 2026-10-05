@@ -76,12 +76,14 @@ const SERVICES = [
     "Sludge-Slop Removal",
     "Safe and compliant disposal of marine waste, sludge, and oily water.",
     sludge,
-  ],
+    "/sludge-slop-removal",
+  ] as const,
   [
     "Bunker-Fresh Water Supply",
     "Timely delivery of marine fuel and potable water to vessels at berth or offshore.",
     bunker,
-  ],
+    "/bunker-fresh-water-supply",
+  ] as const,
   [
     "Ship Managment",
     "Comprehensive technical and crew management for efficient vessel operations.",
