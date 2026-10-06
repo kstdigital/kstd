@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArmedMenOnboardRouteImport } from './routes/armed-men-onboard'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BookShipmentRouteImport } from './routes/book-shipment'
@@ -66,6 +67,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArmedMenOnboardRoute = ArmedMenOnboardRouteImport.update({
+  id: '/armed-men-onboard',
+  path: '/armed-men-onboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -278,6 +284,7 @@ const ApiPublicSendDueRemindersRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
@@ -417,6 +426,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/armed-men-onboard'
     | '/auth'
     | '/book'
     | '/book-shipment'
@@ -462,6 +472,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/armed-men-onboard'
     | '/auth'
     | '/book'
     | '/book-shipment'
@@ -508,6 +519,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/armed-men-onboard'
     | '/auth'
     | '/book'
     | '/book-shipment'
@@ -555,6 +567,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  ArmedMenOnboardRoute: typeof ArmedMenOnboardRoute
   AuthRoute: typeof AuthRoute
   BookRoute: typeof BookRoute
   BookShipmentRoute: typeof BookShipmentRoute
@@ -605,6 +618,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/armed-men-onboard': {
+      id: '/armed-men-onboard'
+      path: '/armed-men-onboard'
+      fullPath: '/armed-men-onboard'
+      preLoaderRoute: typeof ArmedMenOnboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -938,6 +958,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  ArmedMenOnboardRoute: ArmedMenOnboardRoute,
   AuthRoute: AuthRoute,
   BookRoute: BookRoute,
   BookShipmentRoute: BookShipmentRoute,
