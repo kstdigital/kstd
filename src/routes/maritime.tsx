@@ -88,7 +88,8 @@ const SERVICES = [
     "Ship Managment",
     "Comprehensive technical and crew management for efficient vessel operations.",
     shipmgmt,
-  ],
+    "/ship-management",
+  ] as const,
   [
     "Armed Men Onboard",
     "Provision of certified armed security personnel to ensure vessel protection in high-risk zones.",
