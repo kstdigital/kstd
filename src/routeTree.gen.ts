@@ -26,6 +26,7 @@ import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as RequestRouteImport } from './routes/request'
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
+import { Route as ShipManagementRouteImport } from './routes/ship-management'
 import { Route as SludgeSlopRemovalRouteImport } from './routes/sludge-slop-removal'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
@@ -135,6 +136,11 @@ const ShipAgencyHusbandryRoute = ShipAgencyHusbandryRouteImport.update({
 const ShipChandellingRoute = ShipChandellingRouteImport.update({
   id: '/ship-chandelling',
   path: '/ship-chandelling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShipManagementRoute = ShipManagementRouteImport.update({
+  id: '/ship-management',
+  path: '/ship-management',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SludgeSlopRemovalRoute = SludgeSlopRemovalRouteImport.update({
@@ -286,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/request': typeof RequestRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
+  '/ship-management': typeof ShipManagementRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -330,6 +337,7 @@ export interface FileRoutesByTo {
   '/request': typeof RequestRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
+  '/ship-management': typeof ShipManagementRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -376,6 +384,7 @@ export interface FileRoutesById {
   '/request': typeof RequestRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
+  '/ship-management': typeof ShipManagementRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
+    | '/ship-management'
     | '/sludge-slop-removal'
     | '/status'
     | '/track'
@@ -466,6 +476,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
+    | '/ship-management'
     | '/sludge-slop-removal'
     | '/status'
     | '/track'
@@ -511,6 +522,7 @@ export interface FileRouteTypes {
     | '/request'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
+    | '/ship-management'
     | '/sludge-slop-removal'
     | '/status'
     | '/track'
@@ -557,6 +569,7 @@ export interface RootRouteChildren {
   RequestRoute: typeof RequestRoute
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
+  ShipManagementRoute: typeof ShipManagementRoute
   SludgeSlopRemovalRoute: typeof SludgeSlopRemovalRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
@@ -690,6 +703,13 @@ declare module '@tanstack/react-router' {
       path: '/ship-chandelling'
       fullPath: '/ship-chandelling'
       preLoaderRoute: typeof ShipChandellingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ship-management': {
+      id: '/ship-management'
+      path: '/ship-management'
+      fullPath: '/ship-management'
+      preLoaderRoute: typeof ShipManagementRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sludge-slop-removal': {
@@ -932,6 +952,7 @@ const rootRouteChildren: RootRouteChildren = {
   RequestRoute: RequestRoute,
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
+  ShipManagementRoute: ShipManagementRoute,
   SludgeSlopRemovalRoute: SludgeSlopRemovalRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
