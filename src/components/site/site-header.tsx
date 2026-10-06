@@ -34,6 +34,7 @@ type RouteLink =
   | "/underwater-services"
   | "/sludge-slop-removal"
   | "/bunker-fresh-water-supply"
+  | "/ship-management"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -50,6 +51,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/underwater-services",
   "/sludge-slop-removal",
   "/bunker-fresh-water-supply",
+  "/ship-management",
   "/construction",
   "/logistics",
   "/oil-gas",
