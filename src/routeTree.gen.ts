@@ -22,6 +22,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
+import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as RequestRouteImport } from './routes/request'
@@ -117,6 +118,11 @@ const MapRoute = MapRouteImport.update({
 const MaritimeRoute = MaritimeRouteImport.update({
   id: '/maritime',
   path: '/maritime',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MooringRopesSupplyRoute = MooringRopesSupplyRouteImport.update({
+  id: '/mooring-ropes-supply',
+  path: '/mooring-ropes-supply',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OilGasRoute = OilGasRouteImport.update({
@@ -294,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/logistics': typeof LogisticsRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
+  '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
@@ -340,6 +347,7 @@ export interface FileRoutesByTo {
   '/logistics': typeof LogisticsRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
+  '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
@@ -388,6 +396,7 @@ export interface FileRoutesById {
   '/logistics': typeof LogisticsRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
+  '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
@@ -436,6 +445,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/map'
     | '/maritime'
+    | '/mooring-ropes-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
@@ -482,6 +492,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/map'
     | '/maritime'
+    | '/mooring-ropes-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
@@ -529,6 +540,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/map'
     | '/maritime'
+    | '/mooring-ropes-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
@@ -577,6 +589,7 @@ export interface RootRouteChildren {
   LogisticsRoute: typeof LogisticsRoute
   MapRoute: typeof MapRoute
   MaritimeRoute: typeof MaritimeRoute
+  MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
   OilGasRoute: typeof OilGasRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   RequestRoute: typeof RequestRoute
@@ -688,6 +701,13 @@ declare module '@tanstack/react-router' {
       path: '/maritime'
       fullPath: '/maritime'
       preLoaderRoute: typeof MaritimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mooring-ropes-supply': {
+      id: '/mooring-ropes-supply'
+      path: '/mooring-ropes-supply'
+      fullPath: '/mooring-ropes-supply'
+      preLoaderRoute: typeof MooringRopesSupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oil-gas': {
@@ -968,6 +988,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogisticsRoute: LogisticsRoute,
   MapRoute: MapRoute,
   MaritimeRoute: MaritimeRoute,
+  MooringRopesSupplyRoute: MooringRopesSupplyRoute,
   OilGasRoute: OilGasRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   RequestRoute: RequestRoute,
