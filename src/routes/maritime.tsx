@@ -94,6 +94,7 @@ const SERVICES = [
     "Armed Men Onboard",
     "Provision of certified armed security personnel to ensure vessel protection in high-risk zones.",
     armed,
+    "/armed-men-onboard",
   ],
   [
     "Mooring Ropes",

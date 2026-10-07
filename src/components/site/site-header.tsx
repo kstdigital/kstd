@@ -12,6 +12,7 @@ const SERVICES_LINKS = [
   { label: "Sludge/Slop Removal", href: "/sludge-slop-removal" },
   { label: "Bunker & Fresh Water", href: "/bunker-fresh-water-supply" },
   { label: "Ship Management", href: "/ship-management" },
+  { label: "Armed Men Onboard", href: "/armed-men-onboard" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
@@ -35,6 +36,7 @@ type RouteLink =
   | "/sludge-slop-removal"
   | "/bunker-fresh-water-supply"
   | "/ship-management"
+  | "/armed-men-onboard"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -52,6 +54,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/sludge-slop-removal",
   "/bunker-fresh-water-supply",
   "/ship-management",
+  "/armed-men-onboard",
   "/construction",
   "/logistics",
   "/oil-gas",
