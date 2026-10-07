@@ -13,6 +13,7 @@ const SERVICES_LINKS = [
   { label: "Bunker & Fresh Water", href: "/bunker-fresh-water-supply" },
   { label: "Ship Management", href: "/ship-management" },
   { label: "Armed Men Onboard", href: "/armed-men-onboard" },
+  { label: "Mooring Ropes Supply", href: "/mooring-ropes-supply" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
@@ -37,6 +38,7 @@ type RouteLink =
   | "/bunker-fresh-water-supply"
   | "/ship-management"
   | "/armed-men-onboard"
+  | "/mooring-ropes-supply"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -55,6 +57,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/bunker-fresh-water-supply",
   "/ship-management",
   "/armed-men-onboard",
+  "/mooring-ropes-supply",
   "/construction",
   "/logistics",
   "/oil-gas",

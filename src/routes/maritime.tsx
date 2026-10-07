@@ -100,7 +100,8 @@ const SERVICES = [
     "Mooring Ropes",
     "Reliable supply of high-strength mooring ropes and deck equipment.",
     mooring,
-  ],
+    "/mooring-ropes-supply",
+  ] as const,
   [
     "Admiralty Charts Publication",
     "Accurate nautical charts and official publications to support safe navigation.",
