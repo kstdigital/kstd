@@ -106,6 +106,7 @@ const SERVICES = [
     "Admiralty Charts Publication",
     "Accurate nautical charts and official publications to support safe navigation.",
     charts,
+    "/admiralty-charts-publication",
   ],
   [
     "Security Boat Services",
