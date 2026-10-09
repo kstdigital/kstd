@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdmiraltyChartsPublicationRouteImport } from './routes/admiralty-charts-publication'
 import { Route as ArmedMenOnboardRouteImport } from './routes/armed-men-onboard'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookRouteImport } from './routes/book'
@@ -70,6 +71,12 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdmiraltyChartsPublicationRoute =
+  AdmiraltyChartsPublicationRouteImport.update({
+    id: '/admiralty-charts-publication',
+    path: '/admiralty-charts-publication',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ArmedMenOnboardRoute = ArmedMenOnboardRouteImport.update({
   id: '/armed-men-onboard',
   path: '/armed-men-onboard',
@@ -290,6 +297,7 @@ const ApiPublicSendDueRemindersRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admiralty-charts-publication': typeof AdmiraltyChartsPublicationRoute
   '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
@@ -337,6 +345,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admiralty-charts-publication': typeof AdmiraltyChartsPublicationRoute
   '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
@@ -386,6 +395,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/admiralty-charts-publication': typeof AdmiraltyChartsPublicationRoute
   '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
   '/book': typeof BookRoute
@@ -435,6 +445,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admiralty-charts-publication'
     | '/armed-men-onboard'
     | '/auth'
     | '/book'
@@ -482,6 +493,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/admiralty-charts-publication'
     | '/armed-men-onboard'
     | '/auth'
     | '/book'
@@ -530,6 +542,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/admiralty-charts-publication'
     | '/armed-men-onboard'
     | '/auth'
     | '/book'
@@ -579,6 +592,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AdmiraltyChartsPublicationRoute: typeof AdmiraltyChartsPublicationRoute
   ArmedMenOnboardRoute: typeof ArmedMenOnboardRoute
   AuthRoute: typeof AuthRoute
   BookRoute: typeof BookRoute
@@ -631,6 +645,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admiralty-charts-publication': {
+      id: '/admiralty-charts-publication'
+      path: '/admiralty-charts-publication'
+      fullPath: '/admiralty-charts-publication'
+      preLoaderRoute: typeof AdmiraltyChartsPublicationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/armed-men-onboard': {
@@ -978,6 +999,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AdmiraltyChartsPublicationRoute: AdmiraltyChartsPublicationRoute,
   ArmedMenOnboardRoute: ArmedMenOnboardRoute,
   AuthRoute: AuthRoute,
   BookRoute: BookRoute,
