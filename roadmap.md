@@ -46,7 +46,7 @@
 - [x] Add a dedicated Ship Chandelling page using all substantive copy and imagery from the published source page
 - [x] Add a dedicated Port Stevedores page using all substantive copy and imagery from the published source page
 - [x] Add a dedicated Ship Agency / Husbandry page using all substantive copy and imagery from the published source page
-- [ ] Add and verify a dedicated Admiralty Charts Publication page with original copy, imagery, navigation links and sitemap entry
+- [x] Add and verify a dedicated Admiralty Charts Publication page with original copy, imagery, navigation links and sitemap entry
 
 ## Invite-only admin access + booking status (Sep 20)
 - [x] Invite-only staff accounts: Super Admin invites by email (temp password), resend invite, block access (src/lib/staff-admin.functions.ts, staff.tsx)
