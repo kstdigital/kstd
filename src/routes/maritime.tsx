@@ -112,6 +112,7 @@ const SERVICES = [
     "Security Boat Services",
     "Escort and patrol services for vessel protection and maritime safety.",
     securityBoat,
+    "/security-boat-services",
   ],
   [
     "Ship Spare Parts Supply & Repairs",

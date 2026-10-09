@@ -15,6 +15,7 @@ const SERVICES_LINKS = [
   { label: "Armed Men Onboard", href: "/armed-men-onboard" },
   { label: "Mooring Ropes Supply", href: "/mooring-ropes-supply" },
   { label: "Admiralty Charts Publication", href: "/admiralty-charts-publication" },
+  { label: "Security Boat Services", href: "/security-boat-services" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
@@ -41,6 +42,7 @@ type RouteLink =
   | "/armed-men-onboard"
   | "/mooring-ropes-supply"
   | "/admiralty-charts-publication"
+  | "/security-boat-services"
   | "/construction"
   | "/logistics"
   | "/oil-gas"
@@ -61,6 +63,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/armed-men-onboard",
   "/mooring-ropes-supply",
   "/admiralty-charts-publication",
+  "/security-boat-services",
   "/construction",
   "/logistics",
   "/oil-gas",
