@@ -15,6 +15,7 @@ const ROUTE_LINKS = [
   "/armed-men-onboard",
   "/mooring-ropes-supply",
   "/admiralty-charts-publication",
+  "/security-boat-services",
 ] as const;
 
 type ServiceRouteLink = (typeof ROUTE_LINKS)[number];

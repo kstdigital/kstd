@@ -27,6 +27,7 @@ import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-s
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as SecurityBoatServicesRouteImport } from './routes/security-boat-services'
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
 import { Route as ShipManagementRouteImport } from './routes/ship-management'
@@ -145,6 +146,11 @@ const PortStevedoresRoute = PortStevedoresRouteImport.update({
 const RequestRoute = RequestRouteImport.update({
   id: '/request',
   path: '/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityBoatServicesRoute = SecurityBoatServicesRouteImport.update({
+  id: '/security-boat-services',
+  path: '/security-boat-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShipAgencyHusbandryRoute = ShipAgencyHusbandryRouteImport.update({
@@ -312,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
+  '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/ship-management': typeof ShipManagementRoute
@@ -360,6 +367,7 @@ export interface FileRoutesByTo {
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
+  '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/ship-management': typeof ShipManagementRoute
@@ -410,6 +418,7 @@ export interface FileRoutesById {
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/request': typeof RequestRoute
+  '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/ship-management': typeof ShipManagementRoute
@@ -460,6 +469,7 @@ export interface FileRouteTypes {
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
+    | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/ship-management'
@@ -508,6 +518,7 @@ export interface FileRouteTypes {
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
+    | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/ship-management'
@@ -557,6 +568,7 @@ export interface FileRouteTypes {
     | '/oil-gas'
     | '/port-stevedores'
     | '/request'
+    | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/ship-management'
@@ -607,6 +619,7 @@ export interface RootRouteChildren {
   OilGasRoute: typeof OilGasRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   RequestRoute: typeof RequestRoute
+  SecurityBoatServicesRoute: typeof SecurityBoatServicesRoute
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
   ShipManagementRoute: typeof ShipManagementRoute
@@ -750,6 +763,13 @@ declare module '@tanstack/react-router' {
       path: '/request'
       fullPath: '/request'
       preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security-boat-services': {
+      id: '/security-boat-services'
+      path: '/security-boat-services'
+      fullPath: '/security-boat-services'
+      preLoaderRoute: typeof SecurityBoatServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ship-agency-husbandry': {
@@ -1014,6 +1034,7 @@ const rootRouteChildren: RootRouteChildren = {
   OilGasRoute: OilGasRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   RequestRoute: RequestRoute,
+  SecurityBoatServicesRoute: SecurityBoatServicesRoute,
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
   ShipManagementRoute: ShipManagementRoute,
