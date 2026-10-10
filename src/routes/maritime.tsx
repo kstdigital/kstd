@@ -118,6 +118,7 @@ const SERVICES = [
     "Ship Spare Parts Supply & Repairs",
     "Sourcing and installation of quality spare parts with skilled repair support.",
     spares,
+    "/ship-spare-parts-supply-repairs",
   ],
   [
     "Bonded Terminal",
