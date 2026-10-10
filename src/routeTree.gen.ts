@@ -31,6 +31,7 @@ import { Route as SecurityBoatServicesRouteImport } from './routes/security-boat
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
 import { Route as ShipManagementRouteImport } from './routes/ship-management'
+import { Route as ShipSparePartsSupplyRepairsRouteImport } from './routes/ship-spare-parts-supply-repairs'
 import { Route as SludgeSlopRemovalRouteImport } from './routes/sludge-slop-removal'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
@@ -168,6 +169,12 @@ const ShipManagementRoute = ShipManagementRouteImport.update({
   path: '/ship-management',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShipSparePartsSupplyRepairsRoute =
+  ShipSparePartsSupplyRepairsRouteImport.update({
+    id: '/ship-spare-parts-supply-repairs',
+    path: '/ship-spare-parts-supply-repairs',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SludgeSlopRemovalRoute = SludgeSlopRemovalRouteImport.update({
   id: '/sludge-slop-removal',
   path: '/sludge-slop-removal',
@@ -322,6 +329,7 @@ export interface FileRoutesByFullPath {
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/ship-management': typeof ShipManagementRoute
+  '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -371,6 +379,7 @@ export interface FileRoutesByTo {
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/ship-management': typeof ShipManagementRoute
+  '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -422,6 +431,7 @@ export interface FileRoutesById {
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
   '/ship-management': typeof ShipManagementRoute
+  '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
@@ -473,6 +483,7 @@ export interface FileRouteTypes {
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/ship-management'
+    | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
     | '/track'
@@ -522,6 +533,7 @@ export interface FileRouteTypes {
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/ship-management'
+    | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
     | '/track'
@@ -572,6 +584,7 @@ export interface FileRouteTypes {
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
     | '/ship-management'
+    | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
     | '/track'
@@ -623,6 +636,7 @@ export interface RootRouteChildren {
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
   ShipManagementRoute: typeof ShipManagementRoute
+  ShipSparePartsSupplyRepairsRoute: typeof ShipSparePartsSupplyRepairsRoute
   SludgeSlopRemovalRoute: typeof SludgeSlopRemovalRoute
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
@@ -791,6 +805,13 @@ declare module '@tanstack/react-router' {
       path: '/ship-management'
       fullPath: '/ship-management'
       preLoaderRoute: typeof ShipManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ship-spare-parts-supply-repairs': {
+      id: '/ship-spare-parts-supply-repairs'
+      path: '/ship-spare-parts-supply-repairs'
+      fullPath: '/ship-spare-parts-supply-repairs'
+      preLoaderRoute: typeof ShipSparePartsSupplyRepairsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sludge-slop-removal': {
@@ -1038,6 +1059,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
   ShipManagementRoute: ShipManagementRoute,
+  ShipSparePartsSupplyRepairsRoute: ShipSparePartsSupplyRepairsRoute,
   SludgeSlopRemovalRoute: SludgeSlopRemovalRoute,
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
