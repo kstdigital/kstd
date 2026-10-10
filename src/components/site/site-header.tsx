@@ -5,18 +5,6 @@ import kingLogo from "@/assets/king-logo.png";
 
 const SERVICES_LINKS = [
   { label: "Maritime", href: "/maritime" },
-  { label: "Ship Chandelling", href: "/ship-chandelling" },
-  { label: "Port Stevedores", href: "/port-stevedores" },
-  { label: "Ship Agency / Husbandry", href: "/ship-agency-husbandry" },
-  { label: "Underwater Services", href: "/underwater-services" },
-  { label: "Sludge/Slop Removal", href: "/sludge-slop-removal" },
-  { label: "Bunker & Fresh Water", href: "/bunker-fresh-water-supply" },
-  { label: "Ship Management", href: "/ship-management" },
-  { label: "Armed Men Onboard", href: "/armed-men-onboard" },
-  { label: "Mooring Ropes Supply", href: "/mooring-ropes-supply" },
-  { label: "Admiralty Charts Publication", href: "/admiralty-charts-publication" },
-  { label: "Security Boat Services", href: "/security-boat-services" },
-  { label: "Ship Spare Parts Supply & Repairs", href: "/ship-spare-parts-supply-repairs" },
   { label: "Logistics", href: "/logistics" },
   { label: "Oil & Gas", href: "/oil-gas" },
   { label: "Construction", href: "/construction" },
