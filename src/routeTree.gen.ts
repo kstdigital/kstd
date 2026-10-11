@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdmiraltyChartsPublicationRouteImport } from './routes/admiralty-charts-publication'
 import { Route as ArmedMenOnboardRouteImport } from './routes/armed-men-onboard'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BondedTerminalRouteImport } from './routes/bonded-terminal'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BookShipmentRouteImport } from './routes/book-shipment'
 import { Route as BunkerFreshWaterSupplyRouteImport } from './routes/bunker-fresh-water-supply'
@@ -87,6 +88,11 @@ const ArmedMenOnboardRoute = ArmedMenOnboardRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BondedTerminalRoute = BondedTerminalRouteImport.update({
+  id: '/bonded-terminal',
+  path: '/bonded-terminal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookRoute = BookRouteImport.update({
@@ -313,6 +319,7 @@ export interface FileRoutesByFullPath {
   '/admiralty-charts-publication': typeof AdmiraltyChartsPublicationRoute
   '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
+  '/bonded-terminal': typeof BondedTerminalRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/admiralty-charts-publication': typeof AdmiraltyChartsPublicationRoute
   '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
+  '/bonded-terminal': typeof BondedTerminalRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
@@ -415,6 +423,7 @@ export interface FileRoutesById {
   '/admiralty-charts-publication': typeof AdmiraltyChartsPublicationRoute
   '/armed-men-onboard': typeof ArmedMenOnboardRoute
   '/auth': typeof AuthRoute
+  '/bonded-terminal': typeof BondedTerminalRoute
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
@@ -467,6 +476,7 @@ export interface FileRouteTypes {
     | '/admiralty-charts-publication'
     | '/armed-men-onboard'
     | '/auth'
+    | '/bonded-terminal'
     | '/book'
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
@@ -517,6 +527,7 @@ export interface FileRouteTypes {
     | '/admiralty-charts-publication'
     | '/armed-men-onboard'
     | '/auth'
+    | '/bonded-terminal'
     | '/book'
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
@@ -568,6 +579,7 @@ export interface FileRouteTypes {
     | '/admiralty-charts-publication'
     | '/armed-men-onboard'
     | '/auth'
+    | '/bonded-terminal'
     | '/book'
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
@@ -620,6 +632,7 @@ export interface RootRouteChildren {
   AdmiraltyChartsPublicationRoute: typeof AdmiraltyChartsPublicationRoute
   ArmedMenOnboardRoute: typeof ArmedMenOnboardRoute
   AuthRoute: typeof AuthRoute
+  BondedTerminalRoute: typeof BondedTerminalRoute
   BookRoute: typeof BookRoute
   BookShipmentRoute: typeof BookShipmentRoute
   BunkerFreshWaterSupplyRoute: typeof BunkerFreshWaterSupplyRoute
@@ -693,6 +706,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bonded-terminal': {
+      id: '/bonded-terminal'
+      path: '/bonded-terminal'
+      fullPath: '/bonded-terminal'
+      preLoaderRoute: typeof BondedTerminalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book': {
@@ -1043,6 +1063,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdmiraltyChartsPublicationRoute: AdmiraltyChartsPublicationRoute,
   ArmedMenOnboardRoute: ArmedMenOnboardRoute,
   AuthRoute: AuthRoute,
+  BondedTerminalRoute: BondedTerminalRoute,
   BookRoute: BookRoute,
   BookShipmentRoute: BookShipmentRoute,
   BunkerFreshWaterSupplyRoute: BunkerFreshWaterSupplyRoute,

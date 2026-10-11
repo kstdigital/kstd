@@ -49,6 +49,7 @@
 - [x] Add and verify a dedicated Admiralty Charts Publication page with original copy, imagery, navigation links and sitemap entry
 - [x] Add and verify Security Boat Services using original copy and image, linked from Maritime, navigation, footer and sitemap
 - [x] Add and verify Ship Spare Parts Supply & Repairs with original copy and image, linked from Maritime, navigation, footer and sitemap
+- [x] Add and verify Bonded Terminal with original copy and image, linked from Logistics, footer and sitemap
 
 ## Invite-only admin access + booking status (Sep 20)
 - [x] Invite-only staff accounts: Super Admin invites by email (temp password), resend invite, block access (src/lib/staff-admin.functions.ts, staff.tsx)

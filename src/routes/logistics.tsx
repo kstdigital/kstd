@@ -47,6 +47,7 @@ const FEATURED = [
     blurb: "Secure bonded storage and handling solutions for vessels and cargo in transit.",
     image: bonded,
     alt: "Bonded terminal storage area",
+    to: "/bonded-terminal",
   },
 ] as const;
 
