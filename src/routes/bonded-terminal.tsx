@@ -216,7 +216,7 @@ function BondedTerminalPage() {
         {SECTIONS.map((section, index) => (
           <section key={section.title || index} className={index % 2 === 1 ? "border-y border-border bg-secondary/40" : "border-b border-border"}>
             <div className={`${shell} py-12 sm:py-14 md:py-20`}>
-              <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+              <div className={section.title ? "grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16" : "grid gap-6"}>
                 {section.title ? <h2 className="min-w-0 break-words font-display text-2xl uppercase leading-tight sm:text-3xl">{section.title}</h2> : null}
                 <div className={section.title ? "min-w-0 space-y-5" : "max-w-4xl space-y-5"}>
                   {section.blocks.map((block, blockIndex) => block.type === "list" ? (
