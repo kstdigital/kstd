@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 
 const ROUTE_LINKS = [
+  "/bonded-terminal",
   "/ship-chandelling",
   "/port-stevedores",
   "/ship-agency-husbandry",
