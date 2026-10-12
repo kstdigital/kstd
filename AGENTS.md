@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Public service-detail pages use dedicated top-level routes and retain source-site copy verbatim, because each service must remain independently shareable and indexable.
+- Logistics overview cards retain original source-site detail links until dedicated local service pages exist, so readers can access the full information without broken local routes.

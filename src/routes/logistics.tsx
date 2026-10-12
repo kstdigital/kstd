@@ -1,24 +1,30 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ServicePageLayout } from "@/components/site/service-page";
-import freight from "@/assets/site/l-freight.jpg";
-import warehouse from "@/assets/site/l-warehouse.jpg";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Phone } from "lucide-react";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import { Button } from "@/components/ui/button";
+import multimodal from "@/assets/site/logistics-multimodal-transport.jpg.asset.json";
+import customs from "@/assets/site/logistics-customs-clearance.jpg.asset.json";
+import warehousing from "@/assets/site/logistics-warehousing-storage.jpg.asset.json";
+import freight from "@/assets/site/logistics-freight-forwarding.jpg.asset.json";
+import lastMile from "@/assets/site/logistics-last-mile-delivery.jpg.asset.json";
+import consolidation from "@/assets/site/logistics-cargo-consolidation.jpg.asset.json";
+import projectCargo from "@/assets/site/logistics-project-cargo-handling.jpg.asset.json";
+import distribution from "@/assets/site/logistics-distribution-services.jpg.asset.json";
+import containers from "@/assets/site/logistics-container-handling-drayage.jpg.asset.json";
+import crossBorder from "@/assets/site/logistics-cross-border-logistics.jpg.asset.json";
+import consulting from "@/assets/site/logistics-logistics-consulting.jpg.asset.json";
 import bonded from "@/assets/site/m-bonded.jpg";
+
+const description = "End-to-end logistics services from King Shipping Trading: freight forwarding, customs clearance, warehousing, multimodal transport and last-mile delivery.";
 
 export const Route = createFileRoute("/logistics")({
   head: () => ({
     meta: [
-      { title: "Logistics — King Shipping Trading" },
-      {
-        name: "description",
-        content:
-          "Freight forwarding and cargo handling by sea, land and air — end-to-end movement of your goods from origin to final delivery, with bonded storage and real-time tracking.",
-      },
-      { property: "og:title", content: "Logistics — Seamless Freight and Cargo Solutions" },
-      {
-        property: "og:description",
-        content:
-          "Freight forwarding and cargo handling by sea, land and air, moving your goods from origin to final delivery.",
-      },
+      { title: "Logistics Services — King Shipping Trading" },
+      { name: "description", content: description },
+      { property: "og:title", content: "Logistics Services — King Shipping Trading" },
+      { property: "og:description", content: description },
       { property: "og:url", content: "https://kingshippingtradings.com/logistics" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,71 +34,95 @@ export const Route = createFileRoute("/logistics")({
   component: LogisticsPage,
 });
 
-const FEATURED = [
-  {
-    title: "Freight Forwarding",
-    blurb:
-      "Freight forwarding by sea, land and air — one coordinated network moving your goods from origin to final delivery.",
-    image: freight,
-    alt: "Freight being moved through a terminal",
-  },
-  {
-    title: "Cargo Handling",
-    blurb: "Professional cargo handling by sea, land and air, managed end to end.",
-    image: warehouse,
-    alt: "Cargo handled inside a warehouse facility",
-  },
-  {
-    title: "Bonded Terminal",
-    blurb: "Secure bonded storage and handling solutions for vessels and cargo in transit.",
-    image: bonded,
-    alt: "Bonded terminal storage area",
-    to: "/bonded-terminal",
-  },
+const SERVICES = [
+  { title: "Multimodal Transport", blurb: "Integrated transport combining sea, land, and rail for efficient cargo delivery.", image: multimodal.url, slug: "multimodal-transport" },
+  { title: "Customs Clearance", blurb: "Fast and compliant clearance of goods through port and border authorities.", image: customs.url, slug: "customs-clearance" },
+  { title: "Warehousing & Storage", blurb: "Secure storage solutions with inventory control and real-time access.", image: warehousing.url, slug: "warehousing-storage" },
+  { title: "Freight Forwarding", blurb: "Coordinating international and domestic cargo movement by sea, air, or land.", image: freight.url, slug: "freight-forwarding" },
+  { title: "Last-Mile Delivery", blurb: "Reliable final stage delivery of goods directly to their destination.", image: lastMile.url, slug: "last-mile-delivery" },
+  { title: "Cargo Consolidation", blurb: "Combining smaller shipments for cost-effective and efficient transport.", image: consolidation.url, slug: "cargo-consolidation" },
+  { title: "Project Cargo Handling", blurb: "Specialized logistics for oversized, heavy, or time-critical shipments.", image: projectCargo.url, slug: "project-cargo-handling" },
+  { title: "Distribution Services", blurb: "Timely and accurate distribution of goods to retailers or end users.", image: distribution.url, slug: "distribution-services" },
+  { title: "Container Handling & Drayage", blurb: "Transport and management of containers between ports and inland facilities.", image: containers.url, slug: "container-handling-drayage" },
+  { title: "Cross-Border Logistics", blurb: "Hassle free coordination of cargo movement between international borders", image: crossBorder.url, slug: "cross-border-logistic" },
+  { title: "Logistics Consulting", blurb: "Expert planning and strategy to streamline your supply chain operations", image: consulting.url, slug: "logistics-consulting" },
 ] as const;
 
-const SERVICES = [
-  [
-    "End-to-End Movement",
-    "From origin to final delivery, your goods move through one coordinated logistics network.",
-  ],
-  [
-    "Global Reach",
-    "With a strategic presence across Africa, Asia, Europe, and South America, we serve clients worldwide.",
-  ],
-  ["Real-Time Tracking", "Follow your shipment at every stage with our real-time tracking system."],
-] as const;
+const shell = "mx-auto w-full max-w-[1400px] px-4 sm:px-5 md:px-6 lg:px-10";
+const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-primary";
 
 function LogisticsPage() {
   return (
-    <ServicePageLayout
-      eyebrow="Seamless freight and cargo solutions"
-      title="Your goods, moved end to end"
-      lede="Freight forwarding and cargo handling by sea, land and air — one coordinated network from origin to final delivery."
-      heroImage={freight}
-      heroAlt="Freight containers being moved through a terminal"
-      facts={[
-        ["Head office", "Lagos, Nigeria"],
-        ["Modes", "Sea · Land · Air"],
-        ["Coverage", "Africa, Asia, Europe, South America"],
-        ["Visibility", "Real-time tracking"],
-      ]}
-      statement="One coordinated network, from origin to final delivery."
-      statementBody={[
-        "We provide freight forwarding and cargo handling by sea, land and air — moving your goods through a single coordinated logistics network from origin to final delivery, with secure bonded storage where it is needed.",
-        "With a strategic presence across Africa, Asia, Europe, and South America, we serve clients worldwide, and our real-time tracking system lets you follow your shipment at every stage.",
-      ]}
-      statementImage={warehouse}
-      statementAlt="Cargo stored and handled inside a warehouse facility"
-      capabilitiesLabel="Logistics services"
-      featured={FEATURED}
-      services={SERVICES}
-      ctaHeading="Request a quote for your next shipment"
-      related={[
-        { to: "/maritime", label: "Maritime Services" },
-        { to: "/oil-gas", label: "Oil & Gas" },
-        { to: "/construction", label: "Construction" },
-      ]}
-    />
+    <div className="min-h-screen overflow-x-hidden bg-background">
+      <SiteHeader />
+      <main>
+        <section className="relative overflow-hidden bg-foreground text-background">
+          <img src={freight.url} alt="Freight forwarding and cargo transport" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} fetchPriority="high" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/95 via-foreground/80 to-foreground/40" />
+          <div className={`${shell} relative py-12 sm:py-16 md:py-20`}>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/70">Smart, Fast, and Flexible Logistics Solutions</p>
+            <h1 className="mt-5 max-w-4xl font-display text-4xl uppercase leading-tight sm:text-5xl md:text-6xl">Logistics Services</h1>
+            <h2 className="mt-6 max-w-3xl font-display text-xl uppercase leading-tight sm:text-2xl md:text-3xl">Smart, Scalable Logistics for a Connected World</h2>
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-background/85 md:text-lg">At King Shipping Trading, we deliver end-to-end logistics services tailored to meet the demands of modern global trade. Whether you’re moving goods across borders, managing complex supply chains, or distributing products locally, our expert team ensures efficiency, reliability, and transparency at every stage. From freight forwarding and customs clearance to warehousing, multimodal transport, and last mile delivery.</p>
+          </div>
+        </section>
+
+        <section className={`${shell} py-12 sm:py-16 md:py-20`}>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className={eyebrow}>Logistics services</h2>
+            <span className="font-display text-xs uppercase text-muted-foreground">11 services</span>
+          </div>
+          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
+            {SERVICES.map((service, index) => (
+              <article key={service.slug} className="group flex min-w-0 flex-col border-b border-border pb-6">
+                <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
+                </a>
+                <p className="mt-5 font-display text-xs text-primary">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 break-words font-display text-xl uppercase leading-tight">{service.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground">{service.blurb}</p>
+                <Button asChild variant="link" className="mt-auto h-auto w-fit justify-start px-0 pt-5 text-xs font-semibold uppercase tracking-[0.12em]">
+                  <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></a>
+                </Button>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-y border-border bg-secondary/40">
+          <div className={`${shell} grid gap-8 py-12 md:grid-cols-2 md:items-center md:py-16`}>
+            <img src={bonded} alt="Bonded terminal storage area" width={800} height={500} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <div>
+              <h2 className="font-display text-2xl uppercase sm:text-3xl">Bonded Terminal</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">Secure bonded storage and handling solutions for vessels and cargo in transit.</p>
+              <Button asChild variant="link" className="mt-4 h-auto px-0 text-xs font-semibold uppercase tracking-[0.12em]"><Link to="/bonded-terminal">View service <ArrowRight aria-hidden /></Link></Button>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${shell} py-12 md:py-16`}>
+          <h2 className={eyebrow}>Other divisions</h2>
+          <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
+            {([{ to: "/maritime", label: "Maritime Services" }, { to: "/oil-gas", label: "Oil & Gas" }, { to: "/construction", label: "Construction" }] as const).map((item) => (
+              <Button key={item.to} asChild variant="ghost" className="h-auto justify-between whitespace-normal bg-background px-6 py-7 text-left font-display text-lg uppercase"><Link to={item.to}>{item.label}<ArrowRight className="text-primary" aria-hidden /></Link></Button>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-primary text-primary-foreground">
+          <div className={`${shell} grid gap-8 py-12 md:grid-cols-2 md:items-center md:py-16`}>
+            <img src={distribution.url} alt="Distribution services" className="aspect-[16/10] w-full object-cover" loading="lazy" width={800} height={500} />
+            <div>
+              <h2 className="font-display text-3xl uppercase sm:text-4xl">Request A Quote</h2>
+              <div className="mt-7 flex flex-wrap gap-4">
+                <Button asChild variant="secondary" className="h-auto whitespace-normal px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em]"><Link to="/request">Get A Quote <ArrowRight aria-hidden /></Link></Button>
+                <Button asChild variant="ghost" className="h-auto whitespace-normal border border-primary-foreground/60 px-5 py-4 text-xs font-semibold"><a href="tel:+2349161251826"><Phone aria-hidden /> +234 916 125 1826</a></Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
