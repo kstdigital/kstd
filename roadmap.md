@@ -71,3 +71,5 @@
 - [ ] Stage 3: country/port pages — needs user-approved copy
 
 - [x] Add and verify Customs Clearance with original copy and image, linked from Logistics, footer and sitemap
+
+- [ ] Add and verify Warehousing & Storage with original copy and image, linked from Logistics, footer and sitemap
