@@ -77,6 +77,8 @@ function LogisticsPage() {
               <article key={service.slug} className="group flex min-w-0 flex-col border-b border-border pb-6">
                   {service.slug === "multimodal-transport" ? <Link to="/multimodal-transport" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
+                  </Link> : service.slug === "customs-clearance" ? <Link to="/customs-clearance" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
                   </Link> : <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
                   </a>}
@@ -84,7 +86,7 @@ function LogisticsPage() {
                 <h3 className="mt-3 break-words font-display text-xl uppercase leading-tight">{service.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{service.blurb}</p>
                 <Button asChild variant="link" className="mt-auto h-auto w-fit justify-start px-0 pt-5 text-xs font-semibold uppercase tracking-[0.12em]">
-                   {service.slug === "multimodal-transport" ? <Link to="/multimodal-transport" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></a>}
+                   {service.slug === "multimodal-transport" ? <Link to="/multimodal-transport" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "customs-clearance" ? <Link to="/customs-clearance" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></a>}
                 </Button>
               </article>
             ))}

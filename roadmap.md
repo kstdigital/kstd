@@ -69,3 +69,5 @@
 - [x] Stage 1: canonical URLs on kingshippingtradings.com, sitemap, company info for Google
 - [ ] Stage 2: SEO audit report (keywords, competitors, 30-day plan) — needs domain live
 - [ ] Stage 3: country/port pages — needs user-approved copy
+
+- [x] Add and verify Customs Clearance with original copy and image, linked from Logistics, footer and sitemap
