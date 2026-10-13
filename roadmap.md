@@ -51,7 +51,7 @@
 - [x] Add and verify Ship Spare Parts Supply & Repairs with original copy and image, linked from Maritime, navigation, footer and sitemap
 - [x] Add and verify Bonded Terminal with original copy and image, linked from Logistics, footer and sitemap
 - [x] Update Logistics Services with the supplied source-page information and images, and verify the page
-- [ ] Add and verify Multimodal Transport with original copy and image, linked from Logistics, footer and sitemap
+- [x] Add and verify Multimodal Transport with original copy and image, linked from Logistics, footer and sitemap
 
 ## Invite-only admin access + booking status (Sep 20)
 - [x] Invite-only staff accounts: Super Admin invites by email (temp password), resend invite, block access (src/lib/staff-admin.functions.ts, staff.tsx)
