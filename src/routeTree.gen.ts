@@ -39,6 +39,7 @@ import { Route as SludgeSlopRemovalRouteImport } from './routes/sludge-slop-remo
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
+import { Route as WarehousingStorageRouteImport } from './routes/warehousing-storage'
 import { Route as AuthenticatedAiSettingsRouteImport } from './routes/_authenticated/ai-settings'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -213,6 +214,11 @@ const UnderwaterServicesRoute = UnderwaterServicesRouteImport.update({
   path: '/underwater-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WarehousingStorageRoute = WarehousingStorageRouteImport.update({
+  id: '/warehousing-storage',
+  path: '/warehousing-storage',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAiSettingsRoute = AuthenticatedAiSettingsRouteImport.update({
   id: '/ai-settings',
   path: '/ai-settings',
@@ -355,6 +361,7 @@ export interface FileRoutesByFullPath {
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
+  '/warehousing-storage': typeof WarehousingStorageRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -408,6 +415,7 @@ export interface FileRoutesByTo {
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
+  '/warehousing-storage': typeof WarehousingStorageRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -463,6 +471,7 @@ export interface FileRoutesById {
   '/status': typeof StatusRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
+  '/warehousing-storage': typeof WarehousingStorageRoute
   '/_authenticated/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -518,6 +527,7 @@ export interface FileRouteTypes {
     | '/status'
     | '/track'
     | '/underwater-services'
+    | '/warehousing-storage'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/status'
     | '/track'
     | '/underwater-services'
+    | '/warehousing-storage'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -625,6 +636,7 @@ export interface FileRouteTypes {
     | '/status'
     | '/track'
     | '/underwater-services'
+    | '/warehousing-storage'
     | '/_authenticated/ai-settings'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -680,6 +692,7 @@ export interface RootRouteChildren {
   StatusRoute: typeof StatusRoute
   TrackRoute: typeof TrackRoute
   UnderwaterServicesRoute: typeof UnderwaterServicesRoute
+  WarehousingStorageRoute: typeof WarehousingStorageRoute
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
   PortsIdRoute: typeof PortsIdRoute
@@ -900,6 +913,13 @@ declare module '@tanstack/react-router' {
       path: '/underwater-services'
       fullPath: '/underwater-services'
       preLoaderRoute: typeof UnderwaterServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/warehousing-storage': {
+      id: '/warehousing-storage'
+      path: '/warehousing-storage'
+      fullPath: '/warehousing-storage'
+      preLoaderRoute: typeof WarehousingStorageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/ai-settings': {
@@ -1127,6 +1147,7 @@ const rootRouteChildren: RootRouteChildren = {
   StatusRoute: StatusRoute,
   TrackRoute: TrackRoute,
   UnderwaterServicesRoute: UnderwaterServicesRoute,
+  WarehousingStorageRoute: WarehousingStorageRoute,
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
   PortsIdRoute: PortsIdRoute,
