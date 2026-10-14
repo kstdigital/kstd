@@ -72,4 +72,4 @@
 
 - [x] Add and verify Customs Clearance with original copy and image, linked from Logistics, footer and sitemap
 
-- [ ] Add and verify Warehousing & Storage with original copy and image, linked from Logistics, footer and sitemap
+- [x] Add and verify Warehousing & Storage with original copy and image, linked from Logistics, footer and sitemap
