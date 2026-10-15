@@ -23,6 +23,7 @@ import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
+import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
@@ -132,6 +133,11 @@ const CustomsClearanceRoute = CustomsClearanceRouteImport.update({
 const FreightForwardingRoute = FreightForwardingRouteImport.update({
   id: '/freight-forwarding',
   path: '/freight-forwarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
+  id: '/last-mile-delivery',
+  path: '/last-mile-delivery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogisticsRoute = LogisticsRouteImport.update({
@@ -351,6 +357,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
@@ -406,6 +413,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
@@ -463,6 +471,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
@@ -520,6 +529,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/customs-clearance'
     | '/freight-forwarding'
+    | '/last-mile-delivery'
     | '/logistics'
     | '/map'
     | '/maritime'
@@ -575,6 +585,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/customs-clearance'
     | '/freight-forwarding'
+    | '/last-mile-delivery'
     | '/logistics'
     | '/map'
     | '/maritime'
@@ -631,6 +642,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/customs-clearance'
     | '/freight-forwarding'
+    | '/last-mile-delivery'
     | '/logistics'
     | '/map'
     | '/maritime'
@@ -688,6 +700,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
+  LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
   MapRoute: typeof MapRoute
   MaritimeRoute: typeof MaritimeRoute
@@ -814,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/freight-forwarding'
       fullPath: '/freight-forwarding'
       preLoaderRoute: typeof FreightForwardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/last-mile-delivery': {
+      id: '/last-mile-delivery'
+      path: '/last-mile-delivery'
+      fullPath: '/last-mile-delivery'
+      preLoaderRoute: typeof LastMileDeliveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logistics': {
@@ -1151,6 +1171,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   FreightForwardingRoute: FreightForwardingRoute,
+  LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
   MapRoute: MapRoute,
   MaritimeRoute: MaritimeRoute,
