@@ -19,6 +19,7 @@ import { Route as BondedTerminalRouteImport } from './routes/bonded-terminal'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as BookShipmentRouteImport } from './routes/book-shipment'
 import { Route as BunkerFreshWaterSupplyRouteImport } from './routes/bunker-fresh-water-supply'
+import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolidation'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
@@ -113,6 +114,11 @@ const BookShipmentRoute = BookShipmentRouteImport.update({
 const BunkerFreshWaterSupplyRoute = BunkerFreshWaterSupplyRouteImport.update({
   id: '/bunker-fresh-water-supply',
   path: '/bunker-fresh-water-supply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CargoConsolidationRoute = CargoConsolidationRouteImport.update({
+  id: '/cargo-consolidation',
+  path: '/cargo-consolidation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConstructionRoute = ConstructionRouteImport.update({
@@ -353,6 +359,7 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
+  '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
@@ -409,6 +416,7 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
+  '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
@@ -467,6 +475,7 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
+  '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
@@ -525,6 +534,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
+    | '/cargo-consolidation'
     | '/construction'
     | '/contact'
     | '/customs-clearance'
@@ -581,6 +591,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
+    | '/cargo-consolidation'
     | '/construction'
     | '/contact'
     | '/customs-clearance'
@@ -638,6 +649,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
+    | '/cargo-consolidation'
     | '/construction'
     | '/contact'
     | '/customs-clearance'
@@ -696,6 +708,7 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   BookShipmentRoute: typeof BookShipmentRoute
   BunkerFreshWaterSupplyRoute: typeof BunkerFreshWaterSupplyRoute
+  CargoConsolidationRoute: typeof CargoConsolidationRoute
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
@@ -799,6 +812,13 @@ declare module '@tanstack/react-router' {
       path: '/bunker-fresh-water-supply'
       fullPath: '/bunker-fresh-water-supply'
       preLoaderRoute: typeof BunkerFreshWaterSupplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cargo-consolidation': {
+      id: '/cargo-consolidation'
+      path: '/cargo-consolidation'
+      fullPath: '/cargo-consolidation'
+      preLoaderRoute: typeof CargoConsolidationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/construction': {
@@ -1167,6 +1187,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   BookShipmentRoute: BookShipmentRoute,
   BunkerFreshWaterSupplyRoute: BunkerFreshWaterSupplyRoute,
+  CargoConsolidationRoute: CargoConsolidationRoute,
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
