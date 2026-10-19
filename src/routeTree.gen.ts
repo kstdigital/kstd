@@ -27,6 +27,7 @@ import { Route as CrewChangeTransportationRouteImport } from './routes/crew-chan
 import { Route as CrossBorderLogisticRouteImport } from './routes/cross-border-logistic'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
+import { Route as EmergencyResponseSupportRouteImport } from './routes/emergency-response-support'
 import { Route as EquipmentSupplyRouteImport } from './routes/equipment-supply'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
 import { Route as FuelLubricantDeliveryRouteImport } from './routes/fuel-lubricant-delivery'
@@ -171,6 +172,12 @@ const DistributionServicesRoute = DistributionServicesRouteImport.update({
   path: '/distribution-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmergencyResponseSupportRoute =
+  EmergencyResponseSupportRouteImport.update({
+    id: '/emergency-response-support',
+    path: '/emergency-response-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EquipmentSupplyRoute = EquipmentSupplyRouteImport.update({
   id: '/equipment-supply',
   path: '/equipment-supply',
@@ -448,6 +455,7 @@ export interface FileRoutesByFullPath {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/emergency-response-support': typeof EmergencyResponseSupportRoute
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
@@ -518,6 +526,7 @@ export interface FileRoutesByTo {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/emergency-response-support': typeof EmergencyResponseSupportRoute
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
@@ -590,6 +599,7 @@ export interface FileRoutesById {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/emergency-response-support': typeof EmergencyResponseSupportRoute
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
@@ -662,6 +672,7 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/emergency-response-support'
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
@@ -732,6 +743,7 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/emergency-response-support'
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
@@ -803,6 +815,7 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/emergency-response-support'
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
@@ -875,6 +888,7 @@ export interface RootRouteChildren {
   CrossBorderLogisticRoute: typeof CrossBorderLogisticRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
+  EmergencyResponseSupportRoute: typeof EmergencyResponseSupportRoute
   EquipmentSupplyRoute: typeof EquipmentSupplyRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
   FuelLubricantDeliveryRoute: typeof FuelLubricantDeliveryRoute
@@ -1040,6 +1054,13 @@ declare module '@tanstack/react-router' {
       path: '/distribution-services'
       fullPath: '/distribution-services'
       preLoaderRoute: typeof DistributionServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency-response-support': {
+      id: '/emergency-response-support'
+      path: '/emergency-response-support'
+      fullPath: '/emergency-response-support'
+      preLoaderRoute: typeof EmergencyResponseSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/equipment-supply': {
@@ -1458,6 +1479,7 @@ const rootRouteChildren: RootRouteChildren = {
   CrossBorderLogisticRoute: CrossBorderLogisticRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
+  EmergencyResponseSupportRoute: EmergencyResponseSupportRoute,
   EquipmentSupplyRoute: EquipmentSupplyRoute,
   FreightForwardingRoute: FreightForwardingRoute,
   FuelLubricantDeliveryRoute: FuelLubricantDeliveryRoute,
