@@ -33,11 +33,13 @@ import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-deliver
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as MarineLogisticsSupportRouteImport } from './routes/marine-logistics-support'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
 import { Route as MultimodalTransportRouteImport } from './routes/multimodal-transport'
 import { Route as OffshoreRigSupplyRouteImport } from './routes/offshore-rig-supply'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
+import { Route as PipelineSupportServicesRouteImport } from './routes/pipeline-support-services'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
 import { Route as RequestRouteImport } from './routes/request'
@@ -48,6 +50,7 @@ import { Route as ShipManagementRouteImport } from './routes/ship-management'
 import { Route as ShipSparePartsSupplyRepairsRouteImport } from './routes/ship-spare-parts-supply-repairs'
 import { Route as SludgeSlopRemovalRouteImport } from './routes/sludge-slop-removal'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as TerminalOperationsManagementRouteImport } from './routes/terminal-operations-management'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
 import { Route as WarehousingStorageRouteImport } from './routes/warehousing-storage'
@@ -195,6 +198,11 @@ const MapRoute = MapRouteImport.update({
   path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarineLogisticsSupportRoute = MarineLogisticsSupportRouteImport.update({
+  id: '/marine-logistics-support',
+  path: '/marine-logistics-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MaritimeRoute = MaritimeRouteImport.update({
   id: '/maritime',
   path: '/maritime',
@@ -218,6 +226,11 @@ const OffshoreRigSupplyRoute = OffshoreRigSupplyRouteImport.update({
 const OilGasRoute = OilGasRouteImport.update({
   id: '/oil-gas',
   path: '/oil-gas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PipelineSupportServicesRoute = PipelineSupportServicesRouteImport.update({
+  id: '/pipeline-support-services',
+  path: '/pipeline-support-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortStevedoresRoute = PortStevedoresRouteImport.update({
@@ -271,6 +284,12 @@ const StatusRoute = StatusRouteImport.update({
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerminalOperationsManagementRoute =
+  TerminalOperationsManagementRouteImport.update({
+    id: '/terminal-operations-management',
+    path: '/terminal-operations-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TrackRoute = TrackRouteImport.update({
   id: '/track',
   path: '/track',
@@ -422,11 +441,13 @@ export interface FileRoutesByFullPath {
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
+  '/marine-logistics-support': typeof MarineLogisticsSupportRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
+  '/pipeline-support-services': typeof PipelineSupportServicesRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
@@ -437,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
+  '/terminal-operations-management': typeof TerminalOperationsManagementRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
@@ -487,11 +509,13 @@ export interface FileRoutesByTo {
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
+  '/marine-logistics-support': typeof MarineLogisticsSupportRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
+  '/pipeline-support-services': typeof PipelineSupportServicesRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
@@ -502,6 +526,7 @@ export interface FileRoutesByTo {
   '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
+  '/terminal-operations-management': typeof TerminalOperationsManagementRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
@@ -554,11 +579,13 @@ export interface FileRoutesById {
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
+  '/marine-logistics-support': typeof MarineLogisticsSupportRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
+  '/pipeline-support-services': typeof PipelineSupportServicesRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
@@ -569,6 +596,7 @@ export interface FileRoutesById {
   '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
+  '/terminal-operations-management': typeof TerminalOperationsManagementRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
@@ -621,11 +649,13 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics-consulting'
     | '/map'
+    | '/marine-logistics-support'
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
     | '/offshore-rig-supply'
     | '/oil-gas'
+    | '/pipeline-support-services'
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
@@ -636,6 +666,7 @@ export interface FileRouteTypes {
     | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
+    | '/terminal-operations-management'
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
@@ -686,11 +717,13 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics-consulting'
     | '/map'
+    | '/marine-logistics-support'
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
     | '/offshore-rig-supply'
     | '/oil-gas'
+    | '/pipeline-support-services'
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
@@ -701,6 +734,7 @@ export interface FileRouteTypes {
     | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
+    | '/terminal-operations-management'
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
@@ -752,11 +786,13 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics-consulting'
     | '/map'
+    | '/marine-logistics-support'
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
     | '/offshore-rig-supply'
     | '/oil-gas'
+    | '/pipeline-support-services'
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
@@ -767,6 +803,7 @@ export interface FileRouteTypes {
     | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
+    | '/terminal-operations-management'
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
@@ -819,11 +856,13 @@ export interface RootRouteChildren {
   LogisticsRoute: typeof LogisticsRoute
   LogisticsConsultingRoute: typeof LogisticsConsultingRoute
   MapRoute: typeof MapRoute
+  MarineLogisticsSupportRoute: typeof MarineLogisticsSupportRoute
   MaritimeRoute: typeof MaritimeRoute
   MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
   MultimodalTransportRoute: typeof MultimodalTransportRoute
   OffshoreRigSupplyRoute: typeof OffshoreRigSupplyRoute
   OilGasRoute: typeof OilGasRoute
+  PipelineSupportServicesRoute: typeof PipelineSupportServicesRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
   RequestRoute: typeof RequestRoute
@@ -834,6 +873,7 @@ export interface RootRouteChildren {
   ShipSparePartsSupplyRepairsRoute: typeof ShipSparePartsSupplyRepairsRoute
   SludgeSlopRemovalRoute: typeof SludgeSlopRemovalRoute
   StatusRoute: typeof StatusRoute
+  TerminalOperationsManagementRoute: typeof TerminalOperationsManagementRoute
   TrackRoute: typeof TrackRoute
   UnderwaterServicesRoute: typeof UnderwaterServicesRoute
   WarehousingStorageRoute: typeof WarehousingStorageRoute
@@ -1017,6 +1057,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marine-logistics-support': {
+      id: '/marine-logistics-support'
+      path: '/marine-logistics-support'
+      fullPath: '/marine-logistics-support'
+      preLoaderRoute: typeof MarineLogisticsSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/maritime': {
       id: '/maritime'
       path: '/maritime'
@@ -1050,6 +1097,13 @@ declare module '@tanstack/react-router' {
       path: '/oil-gas'
       fullPath: '/oil-gas'
       preLoaderRoute: typeof OilGasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pipeline-support-services': {
+      id: '/pipeline-support-services'
+      path: '/pipeline-support-services'
+      fullPath: '/pipeline-support-services'
+      preLoaderRoute: typeof PipelineSupportServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/port-stevedores': {
@@ -1120,6 +1174,13 @@ declare module '@tanstack/react-router' {
       path: '/status'
       fullPath: '/status'
       preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminal-operations-management': {
+      id: '/terminal-operations-management'
+      path: '/terminal-operations-management'
+      fullPath: '/terminal-operations-management'
+      preLoaderRoute: typeof TerminalOperationsManagementRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -1362,11 +1423,13 @@ const rootRouteChildren: RootRouteChildren = {
   LogisticsRoute: LogisticsRoute,
   LogisticsConsultingRoute: LogisticsConsultingRoute,
   MapRoute: MapRoute,
+  MarineLogisticsSupportRoute: MarineLogisticsSupportRoute,
   MaritimeRoute: MaritimeRoute,
   MooringRopesSupplyRoute: MooringRopesSupplyRoute,
   MultimodalTransportRoute: MultimodalTransportRoute,
   OffshoreRigSupplyRoute: OffshoreRigSupplyRoute,
   OilGasRoute: OilGasRoute,
+  PipelineSupportServicesRoute: PipelineSupportServicesRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
   RequestRoute: RequestRoute,
@@ -1377,6 +1440,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShipSparePartsSupplyRepairsRoute: ShipSparePartsSupplyRepairsRoute,
   SludgeSlopRemovalRoute: SludgeSlopRemovalRoute,
   StatusRoute: StatusRoute,
+  TerminalOperationsManagementRoute: TerminalOperationsManagementRoute,
   TrackRoute: TrackRoute,
   UnderwaterServicesRoute: UnderwaterServicesRoute,
   WarehousingStorageRoute: WarehousingStorageRoute,

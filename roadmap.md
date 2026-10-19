@@ -85,3 +85,5 @@
 - [x] Add and verify Logistics Consulting with original copy and image, linked from Logistics, footer and sitemap
 - [x] Fuel & Lubricant Delivery dedicated page
 - [x] Equipment Supply dedicated page
+- [x] Pipeline Support Services dedicated page
+- [x] Terminal Operations Management dedicated page
