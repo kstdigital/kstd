@@ -150,7 +150,7 @@ export function marketingHtml(
 }
 
 /** Plain branded broadcast for a free-form email list (no customer account context). */
-const ALLOWED_TAGS = new Set(["b", "strong", "i", "em", "u", "s", "p", "br", "ul", "ol", "li", "h2", "h3", "a", "blockquote", "div"]);
+const ALLOWED_TAGS = new Set(["b", "strong", "i", "em", "u", "s", "p", "br", "ul", "ol", "li", "h2", "h3", "a", "blockquote", "div", "img"]);
 
 /** Keeps only simple formatting tags from the rich-text editor; strips every attribute except safe link targets. */
 export function sanitizeRichHtml(input: string) {
@@ -166,6 +166,12 @@ export function sanitizeRichHtml(input: string) {
         const href = (m?.[2] ?? m?.[3] ?? "").trim();
         if (!/^(https?:|mailto:)/i.test(href)) return "<a>";
         return `<a href="${escapeHtml(href)}" style="color:#12224a" target="_blank" rel="noopener">`;
+      }
+      if (tag === "img") {
+        const m = attrs.match(/src\s*=\s*("([^"]*)"|'([^']*)')/i);
+        const src = (m?.[2] ?? m?.[3] ?? "").trim();
+        if (!/^https:\/\//i.test(src)) return "";
+        return `<img src="${escapeHtml(src)}" alt="" style="display:block;max-width:100%;height:auto;margin:8px 0;border:0">`;
       }
       if (tag === "blockquote") return `<blockquote style="margin:0 0 14px;padding-left:12px;border-left:3px solid #f2b807">`;
       if (tag === "p") return `<p style="margin:0 0 14px;line-height:1.6">`;
