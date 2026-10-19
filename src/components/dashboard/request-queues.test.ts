@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import { describe, test } from "node:test";
+import { deepStrictEqual, strictEqual } from "node:assert";
 import { filterRequests, parseRequestQueue } from "./request-queues";
 
 const rows = [
@@ -9,17 +10,17 @@ const rows = [
 
 describe("consolidated requests queue", () => {
   test("all sources remain reachable", () => {
-    expect(filterRequests(rows, "all", "all", "all").map((r) => r.id)).toEqual(["quote", "handover", "staff"]);
+    deepStrictEqual(filterRequests(rows, "all", "all", "all").map((r) => r.id), ["quote", "handover", "staff"]);
   });
   test("website view retains quote filtering", () => {
-    expect(filterRequests(rows, "website", "all", "new").map((r) => r.id)).toEqual(["quote"]);
+    deepStrictEqual(filterRequests(rows, "website", "all", "new").map((r) => r.id), ["quote"]);
   });
   test("service and follow-up filters combine", () => {
-    expect(filterRequests(rows, "staff", "freight", "quote_sent").map((r) => r.id)).toEqual(["staff"]);
-    expect(filterRequests(rows, "staff", "general", "quote_sent")).toEqual([]);
+    deepStrictEqual(filterRequests(rows, "staff", "freight", "quote_sent").map((r) => r.id), ["staff"]);
+    deepStrictEqual(filterRequests(rows, "staff", "general", "quote_sent"), []);
   });
   test("invalid source defaults to all", () => {
-    expect(parseRequestQueue("unknown")).toBe("all");
-    expect(parseRequestQueue("website")).toBe("website");
+    strictEqual(parseRequestQueue("unknown"), "all");
+    strictEqual(parseRequestQueue("website"), "website");
   });
 });

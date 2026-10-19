@@ -44,7 +44,7 @@ function stageLabel(id: string) {
 }
 
 export const Route = createFileRoute("/_authenticated/support")({
-  validateSearch: (search: Record<string, unknown>) => ({ queue: parseRequestQueue(search.queue) }),
+  validateSearch: (search: Record<string, unknown>) => ({ queue: parseRequestQueue(search["queue"]) }),
   head: () => ({
     meta: [
       { title: "Requests & Quotes — King Shipping Trading Workspace" },
