@@ -23,6 +23,7 @@ import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolida
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
+import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
@@ -135,6 +136,11 @@ const ContactRoute = ContactRouteImport.update({
 const CustomsClearanceRoute = CustomsClearanceRouteImport.update({
   id: '/customs-clearance',
   path: '/customs-clearance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DistributionServicesRoute = DistributionServicesRouteImport.update({
+  id: '/distribution-services',
+  path: '/distribution-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreightForwardingRoute = FreightForwardingRouteImport.update({
@@ -369,6 +375,7 @@ export interface FileRoutesByFullPath {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
+  '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
@@ -427,6 +434,7 @@ export interface FileRoutesByTo {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
+  '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
@@ -487,6 +495,7 @@ export interface FileRoutesById {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/customs-clearance': typeof CustomsClearanceRoute
+  '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
@@ -547,6 +556,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/customs-clearance'
+    | '/distribution-services'
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
@@ -605,6 +615,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/customs-clearance'
+    | '/distribution-services'
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
@@ -664,6 +675,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/customs-clearance'
+    | '/distribution-services'
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
@@ -724,6 +736,7 @@ export interface RootRouteChildren {
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
+  DistributionServicesRoute: typeof DistributionServicesRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
@@ -853,6 +866,13 @@ declare module '@tanstack/react-router' {
       path: '/customs-clearance'
       fullPath: '/customs-clearance'
       preLoaderRoute: typeof CustomsClearanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/distribution-services': {
+      id: '/distribution-services'
+      path: '/distribution-services'
+      fullPath: '/distribution-services'
+      preLoaderRoute: typeof DistributionServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/freight-forwarding': {
@@ -1211,6 +1231,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
+  DistributionServicesRoute: DistributionServicesRoute,
   FreightForwardingRoute: FreightForwardingRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
