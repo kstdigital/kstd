@@ -26,7 +26,9 @@ import { Route as ContainerHandlingDrayageRouteImport } from './routes/container
 import { Route as CrossBorderLogisticRouteImport } from './routes/cross-border-logistic'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
+import { Route as EquipmentSupplyRouteImport } from './routes/equipment-supply'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
+import { Route as FuelLubricantDeliveryRouteImport } from './routes/fuel-lubricant-delivery'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
@@ -158,9 +160,19 @@ const DistributionServicesRoute = DistributionServicesRouteImport.update({
   path: '/distribution-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EquipmentSupplyRoute = EquipmentSupplyRouteImport.update({
+  id: '/equipment-supply',
+  path: '/equipment-supply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FreightForwardingRoute = FreightForwardingRouteImport.update({
   id: '/freight-forwarding',
   path: '/freight-forwarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuelLubricantDeliveryRoute = FuelLubricantDeliveryRouteImport.update({
+  id: '/fuel-lubricant-delivery',
+  path: '/fuel-lubricant-delivery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
@@ -403,7 +415,9 @@ export interface FileRoutesByFullPath {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -466,7 +480,9 @@ export interface FileRoutesByTo {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -531,7 +547,9 @@ export interface FileRoutesById {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -596,7 +614,9 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/equipment-supply'
     | '/freight-forwarding'
+    | '/fuel-lubricant-delivery'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -659,7 +679,9 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/equipment-supply'
     | '/freight-forwarding'
+    | '/fuel-lubricant-delivery'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -723,7 +745,9 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/equipment-supply'
     | '/freight-forwarding'
+    | '/fuel-lubricant-delivery'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -788,7 +812,9 @@ export interface RootRouteChildren {
   CrossBorderLogisticRoute: typeof CrossBorderLogisticRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
+  EquipmentSupplyRoute: typeof EquipmentSupplyRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
+  FuelLubricantDeliveryRoute: typeof FuelLubricantDeliveryRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
   LogisticsConsultingRoute: typeof LogisticsConsultingRoute
@@ -942,11 +968,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DistributionServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/equipment-supply': {
+      id: '/equipment-supply'
+      path: '/equipment-supply'
+      fullPath: '/equipment-supply'
+      preLoaderRoute: typeof EquipmentSupplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/freight-forwarding': {
       id: '/freight-forwarding'
       path: '/freight-forwarding'
       fullPath: '/freight-forwarding'
       preLoaderRoute: typeof FreightForwardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fuel-lubricant-delivery': {
+      id: '/fuel-lubricant-delivery'
+      path: '/fuel-lubricant-delivery'
+      fullPath: '/fuel-lubricant-delivery'
+      preLoaderRoute: typeof FuelLubricantDeliveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/last-mile-delivery': {
@@ -1315,7 +1355,9 @@ const rootRouteChildren: RootRouteChildren = {
   CrossBorderLogisticRoute: CrossBorderLogisticRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
+  EquipmentSupplyRoute: EquipmentSupplyRoute,
   FreightForwardingRoute: FreightForwardingRoute,
+  FuelLubricantDeliveryRoute: FuelLubricantDeliveryRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
   LogisticsConsultingRoute: LogisticsConsultingRoute,
