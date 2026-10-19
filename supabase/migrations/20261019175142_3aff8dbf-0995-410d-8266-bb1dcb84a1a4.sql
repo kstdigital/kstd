@@ -1,0 +1,2 @@
+create policy "Staff upload marketing images" on storage.objects for insert to authenticated with check (bucket_id = 'marketing-images');
+create policy "Staff read marketing images" on storage.objects for select to authenticated using (bucket_id = 'marketing-images');
