@@ -222,7 +222,7 @@ export const runOverdueRemindersNow = createServerFn({ method: "POST" })
 
 const broadcastInput = z.object({
   subject: z.string().trim().min(3).max(200),
-  message: z.string().trim().min(10).max(4000),
+  message: z.string().trim().min(10).max(20000),
   recipients: z
     .array(z.object({ email: z.string().trim().email(), name: z.string().trim().nullish() }))
     .min(1)

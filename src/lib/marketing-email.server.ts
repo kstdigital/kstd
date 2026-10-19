@@ -150,10 +150,34 @@ export function marketingHtml(
 }
 
 /** Plain branded broadcast for a free-form email list (no customer account context). */
+const ALLOWED_TAGS = new Set(["b", "strong", "i", "em", "u", "s", "p", "br", "ul", "ol", "li", "h2", "h3", "a", "blockquote", "div"]);
+
+/** Keeps only simple formatting tags from the rich-text editor; strips every attribute except safe link targets. */
+export function sanitizeRichHtml(input: string) {
+  return input
+    .replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<\/?([a-z0-9]+)([^>]*)>/gi, (full, rawTag: string, attrs: string) => {
+      const tag = rawTag.toLowerCase();
+      if (!ALLOWED_TAGS.has(tag)) return "";
+      if (full.startsWith("</")) return `</${tag}>`;
+      if (tag === "a") {
+        const m = attrs.match(/href\s*=\s*("([^"]*)"|'([^']*)')/i);
+        const href = (m?.[2] ?? m?.[3] ?? "").trim();
+        if (!/^(https?:|mailto:)/i.test(href)) return "<a>";
+        return `<a href="${escapeHtml(href)}" style="color:#12224a" target="_blank" rel="noopener">`;
+      }
+      if (tag === "blockquote") return `<blockquote style="margin:0 0 14px;padding-left:12px;border-left:3px solid #f2b807">`;
+      if (tag === "p") return `<p style="margin:0 0 14px;line-height:1.6">`;
+      return `<${tag}>`;
+    });
+}
+
 export function broadcastHtml(message: string, recipientName?: string | null) {
   const greeting = recipientName ? `Dear ${escapeHtml(recipientName)},` : "Hello,";
-  const body =
-    block(`<strong>${greeting}</strong>`) + block(escapeHtml(message).replace(/\n/g, "<br />"));
+  const isRich = /<[a-z][^>]*>/i.test(message);
+  const content = isRich ? sanitizeRichHtml(message) : escapeHtml(message).replace(/\n/g, "<br />");
+  const body = block(`<strong>${greeting}</strong>`) + block(content);
   return `<!doctype html><html><body style="margin:0;background:#eef1f7;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
 <div style="max-width:620px;margin:0 auto;padding:24px">
   <div style="background:#12224a;color:#ffffff;padding:20px 22px">
