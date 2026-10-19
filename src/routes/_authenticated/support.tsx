@@ -124,6 +124,8 @@ function SupportPage() {
         priority: "normal",
       });
       void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
+      void queryClient.invalidateQueries({ queryKey: ["overview"] });
+      void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -147,7 +149,7 @@ function SupportPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
       void queryClient.invalidateQueries({ queryKey: ["overview"] });
-      void queryClient.invalidateQueries({ queryKey: ["inbox"] });
+      void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -639,7 +641,7 @@ function RequestReplyForm({
         setMessage("");
         void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
         void queryClient.invalidateQueries({ queryKey: ["overview"] });
-        void queryClient.invalidateQueries({ queryKey: ["inbox"] });
+        void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
       } else {
         toast.error(result.message);
       }

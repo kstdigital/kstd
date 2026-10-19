@@ -95,4 +95,5 @@
 ## Workspace simplification (Oct 19)
 - [x] Audit overlapping dashboard and workspace sections
 - [x] Simplify duplicate views without removing existing workflows
-- [ ] Verify the updated workspace navigation and dashboard
+- [x] Verify queue filtering tests, clean app checks, and signed-out staff-page protection
+- [ ] Verify the dashboard and request queue while signed in — blocked: external Supabase does not provide a test session
