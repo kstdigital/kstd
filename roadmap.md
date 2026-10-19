@@ -93,6 +93,11 @@
 - [x] HSE Monitoring & Reporting dedicated page
 
 ## Workspace simplification (Oct 19)
+## Oil & Gas enquiries
+- [ ] Add and verify direct enquiry forms on all eleven service pages.
+- [ ] Enable owner email notifications — blocked by sender domain verification and recipient inbox address.
+
+## Workspace simplification (Oct 19)
 - [x] Audit overlapping dashboard and workspace sections
 - [x] Simplify duplicate views without removing existing workflows
 - [x] Verify queue filtering tests, clean app checks, and signed-out staff-page protection

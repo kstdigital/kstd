@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Button } from "@/components/ui/button";
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 
 const shell = "mx-auto w-full max-w-[1400px] px-4 sm:px-5 md:px-6 lg:px-10";
 const heading = "break-words font-display text-2xl uppercase leading-tight sm:text-3xl md:text-4xl";
@@ -102,6 +103,7 @@ export function OilGasDetailPage({ title, image, intro, what, why, lists, trust,
           {closing.map((p, i) => <p key={i} className={`${i ? "mt-5 " : ""}max-w-4xl ${body}`}>{p}</p>)}
           <Button asChild variant="link" className="mt-7 h-auto px-0"><Link to="/request">Request a service <ArrowRight aria-hidden /></Link></Button>
         </section>
+        <OilGasEnquiryForm service={title} />
       </main>
       <SiteFooter />
     </div>

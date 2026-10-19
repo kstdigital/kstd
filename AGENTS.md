@@ -14,3 +14,4 @@
 
 - Staff request lifecycle and quote follow-up share the Support route with source and stage filters; legacy quote/live URLs redirect to the queue/dashboard to prevent duplicate management screens.
 - The staff dashboard shows read-only counts and attention summaries; detailed editing stays in the owning module so the home view does not duplicate worklists.
+- Oil & Gas page enquiries share a validated form and dedicated server action, storing in service_requests with service context so existing staff queues remain the single enquiry workspace.

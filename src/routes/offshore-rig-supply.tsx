@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Button } from "@/components/ui/button";
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import rigImage from "@/assets/site/offshore-rig-supply.jpg.asset.json";
 
 const title = "Offshore Rig Supply — King Shipping Trading";
@@ -158,6 +159,7 @@ function OffshoreRigSupplyPage() {
             <Button asChild variant="link" className="mt-7 h-auto px-0"><Link to="/request">Request a service <ArrowRight aria-hidden /></Link></Button>
           </div>
         </section>
+        <OilGasEnquiryForm service="Offshore Rig Supply" />
       </main>
       <SiteFooter />
     </div>
