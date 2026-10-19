@@ -86,6 +86,7 @@ export function SiteFooter() {
             <li><Link to="/project-cargo-handling" className="text-background/75 hover:text-primary">Project cargo handling</Link></li>
             <li><Link to="/distribution-services" className="text-background/75 hover:text-primary">Distribution services</Link></li>
             <li><Link to="/container-handling-drayage" className="text-background/75 hover:text-primary">Container handling &amp; drayage</Link></li>
+            <li><Link to="/cross-border-logistic" className="text-background/75 hover:text-primary">Cross-border logistics</Link></li>
             <li><Link to="/bonded-terminal" className="text-background/75 hover:text-primary">Bonded terminal</Link></li>
             <li><Link to="/oil-gas" className="text-background/75 hover:text-primary">Oil &amp; gas services</Link></li>
             <li><Link to="/construction" className="text-background/75 hover:text-primary">Construction services</Link></li>
