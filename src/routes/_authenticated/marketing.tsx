@@ -66,7 +66,7 @@ function MarketingPage() {
   const loadAudience = useServerFn(listMarketingAudience);
   const sendCampaign = useServerFn(sendMarketingCampaign);
 
-  const [tab, setTab] = useState<"campaigns" | "broadcast">("campaigns");
+  const [tab, setTab] = useState<"campaigns" | "contacts" | "broadcast">("campaigns");
   const [template, setTemplate] = useState<TemplateId>("new_client");
   const active = TEMPLATES.find((t) => t.id === template)!;
   const [subject, setSubject] = useState(active.subject);
@@ -162,7 +162,8 @@ function MarketingPage() {
         {(
           [
             { id: "campaigns" as const, label: "Client campaigns", hint: "Templates & audiences" },
-            { id: "broadcast" as const, label: "Marketing broadcast", hint: "Saved address lists" },
+            { id: "contacts" as const, label: "Contacts", hint: "Saved addresses & lists" },
+            { id: "broadcast" as const, label: "Marketing broadcast", hint: "Send to a list" },
           ]
         ).map((t) => (
           <button
@@ -292,6 +293,7 @@ function MarketingPage() {
       </>
       )}
 
+      {tab === "contacts" && <ContactsPanel />}
       {tab === "broadcast" && <BroadcastPanel />}
 
       <Panel title="Send history" description="Every marketing email and how it was received.">
@@ -363,19 +365,11 @@ function parseContactLines(text: string): ParsedContact[] {
   return out;
 }
 
-function BroadcastPanel() {
-  const queryClient = useQueryClient();
-  const sendBroadcast = useServerFn(sendMarketingBroadcast);
 
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
-  const [bulkText, setBulkText] = useState("");
-  const [selected, setSelected] = useState<string[]>([]);
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
+type ContactList = { id: string; name: string; description: string | null; members: string[] };
 
-  const contacts = useQuery({
+function useContacts() {
+  return useQuery({
     queryKey: ["marketing-contacts"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -386,24 +380,65 @@ function BroadcastPanel() {
       return data as SavedContact[];
     },
   });
+}
+
+function useLists() {
+  return useQuery({
+    queryKey: ["marketing-lists"],
+    queryFn: async (): Promise<ContactList[]> => {
+      const { data, error } = await supabase
+        .from("marketing_lists")
+        .select("id, name, description, marketing_list_members(contact_id)")
+        .order("name");
+      if (error) throw error;
+      return (data ?? []).map((l) => ({
+        id: l.id,
+        name: l.name,
+        description: l.description,
+        members: ((l.marketing_list_members ?? []) as { contact_id: string }[]).map((m) => m.contact_id),
+      }));
+    },
+  });
+}
+
+function ContactsPanel() {
+  const queryClient = useQueryClient();
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [bulkText, setBulkText] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [listName, setListName] = useState("");
+  const [listDesc, setListDesc] = useState("");
+  const [activeList, setActiveList] = useState<string>("all");
+
+  const contacts = useContacts();
+  const lists = useLists();
+  const refresh = () => {
+    void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+    void queryClient.invalidateQueries({ queryKey: ["marketing-lists"] });
+  };
 
   const saveContact = useMutation({
     mutationFn: async () => {
       const clean = email.trim().toLowerCase();
       if (!clean.includes("@")) throw new Error("Enter a valid email address.");
-      const { error } = await supabase.from("marketing_contacts").insert({
-        email: clean,
-        name: name.trim() || null,
-        company: company.trim() || null,
-      });
+      const { data, error } = await supabase
+        .from("marketing_contacts")
+        .insert({ email: clean, name: name.trim() || null, company: company.trim() || null })
+        .select("id")
+        .single();
       if (error) throw new Error(error.message.includes("duplicate") ? "That address is already saved." : error.message);
+      if (activeList !== "all" && data) {
+        await supabase.from("marketing_list_members").insert({ list_id: activeList, contact_id: data.id });
+      }
     },
     onSuccess: () => {
-      toast.success("Email address saved.");
+      toast.success("Contact saved.");
       setEmail("");
       setName("");
       setCompany("");
-      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+      refresh();
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -415,12 +450,23 @@ function BroadcastPanel() {
         .from("marketing_contacts")
         .upsert(rows, { onConflict: "email", ignoreDuplicates: true });
       if (error) throw new Error(error.message);
+      if (activeList !== "all") {
+        const { data: found } = await supabase
+          .from("marketing_contacts")
+          .select("id")
+          .in("email", rows.map((r) => r.email));
+        if (found?.length) {
+          await supabase
+            .from("marketing_list_members")
+            .upsert(found.map((f) => ({ list_id: activeList, contact_id: f.id })), { ignoreDuplicates: true });
+        }
+      }
       return rows.length;
     },
     onSuccess: (count) => {
-      toast.success(`${count} email address${count === 1 ? "" : "es"} saved.`);
+      toast.success(`${count} contact${count === 1 ? "" : "s"} saved.`);
       setBulkText("");
-      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+      refresh();
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -431,41 +477,88 @@ function BroadcastPanel() {
       if (error) throw new Error(error.message);
     },
     onSuccess: () => {
-      toast.success("Address removed.");
+      toast.success("Contact removed.");
       setSelected([]);
-      void queryClient.invalidateQueries({ queryKey: ["marketing-contacts"] });
+      refresh();
     },
     onError: (e: Error) => toast.error(e.message),
   });
 
-  const broadcast = useMutation({
+  const createList = useMutation({
     mutationFn: async () => {
-      const rows = (contacts.data ?? []).filter((c) => selected.includes(c.id));
-      if (rows.length === 0) throw new Error("Tick at least one email address.");
-      return sendBroadcast({
-        data: {
-          subject,
-          message,
-          recipients: rows.map((c) => ({ email: c.email, name: c.name })),
-        },
-      });
+      const n = listName.trim();
+      if (n.length < 2) throw new Error("Give the list a name.");
+      const { data: u } = await supabase.auth.getUser();
+      const { data, error } = await supabase
+        .from("marketing_lists")
+        .insert({ name: n, description: listDesc.trim() || null, created_by: u.user?.id ?? null })
+        .select("id")
+        .single();
+      if (error) throw new Error(error.message.includes("duplicate") ? "A list with that name exists." : error.message);
+      if (selected.length && data) {
+        await supabase
+          .from("marketing_list_members")
+          .insert(selected.map((contact_id) => ({ list_id: data.id, contact_id })));
+      }
+      return data.id;
     },
-    onSuccess: (result) => {
-      toast.success(result.message);
-      void queryClient.invalidateQueries({ queryKey: ["marketing-sends"] });
+    onSuccess: (id) => {
+      toast.success("Contact list created.");
+      setListName("");
+      setListDesc("");
+      setSelected([]);
+      setActiveList(id);
+      refresh();
     },
     onError: (e: Error) => toast.error(e.message),
   });
 
-  const list = contacts.data ?? [];
+  const deleteList = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("marketing_lists").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+    },
+    onSuccess: () => {
+      toast.success("List deleted. Contacts are kept.");
+      setActiveList("all");
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const membership = useMutation({
+    mutationFn: async ({ listId, add }: { listId: string; add: boolean }) => {
+      if (selected.length === 0) throw new Error("Tick at least one contact.");
+      const { error } = add
+        ? await supabase
+            .from("marketing_list_members")
+            .upsert(selected.map((contact_id) => ({ list_id: listId, contact_id })), { ignoreDuplicates: true })
+        : await supabase
+            .from("marketing_list_members")
+            .delete()
+            .eq("list_id", listId)
+            .in("contact_id", selected);
+      if (error) throw new Error(error.message);
+      return add;
+    },
+    onSuccess: (add) => {
+      toast.success(add ? "Added to list." : "Removed from list.");
+      setSelected([]);
+      refresh();
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const allLists = lists.data ?? [];
+  const current = allLists.find((l) => l.id === activeList);
+  const all = contacts.data ?? [];
+  const list = current ? all.filter((c) => current.members.includes(c.id)) : all;
+  const [addTarget, setAddTarget] = useState("");
 
   return (
-    <Panel
-      title="Marketing broadcast"
-      description="Save email addresses once, then send a branded email from marketing@ to whoever you tick."
-    >
-      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <div className="space-y-4">
+    <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+      <div className="space-y-6">
+        <Panel title="Add contacts" description={current ? `New contacts also join “${current.name}”.` : "Saved here, reused in every broadcast."}>
           <form
             className="grid gap-3 sm:grid-cols-2"
             onSubmit={(e) => {
@@ -474,47 +567,35 @@ function BroadcastPanel() {
             }}
           >
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="bc-email">Email address</Label>
-              <Input
-                id="bc-email"
-                type="email"
-                placeholder="name@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+              <Label htmlFor="ct-email">Email address</Label>
+              <Input id="ct-email" type="email" placeholder="name@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="bc-name">Name (optional)</Label>
-              <Input id="bc-name" value={name} onChange={(e) => setName(e.target.value)} />
+              <Label htmlFor="ct-name">Name (optional)</Label>
+              <Input id="ct-name" value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="bc-company">Company (optional)</Label>
-              <Input id="bc-company" value={company} onChange={(e) => setCompany(e.target.value)} />
+              <Label htmlFor="ct-company">Company (optional)</Label>
+              <Input id="ct-company" value={company} onChange={(e) => setCompany(e.target.value)} />
             </div>
             <div className="sm:col-span-2">
               <Button type="submit" variant="secondary" disabled={saveContact.isPending}>
-                {saveContact.isPending ? "Saving…" : "Save email address"}
+                {saveContact.isPending ? "Saving…" : "Save contact"}
               </Button>
             </div>
           </form>
 
-          <div className="space-y-2 rounded-lg border border-dashed border-border p-4">
-            <Label htmlFor="bc-bulk">Upload many at once</Label>
+          <div className="mt-5 space-y-2 rounded-lg border border-dashed border-border p-4">
+            <Label htmlFor="ct-bulk">Upload many at once</Label>
             <Textarea
-              id="bc-bulk"
+              id="ct-bulk"
               rows={4}
               value={bulkText}
               onChange={(e) => setBulkText(e.target.value)}
               placeholder={"Paste one per line: email, name, company\njane@acme.com, Jane Doe, Acme Ltd"}
             />
             <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                variant="secondary"
-                disabled={saveBulk.isPending || !bulkText.trim()}
-                onClick={() => saveBulk.mutate(parseContactLines(bulkText))}
-              >
+              <Button type="button" variant="secondary" disabled={saveBulk.isPending || !bulkText.trim()} onClick={() => saveBulk.mutate(parseContactLines(bulkText))}>
                 {saveBulk.isPending ? "Saving…" : "Save pasted list"}
               </Button>
               <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-primary">
@@ -528,74 +609,204 @@ function BroadcastPanel() {
                     const file = e.target.files?.[0];
                     e.target.value = "";
                     if (!file) return;
-                    const text = await file.text();
-                    saveBulk.mutate(parseContactLines(text));
+                    saveBulk.mutate(parseContactLines(await file.text()));
                   }}
                 />
               </label>
             </div>
-            <p className="text-xs text-muted-foreground">
-              One address per line or CSV rows like "email, name, company". Duplicates are skipped.
-            </p>
+            <p className="text-xs text-muted-foreground">One address per line or CSV rows like "email, name, company". Duplicates are skipped.</p>
           </div>
+        </Panel>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase text-muted-foreground">
-                Saved addresses ({list.length})
-              </span>
-              {list.length > 0 && (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() =>
-                    setSelected(selected.length === list.length ? [] : list.map((c) => c.id))
-                  }
-                >
-                  {selected.length === list.length ? "Clear all" : "Select all"}
-                </Button>
-              )}
+        <Panel title="Create contact list" description="Ticked contacts are added to the new list.">
+          <form
+            className="space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              createList.mutate();
+            }}
+          >
+            <div className="space-y-1.5">
+              <Label htmlFor="ls-name">List name</Label>
+              <Input id="ls-name" value={listName} onChange={(e) => setListName(e.target.value)} placeholder="e.g. Port agents" required />
             </div>
-            {contacts.isLoading ? (
-              <EmptyState message="Loading saved addresses…" />
-            ) : list.length === 0 ? (
-              <EmptyState message="No saved email addresses yet." />
-            ) : (
-              <ul className="max-h-72 space-y-2 overflow-y-auto pr-1">
-                {list.map((c) => (
-                  <li
-                    key={c.id}
-                    className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm"
-                  >
-                    <Checkbox
-                      id={`bc-${c.id}`}
-                      checked={selected.includes(c.id)}
-                      onCheckedChange={(checked) =>
-                        setSelected((prev) =>
-                          checked ? [...prev, c.id] : prev.filter((id) => id !== c.id),
-                        )
-                      }
-                    />
-                    <label htmlFor={`bc-${c.id}`} className="flex-1 cursor-pointer">
-                      <span className="block font-bold">{c.name ?? c.email}</span>
-                      <span className="block text-xs text-muted-foreground">
-                        {c.name ? `${c.email}` : ""}
-                        {c.company ? `${c.name ? " · " : ""}${c.company}` : ""}
-                      </span>
-                    </label>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      aria-label={`Remove ${c.email}`}
-                      onClick={() => removeContact.mutate(c.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </li>
-                ))}
-              </ul>
+            <div className="space-y-1.5">
+              <Label htmlFor="ls-desc">Description (optional)</Label>
+              <Input id="ls-desc" value={listDesc} onChange={(e) => setListDesc(e.target.value)} />
+            </div>
+            <Button type="submit" disabled={createList.isPending}>
+              {createList.isPending ? "Creating…" : `Create list${selected.length ? ` with ${selected.length}` : ""}`}
+            </Button>
+          </form>
+        </Panel>
+      </div>
+
+      <Panel title="Saved contacts" description="Filter by list, tick contacts to group them.">
+        <div className="mb-4 flex flex-wrap gap-2">
+          {[{ id: "all", name: `All (${all.length})` }, ...allLists.map((l) => ({ id: l.id, name: `${l.name} (${l.members.length})` }))].map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              onClick={() => {
+                setActiveList(l.id);
+                setSelected([]);
+              }}
+              className={`rounded-full border px-3 py-1 text-xs font-bold ${activeList === l.id ? "border-primary bg-primary/10 text-primary" : "border-border bg-muted/40"}`}
+            >
+              {l.name}
+            </button>
+          ))}
+        </div>
+        {current && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+            <span>{current.description ?? "Contact list"}</span>
+            <div className="flex gap-2">
+              <Button size="sm" variant="secondary" disabled={!selected.length || membership.isPending} onClick={() => membership.mutate({ listId: current.id, add: false })}>
+                Remove ticked from list
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => confirm(`Delete list “${current.name}”?`) && deleteList.mutate(current.id)}>
+                <Trash2 className="h-4 w-4" /> Delete list
+              </Button>
+            </div>
+          </div>
+        )}
+        {!current && allLists.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <select className="h-9 rounded-md border border-input bg-background px-2 text-sm" value={addTarget} onChange={(e) => setAddTarget(e.target.value)}>
+              <option value="">Add ticked to list…</option>
+              {allLists.map((l) => (
+                <option key={l.id} value={l.id}>{l.name}</option>
+              ))}
+            </select>
+            <Button size="sm" variant="secondary" disabled={!addTarget || !selected.length || membership.isPending} onClick={() => membership.mutate({ listId: addTarget, add: true })}>
+              Add {selected.length || ""}
+            </Button>
+          </div>
+        )}
+        <div className="mb-2 flex items-center justify-between">
+          <span className="text-xs font-bold uppercase text-muted-foreground">{list.length} contact{list.length === 1 ? "" : "s"}</span>
+          {list.length > 0 && (
+            <Button size="sm" variant="ghost" onClick={() => setSelected(selected.length === list.length ? [] : list.map((c) => c.id))}>
+              {selected.length === list.length ? "Clear all" : "Select all"}
+            </Button>
+          )}
+        </div>
+        {contacts.isLoading ? (
+          <EmptyState message="Loading contacts…" />
+        ) : list.length === 0 ? (
+          <EmptyState message={current ? "No contacts in this list yet." : "No saved contacts yet."} />
+        ) : (
+          <ul className="max-h-[32rem] space-y-2 overflow-y-auto pr-1">
+            {list.map((c) => {
+              const inLists = allLists.filter((l) => l.members.includes(c.id)).map((l) => l.name);
+              return (
+                <li key={c.id} className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+                  <Checkbox
+                    id={`ct-${c.id}`}
+                    checked={selected.includes(c.id)}
+                    onCheckedChange={(checked) => setSelected((prev) => (checked ? [...prev, c.id] : prev.filter((id) => id !== c.id)))}
+                  />
+                  <label htmlFor={`ct-${c.id}`} className="flex-1 cursor-pointer">
+                    <span className="block font-bold">{c.name ?? c.email}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {c.name ? c.email : ""}
+                      {c.company ? `${c.name ? " · " : ""}${c.company}` : ""}
+                    </span>
+                    {inLists.length > 0 && <span className="block text-xs text-primary">{inLists.join(", ")}</span>}
+                  </label>
+                  <Button size="icon" variant="ghost" aria-label={`Remove ${c.email}`} onClick={() => removeContact.mutate(c.id)}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Panel>
+    </div>
+  );
+}
+
+function BroadcastPanel() {
+  const queryClient = useQueryClient();
+  const sendBroadcast = useServerFn(sendMarketingBroadcast);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [listId, setListId] = useState("all");
+
+  const contacts = useContacts();
+  const lists = useLists();
+  const allLists = lists.data ?? [];
+  const current = allLists.find((l) => l.id === listId);
+  const all = contacts.data ?? [];
+  const list = current ? all.filter((c) => current.members.includes(c.id)) : all;
+
+  const broadcast = useMutation({
+    mutationFn: async () => {
+      const rows = all.filter((c) => selected.includes(c.id));
+      if (rows.length === 0) throw new Error("Tick at least one contact.");
+      return sendBroadcast({ data: { subject, message, recipients: rows.map((c) => ({ email: c.email, name: c.name })) } });
+    },
+    onSuccess: (result) => {
+      toast.success(result.message);
+      void queryClient.invalidateQueries({ queryKey: ["marketing-sends"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <Panel title="Marketing broadcast" description="Pick a contact list, then send a branded email from marketing@.">
+      <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="bc-list">Send to</Label>
+            <select
+              id="bc-list"
+              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              value={listId}
+              onChange={(e) => {
+                const id = e.target.value;
+                setListId(id);
+                const l = allLists.find((x) => x.id === id);
+                setSelected(l ? l.members : []);
+              }}
+            >
+              <option value="all">All contacts ({all.length})</option>
+              {allLists.map((l) => (
+                <option key={l.id} value={l.id}>{l.name} ({l.members.length})</option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase text-muted-foreground">Recipients ({selected.length} ticked)</span>
+            {list.length > 0 && (
+              <Button size="sm" variant="ghost" onClick={() => setSelected(selected.length === list.length ? [] : list.map((c) => c.id))}>
+                {selected.length === list.length ? "Clear all" : "Select all"}
+              </Button>
             )}
           </div>
+          {contacts.isLoading ? (
+            <EmptyState message="Loading contacts…" />
+          ) : list.length === 0 ? (
+            <EmptyState message="No contacts here yet — add them in the Contacts tab." />
+          ) : (
+            <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">
+              {list.map((c) => (
+                <li key={c.id} className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+                  <Checkbox
+                    id={`bc-${c.id}`}
+                    checked={selected.includes(c.id)}
+                    onCheckedChange={(checked) => setSelected((prev) => (checked ? [...prev, c.id] : prev.filter((id) => id !== c.id)))}
+                  />
+                  <label htmlFor={`bc-${c.id}`} className="flex-1 cursor-pointer">
+                    <span className="block font-bold">{c.name ?? c.email}</span>
+                    <span className="block text-xs text-muted-foreground">{c.name ? c.email : ""}{c.company ? `${c.name ? " · " : ""}${c.company}` : ""}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <form
@@ -607,29 +818,14 @@ function BroadcastPanel() {
         >
           <div className="space-y-1.5">
             <Label htmlFor="bc-subject">Subject</Label>
-            <Input
-              id="bc-subject"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              placeholder="News from King Shipping Trading"
-              required
-            />
+            <Input id="bc-subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="News from King Shipping Trading" required />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="bc-message">Message</Label>
-            <Textarea
-              id="bc-message"
-              rows={10}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write the email your recipients will read."
-              required
-            />
+            <Textarea id="bc-message" rows={10} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write the email your recipients will read." required />
           </div>
           <Button type="submit" disabled={broadcast.isPending || selected.length === 0}>
-            {broadcast.isPending
-              ? "Sending…"
-              : `Send to ${selected.length} address${selected.length === 1 ? "" : "es"}`}
+            {broadcast.isPending ? "Sending…" : `Send to ${selected.length} contact${selected.length === 1 ? "" : "s"}`}
           </Button>
         </form>
       </div>
