@@ -87,4 +87,4 @@
 - [x] Equipment Supply dedicated page
 - [x] Pipeline Support Services dedicated page
 - [x] Terminal Operations Management dedicated page
-- [ ] Safety Equipment Supply dedicated page
+- [x] Safety Equipment Supply dedicated page

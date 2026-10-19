@@ -18,9 +18,10 @@ export type DetailProps = {
   lists: readonly { heading: string; items: readonly ReactNode[] }[];
   trust: { heading: string; items: readonly string[] };
   closing: readonly ReactNode[];
+  groups?: { heading: string; items: readonly { heading: string; items: readonly string[] }[] };
 };
 
-export function OilGasDetailPage({ title, image, intro, what, why, lists, trust, closing }: DetailProps) {
+export function OilGasDetailPage({ title, image, intro, what, why, lists, trust, closing, groups }: DetailProps) {
   const [first, ...rest] = intro;
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
@@ -67,6 +68,20 @@ export function OilGasDetailPage({ title, image, intro, what, why, lists, trust,
             ))}
           </ul>
         </section>
+
+        {groups ? (
+          <section className={`${shell} pb-12 sm:pb-16 md:pb-20`}>
+            <h2 className={heading}>{groups.heading}</h2>
+            <div className="mt-10 grid gap-10 sm:grid-cols-2">
+              {groups.items.map((g) => (
+                <div key={g.heading} className="border-t border-border pt-6">
+                  <h3 className="font-display text-lg uppercase leading-tight">{g.heading}</h3>
+                  <ul className={`mt-4 space-y-2 ${body}`}>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="border-y border-border bg-secondary/40">
           <div className={`${shell} grid gap-12 py-12 sm:py-16 md:py-20 lg:grid-cols-2 lg:gap-16`}>
