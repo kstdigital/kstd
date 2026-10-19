@@ -33,6 +33,7 @@ import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-deliver
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as MarineLogisticsSupportRouteImport } from './routes/marine-logistics-support'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
 import { Route as MultimodalTransportRouteImport } from './routes/multimodal-transport'
@@ -193,6 +194,11 @@ const LogisticsConsultingRoute = LogisticsConsultingRouteImport.update({
 const MapRoute = MapRouteImport.update({
   id: '/map',
   path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarineLogisticsSupportRoute = MarineLogisticsSupportRouteImport.update({
+  id: '/marine-logistics-support',
+  path: '/marine-logistics-support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaritimeRoute = MaritimeRouteImport.update({
@@ -422,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
+  '/marine-logistics-support': typeof MarineLogisticsSupportRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
@@ -487,6 +494,7 @@ export interface FileRoutesByTo {
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
+  '/marine-logistics-support': typeof MarineLogisticsSupportRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
@@ -554,6 +562,7 @@ export interface FileRoutesById {
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
+  '/marine-logistics-support': typeof MarineLogisticsSupportRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
@@ -621,6 +630,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics-consulting'
     | '/map'
+    | '/marine-logistics-support'
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
@@ -686,6 +696,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics-consulting'
     | '/map'
+    | '/marine-logistics-support'
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
@@ -752,6 +763,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics-consulting'
     | '/map'
+    | '/marine-logistics-support'
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
@@ -819,6 +831,7 @@ export interface RootRouteChildren {
   LogisticsRoute: typeof LogisticsRoute
   LogisticsConsultingRoute: typeof LogisticsConsultingRoute
   MapRoute: typeof MapRoute
+  MarineLogisticsSupportRoute: typeof MarineLogisticsSupportRoute
   MaritimeRoute: typeof MaritimeRoute
   MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
   MultimodalTransportRoute: typeof MultimodalTransportRoute
@@ -1015,6 +1028,13 @@ declare module '@tanstack/react-router' {
       path: '/map'
       fullPath: '/map'
       preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marine-logistics-support': {
+      id: '/marine-logistics-support'
+      path: '/marine-logistics-support'
+      fullPath: '/marine-logistics-support'
+      preLoaderRoute: typeof MarineLogisticsSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maritime': {
@@ -1362,6 +1382,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogisticsRoute: LogisticsRoute,
   LogisticsConsultingRoute: LogisticsConsultingRoute,
   MapRoute: MapRoute,
+  MarineLogisticsSupportRoute: MarineLogisticsSupportRoute,
   MaritimeRoute: MaritimeRoute,
   MooringRopesSupplyRoute: MooringRopesSupplyRoute,
   MultimodalTransportRoute: MultimodalTransportRoute,
