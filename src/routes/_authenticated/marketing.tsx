@@ -412,6 +412,9 @@ function ContactsPanel() {
   const [listName, setListName] = useState("");
   const [listDesc, setListDesc] = useState("");
   const [activeList, setActiveList] = useState<string>("all");
+  const [addToList, setAddToList] = useState("");
+  const [newListName, setNewListName] = useState("");
+  const [newListDesc, setNewListDesc] = useState("");
 
   const contacts = useContacts();
   const lists = useLists();
@@ -420,8 +423,25 @@ function ContactsPanel() {
     void queryClient.invalidateQueries({ queryKey: ["marketing-lists"] });
   };
 
+  const ensureTargetList = async (): Promise<string | null> => {
+    const target = addToList || (current ? current.id : "");
+    if (!target) return null;
+    if (target !== "__new__") return target;
+    const n = newListName.trim();
+    if (n.length < 2) throw new Error("Give the new list a name before saving contacts into it.");
+    const { data: u } = await supabase.auth.getUser();
+    const { data, error } = await supabase
+      .from("marketing_lists")
+      .insert({ name: n, description: newListDesc.trim() || null, created_by: u.user?.id ?? null })
+      .select("id")
+      .single();
+    if (error) throw new Error(error.message.includes("duplicate") ? "A list with that name already exists." : error.message);
+    return data.id;
+  };
+
   const saveContact = useMutation({
     mutationFn: async () => {
+      const listId = await ensureTargetList();
       const clean = email.trim().toLowerCase();
       if (!clean.includes("@")) throw new Error("Enter a valid email address.");
       const { data, error } = await supabase
@@ -430,18 +450,25 @@ function ContactsPanel() {
         .select("id")
         .single();
       if (error) throw new Error(error.message.includes("duplicate") ? "That address is already saved." : error.message);
-      if (activeList !== "all" && data) {
+      if (listId && data) {
         const { error: memberError } = await supabase
           .from("marketing_list_members")
-          .insert({ list_id: activeList, contact_id: data.id });
+          .insert({ list_id: listId, contact_id: data.id });
         if (memberError) throw new Error(`Contact saved, but not added to the list: ${memberError.message}`);
       }
+      return listId;
     },
-    onSuccess: () => {
-      toast.success("Contact saved.");
+    onSuccess: (listId) => {
+      toast.success(listId ? "Contact saved and added to the list." : "Contact saved.");
       setEmail("");
       setName("");
       setCompany("");
+      if (listId) {
+        setActiveList(listId);
+        if (addToList === "__new__") setAddToList(listId);
+      }
+      setNewListName("");
+      setNewListDesc("");
       refresh();
     },
     onError: (e: Error) => toast.error(e.message),
@@ -450,11 +477,12 @@ function ContactsPanel() {
   const saveBulk = useMutation({
     mutationFn: async (rows: ParsedContact[]) => {
       if (rows.length === 0) throw new Error("No valid email addresses found.");
+      const listId = await ensureTargetList();
       const { error } = await supabase
         .from("marketing_contacts")
         .upsert(rows, { onConflict: "email", ignoreDuplicates: true });
       if (error) throw new Error(error.message);
-      if (activeList !== "all") {
+      if (listId) {
         const { data: found } = await supabase
           .from("marketing_contacts")
           .select("id")
@@ -462,18 +490,28 @@ function ContactsPanel() {
         if (found?.length) {
           const { error: memberError } = await supabase
             .from("marketing_list_members")
-            .upsert(found.map((f) => ({ list_id: activeList, contact_id: f.id })), {
+            .upsert(found.map((f) => ({ list_id: listId, contact_id: f.id })), {
               onConflict: "list_id,contact_id",
               ignoreDuplicates: true,
             });
           if (memberError) throw new Error(`Contacts saved, but not added to the list: ${memberError.message}`);
         }
       }
-      return rows.length;
+      return { count: rows.length, listId };
     },
-    onSuccess: (count) => {
-      toast.success(`${count} contact${count === 1 ? "" : "s"} saved.`);
+    onSuccess: ({ count, listId }) => {
+      toast.success(
+        listId
+          ? `${count} contact${count === 1 ? "" : "s"} saved and added to the list.`
+          : `${count} contact${count === 1 ? "" : "s"} saved.`,
+      );
       setBulkText("");
+      if (listId) {
+        setActiveList(listId);
+        if (addToList === "__new__") setAddToList(listId);
+      }
+      setNewListName("");
+      setNewListDesc("");
       refresh();
     },
     onError: (e: Error) => toast.error(e.message),
@@ -574,11 +612,12 @@ function ContactsPanel() {
   const all = contacts.data ?? [];
   const list = current ? all.filter((c) => current.members.includes(c.id)) : all;
   const [addTarget, setAddTarget] = useState("");
+  const chosenList = addToList || (current ? current.id : "");
 
   return (
     <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
       <div className="space-y-6">
-        <Panel title="Add contacts" description={current ? `New contacts also join “${current.name}”.` : "Saved here, reused in every broadcast."}>
+        <Panel title="Add contacts" description="Saved here, reused in every broadcast. Pick a list to file new contacts into.">
           <form
             className="grid gap-3 sm:grid-cols-2"
             onSubmit={(e) => {
@@ -597,6 +636,35 @@ function ContactsPanel() {
             <div className="space-y-1.5">
               <Label htmlFor="ct-company">Company (optional)</Label>
               <Input id="ct-company" value={company} onChange={(e) => setCompany(e.target.value)} />
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="ct-list">Add to list</Label>
+              <select
+                id="ct-list"
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                value={chosenList}
+                onChange={(e) => setAddToList(e.target.value)}
+              >
+                <option value="">Contacts only — no list</option>
+                {allLists.map((l) => (
+                  <option key={l.id} value={l.id}>{l.name}</option>
+                ))}
+                <option value="__new__">+ Create a new list…</option>
+              </select>
+              {addToList === "__new__" && (
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <Input
+                    placeholder="New list name (required)"
+                    value={newListName}
+                    onChange={(e) => setNewListName(e.target.value)}
+                  />
+                  <Input
+                    placeholder="Description (optional)"
+                    value={newListDesc}
+                    onChange={(e) => setNewListDesc(e.target.value)}
+                  />
+                </div>
+              )}
             </div>
             <div className="sm:col-span-2">
               <Button type="submit" variant="secondary" disabled={saveContact.isPending}>
@@ -635,6 +703,13 @@ function ContactsPanel() {
               </label>
             </div>
             <p className="text-xs text-muted-foreground">One address per line or CSV rows like "email, name, company". Duplicates are skipped.</p>
+            {chosenList && (
+              <p className="text-xs font-bold text-primary">
+                {addToList === "__new__"
+                  ? `These contacts will also go into the new list${newListName.trim() ? ` “${newListName.trim()}”` : ""}.`
+                  : `These contacts will also be added to “${allLists.find((l) => l.id === chosenList)?.name ?? ""}”.`}
+              </p>
+            )}
           </div>
         </Panel>
 
