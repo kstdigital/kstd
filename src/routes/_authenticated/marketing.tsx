@@ -759,7 +759,6 @@ function ContactsPanel() {
 function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
   const queryClient = useQueryClient();
   const sendBroadcast = useServerFn(sendMarketingBroadcast);
-  const [selected, setSelected] = useState<string[]>([]);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [listId, setListId] = useState("all");
@@ -774,9 +773,8 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
 
   const broadcast = useMutation({
     mutationFn: async () => {
-      const rows = all.filter((c) => selected.includes(c.id));
-      if (rows.length === 0) throw new Error("Tick at least one contact.");
-      return sendBroadcast({ data: { subject, message, recipients: rows.map((c) => ({ email: c.email, name: c.name })) } });
+      if (list.length === 0) throw new Error("No contacts to send to yet.");
+      return sendBroadcast({ data: { subject, message, recipients: list.map((c) => ({ email: c.email, name: c.name })) } });
     },
     onSuccess: (result) => {
       toast.success(result.message);
@@ -795,12 +793,7 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
               id="bc-list"
               className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
               value={listId}
-              onChange={(e) => {
-                const id = e.target.value;
-                setListId(id);
-                const l = allLists.find((x) => x.id === id);
-                setSelected(l ? l.members.filter((id) => all.some((c) => c.id === id)) : []);
-              }}
+              onChange={(e) => setListId(e.target.value)}
             >
               <option value="all">All contacts ({all.length})</option>
               {allLists.map((l) => (
@@ -808,13 +801,15 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
               ))}
             </select>
           </div>
-          {listSelected ? (
+          {contacts.isLoading ? (
+            <EmptyState message="Loading contacts…" />
+          ) : list.length === 0 ? (
+            <EmptyState message={listSelected ? "This list has no contacts yet — add them in the Contacts tab." : "No contacts here yet — add them in the Contacts tab."} />
+          ) : (
             <div className="rounded-lg border border-dashed border-border bg-muted/40 px-4 py-4 text-sm">
-              <p className="font-bold">{current?.name}</p>
+              <p className="font-bold">{listSelected ? current?.name : "All contacts"}</p>
               <p className="mt-1 text-muted-foreground">
-                {list.length === 0
-                  ? "This list has no contacts yet — add them in the Contacts tab."
-                  : `Everyone on this list (${list.length} contact${list.length === 1 ? "" : "s"}) will receive the email.`}
+                {`Everyone here (${list.length} contact${list.length === 1 ? "" : "s"}) will receive the email.`}
               </p>
               {onManageList && (
                 <button
@@ -822,41 +817,10 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
                   onClick={onManageList}
                   className="mt-3 text-xs font-bold uppercase text-primary underline underline-offset-4"
                 >
-                  Manage this list
+                  {listSelected ? "Manage this list" : "Manage contacts"}
                 </button>
               )}
             </div>
-          ) : (
-            <>
-              {list.length > 0 && (
-                <div className="flex justify-end">
-                  <Button size="sm" variant="ghost" onClick={() => setSelected(selected.length === list.length ? [] : list.map((c) => c.id))}>
-                    {selected.length === list.length ? "Clear all" : "Select all"}
-                  </Button>
-                </div>
-              )}
-              {contacts.isLoading ? (
-                <EmptyState message="Loading contacts…" />
-              ) : list.length === 0 ? (
-                <EmptyState message="No contacts here yet — add them in the Contacts tab." />
-              ) : (
-                <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">
-                  {list.map((c) => (
-                    <li key={c.id} className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
-                      <Checkbox
-                        id={`bc-${c.id}`}
-                        checked={selected.includes(c.id)}
-                        onCheckedChange={(checked) => setSelected((prev) => (checked ? [...prev, c.id] : prev.filter((id) => id !== c.id)))}
-                      />
-                      <label htmlFor={`bc-${c.id}`} className="flex-1 cursor-pointer">
-                        <span className="block font-bold">{c.name ?? c.email}</span>
-                        <span className="block text-xs text-muted-foreground">{c.name ? c.email : ""}{c.company ? `${c.name ? " · " : ""}${c.company}` : ""}</span>
-                      </label>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
           )}
         </div>
 
@@ -875,8 +839,8 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
             <Label htmlFor="bc-message">Message</Label>
             <Textarea id="bc-message" rows={10} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write the email your recipients will read." required />
           </div>
-          <Button type="submit" disabled={broadcast.isPending || selected.length === 0}>
-            {broadcast.isPending ? "Sending…" : `Send to ${selected.length} contact${selected.length === 1 ? "" : "s"}`}
+          <Button type="submit" disabled={broadcast.isPending || list.length === 0}>
+            {broadcast.isPending ? "Sending…" : `Send to ${list.length} contact${list.length === 1 ? "" : "s"}`}
           </Button>
         </form>
       </div>
