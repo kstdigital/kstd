@@ -32,6 +32,7 @@ import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-s
 import { Route as MultimodalTransportRouteImport } from './routes/multimodal-transport'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
+import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
 import { Route as RequestRouteImport } from './routes/request'
 import { Route as SecurityBoatServicesRouteImport } from './routes/security-boat-services'
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
@@ -179,6 +180,11 @@ const OilGasRoute = OilGasRouteImport.update({
 const PortStevedoresRoute = PortStevedoresRouteImport.update({
   id: '/port-stevedores',
   path: '/port-stevedores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectCargoHandlingRoute = ProjectCargoHandlingRouteImport.update({
+  id: '/project-cargo-handling',
+  path: '/project-cargo-handling',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RequestRoute = RequestRouteImport.update({
@@ -372,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
+  '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
@@ -429,6 +436,7 @@ export interface FileRoutesByTo {
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
+  '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
@@ -488,6 +496,7 @@ export interface FileRoutesById {
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
+  '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
@@ -547,6 +556,7 @@ export interface FileRouteTypes {
     | '/multimodal-transport'
     | '/oil-gas'
     | '/port-stevedores'
+    | '/project-cargo-handling'
     | '/request'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
@@ -604,6 +614,7 @@ export interface FileRouteTypes {
     | '/multimodal-transport'
     | '/oil-gas'
     | '/port-stevedores'
+    | '/project-cargo-handling'
     | '/request'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
@@ -662,6 +673,7 @@ export interface FileRouteTypes {
     | '/multimodal-transport'
     | '/oil-gas'
     | '/port-stevedores'
+    | '/project-cargo-handling'
     | '/request'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
@@ -721,6 +733,7 @@ export interface RootRouteChildren {
   MultimodalTransportRoute: typeof MultimodalTransportRoute
   OilGasRoute: typeof OilGasRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
+  ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
   RequestRoute: typeof RequestRoute
   SecurityBoatServicesRoute: typeof SecurityBoatServicesRoute
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
@@ -903,6 +916,13 @@ declare module '@tanstack/react-router' {
       path: '/port-stevedores'
       fullPath: '/port-stevedores'
       preLoaderRoute: typeof PortStevedoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/project-cargo-handling': {
+      id: '/project-cargo-handling'
+      path: '/project-cargo-handling'
+      fullPath: '/project-cargo-handling'
+      preLoaderRoute: typeof ProjectCargoHandlingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/request': {
@@ -1200,6 +1220,7 @@ const rootRouteChildren: RootRouteChildren = {
   MultimodalTransportRoute: MultimodalTransportRoute,
   OilGasRoute: OilGasRoute,
   PortStevedoresRoute: PortStevedoresRoute,
+  ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
   RequestRoute: RequestRoute,
   SecurityBoatServicesRoute: SecurityBoatServicesRoute,
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,

@@ -87,6 +87,8 @@ function LogisticsPage() {
                     <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
                   </Link> : service.slug === "cargo-consolidation" ? <Link to="/cargo-consolidation" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
+                  </Link> : service.slug === "project-cargo-handling" ? <Link to="/project-cargo-handling" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
                   </Link> : <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
                   </a>}
