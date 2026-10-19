@@ -58,6 +58,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <Link
             key={item.to}
             to={item.to}
+            preload="intent"
             onClick={() => setMenuOpen(false)}
             className={cn(
               "group mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition",
