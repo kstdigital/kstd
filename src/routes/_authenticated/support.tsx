@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { filterRequests, parseRequestQueue } from "@/components/dashboard/request-queues";
 import { SERVICES, fieldLabel, serviceTitle } from "@/lib/service-request-fields";
 import { replyToQuoteRequest } from "@/lib/quotes.functions";
 
@@ -43,15 +44,16 @@ function stageLabel(id: string) {
 }
 
 export const Route = createFileRoute("/_authenticated/support")({
+  validateSearch: (search: Record<string, unknown>) => ({ queue: parseRequestQueue(search["queue"]) }),
   head: () => ({
     meta: [
-      { title: "Support, Requests & Quotes — King Shipping Trading Workspace" },
+      { title: "Requests & Quotes — King Shipping Trading Workspace" },
       {
         name: "description",
         content:
           "Service request engine for customer support tickets, quotation requests and escalations.",
       },
-      { property: "og:title", content: "Support & Quotes — King Shipping Trading" },
+      { property: "og:title", content: "Requests & Quotes — King Shipping Trading" },
       { property: "og:description", content: "Handle customer requests, quotes and escalations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -63,6 +65,9 @@ export const Route = createFileRoute("/_authenticated/support")({
 
 function SupportPage() {
   const queryClient = useQueryClient();
+  const { queue } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const [stageFilter, setStageFilter] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [serviceFilter, setServiceFilter] = useState("all");
   const [form, setForm] = useState({
@@ -119,6 +124,8 @@ function SupportPage() {
         priority: "normal",
       });
       void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
+      void queryClient.invalidateQueries({ queryKey: ["overview"] });
+      void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -142,22 +149,19 @@ function SupportPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
       void queryClient.invalidateQueries({ queryKey: ["overview"] });
+      void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
 
-  const visible =
-    serviceFilter === "all"
-      ? requests
-      : requests.filter((r) => r.service_type === serviceFilter);
+  const visible = filterRequests(requests, queue, serviceFilter, stageFilter);
 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-display text-2xl sm:text-3xl">SUPPORT, REQUESTS &amp; QUOTES</h1>
+        <h1 className="text-display text-2xl sm:text-3xl">REQUESTS &amp; QUOTES</h1>
         <p className="text-sm text-muted-foreground">
-          Every customer request — website service requests, quotes and the ones King Assist
-          escalates from chat.
+          Customer enquiries, website quotes and chat handovers.
         </p>
       </div>
 
@@ -179,10 +183,27 @@ function SupportPage() {
 
       <Panel
         title="Request queue"
-        description="Requests sent from the website arrive here with every answer the customer gave."
+
         action={
+          <div className="flex flex-wrap gap-2">
+          <Select value={queue} onValueChange={(value) => { setOpenId(null); void navigate({ search: { queue: parseRequestQueue(value) } }); }}>
+            <SelectTrigger aria-label="Request source" className="h-9 w-48"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All sources</SelectItem>
+              <SelectItem value="website">Website quotes</SelectItem>
+              <SelectItem value="chatbot">Chat handovers</SelectItem>
+              <SelectItem value="staff">Staff requests</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={stageFilter} onValueChange={setStageFilter}>
+            <SelectTrigger aria-label="Follow-up stage" className="h-9 w-56"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All follow-up stages</SelectItem>
+              {FOLLOW_UP_STAGES.map((stage) => <SelectItem key={stage.id} value={stage.id}>{stage.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
           <Select value={serviceFilter} onValueChange={setServiceFilter}>
-            <SelectTrigger className="h-9 w-56">
+            <SelectTrigger aria-label="Service filter" className="h-9 w-56">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -194,6 +215,7 @@ function SupportPage() {
               ))}
             </SelectContent>
           </Select>
+          </div>
         }
       >
         {isLoading ? (
@@ -392,7 +414,7 @@ function SupportPage() {
         )}
       </Panel>
 
-      <Panel title="Log a request or quote" description="Reference numbers are generated for you.">
+      <Panel title="Log a request or quote">
         <form
           className="grid gap-3 sm:grid-cols-2"
           onSubmit={(e) => {
@@ -606,17 +628,20 @@ function RequestReplyForm({
     `Your request ${requestNumber} — ${serviceTitle(serviceType)}`,
   );
   const [message, setMessage] = useState("");
+  const [stage, setStage] = useState("contacted");
 
   const mutation = useMutation({
     mutationFn: async () =>
       sendReply({
-        data: { request_id: requestId, subject, message, follow_up_stage: "contacted" },
+        data: { request_id: requestId, subject, message, follow_up_stage: stage },
       }),
     onSuccess: (result) => {
       if (result.ok) {
         toast.success(result.message);
         setMessage("");
         void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
+        void queryClient.invalidateQueries({ queryKey: ["overview"] });
+        void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
       } else {
         toast.error(result.message);
       }
@@ -656,6 +681,15 @@ function RequestReplyForm({
           placeholder="Write your reply to this visitor…"
           required
         />
+      </div>
+      <div className="space-y-1.5">
+        <Label>Mark follow-up as</Label>
+        <Select value={stage} onValueChange={setStage}>
+          <SelectTrigger><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {FOLLOW_UP_STAGES.map((item) => <SelectItem key={item.id} value={item.id}>{item.label}</SelectItem>)}
+          </SelectContent>
+        </Select>
       </div>
       <Button type="submit" disabled={mutation.isPending}>
         {mutation.isPending ? "Sending…" : "Send reply"}

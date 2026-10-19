@@ -91,3 +91,9 @@
 - [x] Emergency Response Support dedicated page
 - [x] Waste Management Services dedicated page
 - [x] HSE Monitoring & Reporting dedicated page
+
+## Workspace simplification (Oct 19)
+- [x] Audit overlapping dashboard and workspace sections
+- [x] Simplify duplicate views without removing existing workflows
+- [x] Verify queue filtering tests, clean app checks, and signed-out staff-page protection
+- [ ] Verify the dashboard and request queue while signed in — blocked: external Supabase does not provide a test session

@@ -1,10 +1,8 @@
 import {
   Banknote,
-  Activity,
   LayoutDashboard,
   Inbox,
   LifeBuoy,
-  MailQuestion,
   Megaphone,
   Ship,
   Users,
@@ -41,16 +39,9 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   {
     to: "/dashboard",
-    label: "Overview",
-    hint: "Statistics panel",
+    label: "Dashboard",
+    hint: "Workspace summary",
     icon: LayoutDashboard,
-    roles: "all",
-  },
-  {
-    to: "/live",
-    label: "Live desk",
-    hint: "Bookings & requests",
-    icon: Activity,
     roles: "all",
   },
   {
@@ -62,8 +53,8 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/inbox",
-    label: "Ops inbox",
-    hint: "Threads & replies",
+    label: "Conversations",
+    hint: "Replies & internal notes",
     icon: Inbox,
     roles: "all",
   },
@@ -90,16 +81,9 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/support",
-    label: "Support",
-    hint: "Requests & quotes",
+    label: "Requests & quotes",
+    hint: "Enquiries & follow-up",
     icon: LifeBuoy,
-    roles: ["customer_service", "operations"],
-  },
-  {
-    to: "/quotes",
-    label: "Quote requests",
-    hint: "Website enquiries",
-    icon: MailQuestion,
     roles: ["customer_service", "operations"],
   },
   {
