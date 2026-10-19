@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { RichTextEditor, richTextLength } from "@/components/dashboard/rich-text-editor";
 import { Checkbox } from "@/components/ui/checkbox";
 import { listMarketingAudience, sendMarketingCampaign, sendMarketingBroadcast } from "@/lib/marketing.functions";
 
@@ -837,9 +838,9 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="bc-message">Message</Label>
-            <Textarea id="bc-message" rows={10} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write the email your recipients will read." required />
+            <RichTextEditor id="bc-message" value={message} onChange={setMessage} placeholder="Write the email your recipients will read." />
           </div>
-          <Button type="submit" disabled={broadcast.isPending || list.length === 0}>
+          <Button type="submit" disabled={broadcast.isPending || list.length === 0 || richTextLength(message) < 10}>
             {broadcast.isPending ? "Sending…" : `Send to ${list.length} contact${list.length === 1 ? "" : "s"}`}
           </Button>
         </form>
