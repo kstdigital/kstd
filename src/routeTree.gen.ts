@@ -34,6 +34,7 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
 import { Route as MultimodalTransportRouteImport } from './routes/multimodal-transport'
+import { Route as OffshoreRigSupplyRouteImport } from './routes/offshore-rig-supply'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
@@ -195,6 +196,11 @@ const MooringRopesSupplyRoute = MooringRopesSupplyRouteImport.update({
 const MultimodalTransportRoute = MultimodalTransportRouteImport.update({
   id: '/multimodal-transport',
   path: '/multimodal-transport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffshoreRigSupplyRoute = OffshoreRigSupplyRouteImport.update({
+  id: '/offshore-rig-supply',
+  path: '/offshore-rig-supply',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OilGasRoute = OilGasRouteImport.update({
@@ -405,6 +411,7 @@ export interface FileRoutesByFullPath {
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
+  '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
@@ -467,6 +474,7 @@ export interface FileRoutesByTo {
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
+  '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
@@ -531,6 +539,7 @@ export interface FileRoutesById {
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
+  '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
@@ -595,6 +604,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
+    | '/offshore-rig-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/project-cargo-handling'
@@ -657,6 +667,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
+    | '/offshore-rig-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/project-cargo-handling'
@@ -720,6 +731,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
+    | '/offshore-rig-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/project-cargo-handling'
@@ -784,6 +796,7 @@ export interface RootRouteChildren {
   MaritimeRoute: typeof MaritimeRoute
   MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
   MultimodalTransportRoute: typeof MultimodalTransportRoute
+  OffshoreRigSupplyRoute: typeof OffshoreRigSupplyRoute
   OilGasRoute: typeof OilGasRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
@@ -983,6 +996,13 @@ declare module '@tanstack/react-router' {
       path: '/multimodal-transport'
       fullPath: '/multimodal-transport'
       preLoaderRoute: typeof MultimodalTransportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offshore-rig-supply': {
+      id: '/offshore-rig-supply'
+      path: '/offshore-rig-supply'
+      fullPath: '/offshore-rig-supply'
+      preLoaderRoute: typeof OffshoreRigSupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oil-gas': {
@@ -1303,6 +1323,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaritimeRoute: MaritimeRoute,
   MooringRopesSupplyRoute: MooringRopesSupplyRoute,
   MultimodalTransportRoute: MultimodalTransportRoute,
+  OffshoreRigSupplyRoute: OffshoreRigSupplyRoute,
   OilGasRoute: OilGasRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
