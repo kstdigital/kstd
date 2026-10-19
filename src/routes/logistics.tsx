@@ -48,6 +48,20 @@ const SERVICES = [
   { title: "Logistics Consulting", blurb: "Expert planning and strategy to streamline your supply chain operations", image: consulting.url, slug: "logistics-consulting" },
 ] as const;
 
+const SERVICE_ROUTES = {
+  "multimodal-transport": "/multimodal-transport",
+  "customs-clearance": "/customs-clearance",
+  "warehousing-storage": "/warehousing-storage",
+  "freight-forwarding": "/freight-forwarding",
+  "last-mile-delivery": "/last-mile-delivery",
+  "cargo-consolidation": "/cargo-consolidation",
+  "project-cargo-handling": "/project-cargo-handling",
+  "distribution-services": "/distribution-services",
+  "container-handling-drayage": "/container-handling-drayage",
+  "cross-border-logistic": "/cross-border-logistic",
+  "logistics-consulting": "/logistics-consulting",
+} as const;
+
 const shell = "mx-auto w-full max-w-[1400px] px-4 sm:px-5 md:px-6 lg:px-10";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-primary";
 
