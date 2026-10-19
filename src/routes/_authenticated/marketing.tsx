@@ -807,14 +807,13 @@ function BroadcastPanel() {
               ))}
             </select>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase text-muted-foreground">Recipients ({selected.length} ticked)</span>
-            {list.length > 0 && (
+          {list.length > 0 && (
+            <div className="flex justify-end">
               <Button size="sm" variant="ghost" onClick={() => setSelected(selected.length === list.length ? [] : list.map((c) => c.id))}>
                 {selected.length === list.length ? "Clear all" : "Select all"}
               </Button>
-            )}
-          </div>
+            </div>
+          )}
           {contacts.isLoading ? (
             <EmptyState message="Loading contacts…" />
           ) : list.length === 0 ? (
