@@ -53,8 +53,8 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/inbox",
-    label: "Email inbox",
-    hint: "Threads & replies",
+    label: "Conversations",
+    hint: "Replies & internal notes",
     icon: Inbox,
     roles: "all",
   },

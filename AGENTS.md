@@ -11,3 +11,6 @@
 
 - Public service-detail pages use dedicated top-level routes and retain source-site copy verbatim, because each service must remain independently shareable and indexable.
 - Logistics overview cards retain original source-site detail links until dedicated local service pages exist, so readers can access the full information without broken local routes.
+
+- Staff request lifecycle and quote follow-up share the Support route with source and stage filters; legacy quote/live URLs redirect to the queue/dashboard to prevent duplicate management screens.
+- The staff dashboard shows read-only counts and attention summaries; detailed editing stays in the owning module so the home view does not duplicate worklists.
