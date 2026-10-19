@@ -91,3 +91,8 @@
 - [x] Emergency Response Support dedicated page
 - [x] Waste Management Services dedicated page
 - [x] HSE Monitoring & Reporting dedicated page
+
+## Workspace simplification (Oct 19)
+- [ ] Audit overlapping dashboard and workspace sections
+- [ ] Simplify duplicate views without removing existing workflows
+- [ ] Verify the updated workspace navigation and dashboard
