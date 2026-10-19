@@ -82,3 +82,4 @@
 - [x] Add and verify Distribution Services with original copy and image, linked from Logistics, footer and sitemap
 - [x] Add and verify Container Handling & Drayage with original copy and image, linked from Logistics, footer and sitemap
 - [x] Add and verify Cross-Border Logistics with original copy and image, linked from Logistics, footer and sitemap
+- [ ] Add and verify Logistics Consulting with original copy and image, linked from Logistics, footer and sitemap
