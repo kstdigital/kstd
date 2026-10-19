@@ -430,7 +430,10 @@ function ContactsPanel() {
         .single();
       if (error) throw new Error(error.message.includes("duplicate") ? "That address is already saved." : error.message);
       if (activeList !== "all" && data) {
-        await supabase.from("marketing_list_members").insert({ list_id: activeList, contact_id: data.id });
+        const { error: memberError } = await supabase
+          .from("marketing_list_members")
+          .insert({ list_id: activeList, contact_id: data.id });
+        if (memberError) throw new Error(`Contact saved, but not added to the list: ${memberError.message}`);
       }
     },
     onSuccess: () => {
@@ -456,9 +459,13 @@ function ContactsPanel() {
           .select("id")
           .in("email", rows.map((r) => r.email));
         if (found?.length) {
-          await supabase
+          const { error: memberError } = await supabase
             .from("marketing_list_members")
-            .upsert(found.map((f) => ({ list_id: activeList, contact_id: f.id })), { ignoreDuplicates: true });
+            .upsert(found.map((f) => ({ list_id: activeList, contact_id: f.id })), {
+              onConflict: "list_id,contact_id",
+              ignoreDuplicates: true,
+            });
+          if (memberError) throw new Error(`Contacts saved, but not added to the list: ${memberError.message}`);
         }
       }
       return rows.length;
@@ -495,15 +502,23 @@ function ContactsPanel() {
         .select("id")
         .single();
       if (error) throw new Error(error.message.includes("duplicate") ? "A list with that name exists." : error.message);
-      if (selected.length && data) {
-        await supabase
+      if (selected.length) {
+        const { error: memberError } = await supabase
           .from("marketing_list_members")
           .insert(selected.map((contact_id) => ({ list_id: data.id, contact_id })));
+        if (memberError) {
+          await supabase.from("marketing_lists").delete().eq("id", data.id);
+          throw new Error(`Could not add contacts to the list: ${memberError.message}`);
+        }
       }
-      return data.id;
+      return { id: data.id, count: selected.length };
     },
-    onSuccess: (id) => {
-      toast.success("Contact list created.");
+    onSuccess: ({ id, count }) => {
+      toast.success(
+        count
+          ? `List created with ${count} contact${count === 1 ? "" : "s"}.`
+          : "Empty list created — tick contacts and use “Add ticked to list”.",
+      );
       setListName("");
       setListDesc("");
       setSelected([]);
@@ -521,6 +536,7 @@ function ContactsPanel() {
     onSuccess: () => {
       toast.success("List deleted. Contacts are kept.");
       setActiveList("all");
+      setSelected([]);
       refresh();
     },
     onError: (e: Error) => toast.error(e.message),
@@ -532,7 +548,10 @@ function ContactsPanel() {
       const { error } = add
         ? await supabase
             .from("marketing_list_members")
-            .upsert(selected.map((contact_id) => ({ list_id: listId, contact_id })), { ignoreDuplicates: true })
+            .upsert(selected.map((contact_id) => ({ list_id: listId, contact_id })), {
+              onConflict: "list_id,contact_id",
+              ignoreDuplicates: true,
+            })
         : await supabase
             .from("marketing_list_members")
             .delete()
@@ -618,7 +637,10 @@ function ContactsPanel() {
           </div>
         </Panel>
 
-        <Panel title="Create contact list" description="Ticked contacts are added to the new list.">
+        <Panel
+          title="Create contact list"
+          description="Tick contacts on the right first — they go straight into the new list."
+        >
           <form
             className="space-y-3"
             onSubmit={(e) => {
@@ -634,8 +656,15 @@ function ContactsPanel() {
               <Label htmlFor="ls-desc">Description (optional)</Label>
               <Input id="ls-desc" value={listDesc} onChange={(e) => setListDesc(e.target.value)} />
             </div>
+            <p className="text-xs text-muted-foreground">
+              {selected.length
+                ? `${selected.length} ticked contact${selected.length === 1 ? "" : "s"} will be added.`
+                : "No contacts ticked — the list will start empty."}
+            </p>
             <Button type="submit" disabled={createList.isPending}>
-              {createList.isPending ? "Creating…" : `Create list${selected.length ? ` with ${selected.length}` : ""}`}
+              {createList.isPending
+                ? "Creating…"
+                : `Create list${selected.length ? ` with ${selected.length} contact${selected.length === 1 ? "" : "s"}` : ""}`}
             </Button>
           </form>
         </Panel>
