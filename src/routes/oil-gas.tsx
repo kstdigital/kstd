@@ -53,7 +53,7 @@ const SERVICES = [
 // Detail links point at the original source-site pages until dedicated local service pages exist.
 const SOURCE_BASE = "https://kingshippingtradings.com/ks";
 
-const LOCAL_ROUTES: Partial<Record<string, "/offshore-rig-supply" | "/fuel-lubricant-delivery" | "/equipment-supply">> = { "offshore-rig-supply": "/offshore-rig-supply", "fuel-lubricant-delivery": "/fuel-lubricant-delivery", "equipment-supply": "/equipment-supply" };
+const LOCAL_ROUTES: Partial<Record<string, "/offshore-rig-supply" | "/fuel-lubricant-delivery" | "/equipment-supply" | "/marine-logistics-support">> = { "marine-logistics-support": "/marine-logistics-support", "offshore-rig-supply": "/offshore-rig-supply", "fuel-lubricant-delivery": "/fuel-lubricant-delivery", "equipment-supply": "/equipment-supply" };
 
 function ServiceLink({ slug, label, className, children }: { slug: string; label: string; className?: string; children: React.ReactNode }) {
   const local = LOCAL_ROUTES[slug];
