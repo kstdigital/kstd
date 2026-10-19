@@ -23,6 +23,7 @@ import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolida
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContainerHandlingDrayageRouteImport } from './routes/container-handling-drayage'
+import { Route as CrewChangeTransportationRouteImport } from './routes/crew-change-transportation'
 import { Route as CrossBorderLogisticRouteImport } from './routes/cross-border-logistic'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
@@ -146,6 +147,12 @@ const ContainerHandlingDrayageRoute =
   ContainerHandlingDrayageRouteImport.update({
     id: '/container-handling-drayage',
     path: '/container-handling-drayage',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CrewChangeTransportationRoute =
+  CrewChangeTransportationRouteImport.update({
+    id: '/crew-change-transportation',
+    path: '/crew-change-transportation',
     getParentRoute: () => rootRouteImport,
   } as any)
 const CrossBorderLogisticRoute = CrossBorderLogisticRouteImport.update({
@@ -431,6 +438,7 @@ export interface FileRoutesByFullPath {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/crew-change-transportation': typeof CrewChangeTransportationRoute
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
@@ -499,6 +507,7 @@ export interface FileRoutesByTo {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/crew-change-transportation': typeof CrewChangeTransportationRoute
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
@@ -569,6 +578,7 @@ export interface FileRoutesById {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/crew-change-transportation': typeof CrewChangeTransportationRoute
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
@@ -639,6 +649,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
+    | '/crew-change-transportation'
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
@@ -707,6 +718,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
+    | '/crew-change-transportation'
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
@@ -776,6 +788,7 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
+    | '/crew-change-transportation'
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
@@ -846,6 +859,7 @@ export interface RootRouteChildren {
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   ContainerHandlingDrayageRoute: typeof ContainerHandlingDrayageRoute
+  CrewChangeTransportationRoute: typeof CrewChangeTransportationRoute
   CrossBorderLogisticRoute: typeof CrossBorderLogisticRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
@@ -985,6 +999,13 @@ declare module '@tanstack/react-router' {
       path: '/container-handling-drayage'
       fullPath: '/container-handling-drayage'
       preLoaderRoute: typeof ContainerHandlingDrayageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crew-change-transportation': {
+      id: '/crew-change-transportation'
+      path: '/crew-change-transportation'
+      fullPath: '/crew-change-transportation'
+      preLoaderRoute: typeof CrewChangeTransportationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cross-border-logistic': {
@@ -1413,6 +1434,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   ContainerHandlingDrayageRoute: ContainerHandlingDrayageRoute,
+  CrewChangeTransportationRoute: CrewChangeTransportationRoute,
   CrossBorderLogisticRoute: CrossBorderLogisticRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
