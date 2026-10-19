@@ -22,6 +22,7 @@ import { Route as BunkerFreshWaterSupplyRouteImport } from './routes/bunker-fres
 import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolidation'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContainerHandlingDrayageRouteImport } from './routes/container-handling-drayage'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
@@ -133,6 +134,12 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContainerHandlingDrayageRoute =
+  ContainerHandlingDrayageRouteImport.update({
+    id: '/container-handling-drayage',
+    path: '/container-handling-drayage',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CustomsClearanceRoute = CustomsClearanceRouteImport.update({
   id: '/customs-clearance',
   path: '/customs-clearance',
@@ -374,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
@@ -433,6 +441,7 @@ export interface FileRoutesByTo {
   '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
@@ -494,6 +503,7 @@ export interface FileRoutesById {
   '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
@@ -555,6 +565,7 @@ export interface FileRouteTypes {
     | '/cargo-consolidation'
     | '/construction'
     | '/contact'
+    | '/container-handling-drayage'
     | '/customs-clearance'
     | '/distribution-services'
     | '/freight-forwarding'
@@ -614,6 +625,7 @@ export interface FileRouteTypes {
     | '/cargo-consolidation'
     | '/construction'
     | '/contact'
+    | '/container-handling-drayage'
     | '/customs-clearance'
     | '/distribution-services'
     | '/freight-forwarding'
@@ -674,6 +686,7 @@ export interface FileRouteTypes {
     | '/cargo-consolidation'
     | '/construction'
     | '/contact'
+    | '/container-handling-drayage'
     | '/customs-clearance'
     | '/distribution-services'
     | '/freight-forwarding'
@@ -735,6 +748,7 @@ export interface RootRouteChildren {
   CargoConsolidationRoute: typeof CargoConsolidationRoute
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
+  ContainerHandlingDrayageRoute: typeof ContainerHandlingDrayageRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
@@ -859,6 +873,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/container-handling-drayage': {
+      id: '/container-handling-drayage'
+      path: '/container-handling-drayage'
+      fullPath: '/container-handling-drayage'
+      preLoaderRoute: typeof ContainerHandlingDrayageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/customs-clearance': {
@@ -1230,6 +1251,7 @@ const rootRouteChildren: RootRouteChildren = {
   CargoConsolidationRoute: CargoConsolidationRoute,
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
+  ContainerHandlingDrayageRoute: ContainerHandlingDrayageRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
   FreightForwardingRoute: FreightForwardingRoute,
