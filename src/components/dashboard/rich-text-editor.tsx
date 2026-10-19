@@ -31,8 +31,8 @@ export function RichTextEditor({ id, value, onChange, placeholder }: Props) {
   };
 
   const insertImage = async (file: File) => {
-    if (!file.type.startsWith("image/")) return toast.error("Please choose an image file.");
-    if (file.size > 5 * 1024 * 1024) return toast.error("Images must be 5 MB or smaller.");
+    if (!file.type.startsWith("image/")) { toast.error("Please choose an image file."); return; }
+    if (file.size > 5 * 1024 * 1024) { toast.error("Images must be 5 MB or smaller."); return; }
     setUploading(true);
     try {
       const ext = file.name.split(".").pop()?.toLowerCase() || "png";
