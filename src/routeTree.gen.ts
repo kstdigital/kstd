@@ -23,12 +23,15 @@ import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolida
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContainerHandlingDrayageRouteImport } from './routes/container-handling-drayage'
+import { Route as CrewChangeTransportationRouteImport } from './routes/crew-change-transportation'
 import { Route as CrossBorderLogisticRouteImport } from './routes/cross-border-logistic'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
+import { Route as EmergencyResponseSupportRouteImport } from './routes/emergency-response-support'
 import { Route as EquipmentSupplyRouteImport } from './routes/equipment-supply'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
 import { Route as FuelLubricantDeliveryRouteImport } from './routes/fuel-lubricant-delivery'
+import { Route as HseMonitoringReportingRouteImport } from './routes/hse-monitoring-reporting'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
@@ -43,6 +46,7 @@ import { Route as PipelineSupportServicesRouteImport } from './routes/pipeline-s
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as SafetyEquipmentSupplyRouteImport } from './routes/safety-equipment-supply'
 import { Route as SecurityBoatServicesRouteImport } from './routes/security-boat-services'
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
@@ -54,6 +58,7 @@ import { Route as TerminalOperationsManagementRouteImport } from './routes/termi
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
 import { Route as WarehousingStorageRouteImport } from './routes/warehousing-storage'
+import { Route as WasteManagementServicesRouteImport } from './routes/waste-management-services'
 import { Route as AuthenticatedAiSettingsRouteImport } from './routes/_authenticated/ai-settings'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -148,6 +153,12 @@ const ContainerHandlingDrayageRoute =
     path: '/container-handling-drayage',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CrewChangeTransportationRoute =
+  CrewChangeTransportationRouteImport.update({
+    id: '/crew-change-transportation',
+    path: '/crew-change-transportation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CrossBorderLogisticRoute = CrossBorderLogisticRouteImport.update({
   id: '/cross-border-logistic',
   path: '/cross-border-logistic',
@@ -163,6 +174,12 @@ const DistributionServicesRoute = DistributionServicesRouteImport.update({
   path: '/distribution-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmergencyResponseSupportRoute =
+  EmergencyResponseSupportRouteImport.update({
+    id: '/emergency-response-support',
+    path: '/emergency-response-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EquipmentSupplyRoute = EquipmentSupplyRouteImport.update({
   id: '/equipment-supply',
   path: '/equipment-supply',
@@ -176,6 +193,11 @@ const FreightForwardingRoute = FreightForwardingRouteImport.update({
 const FuelLubricantDeliveryRoute = FuelLubricantDeliveryRouteImport.update({
   id: '/fuel-lubricant-delivery',
   path: '/fuel-lubricant-delivery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HseMonitoringReportingRoute = HseMonitoringReportingRouteImport.update({
+  id: '/hse-monitoring-reporting',
+  path: '/hse-monitoring-reporting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
@@ -248,6 +270,11 @@ const RequestRoute = RequestRouteImport.update({
   path: '/request',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SafetyEquipmentSupplyRoute = SafetyEquipmentSupplyRouteImport.update({
+  id: '/safety-equipment-supply',
+  path: '/safety-equipment-supply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecurityBoatServicesRoute = SecurityBoatServicesRouteImport.update({
   id: '/security-boat-services',
   path: '/security-boat-services',
@@ -303,6 +330,11 @@ const UnderwaterServicesRoute = UnderwaterServicesRouteImport.update({
 const WarehousingStorageRoute = WarehousingStorageRouteImport.update({
   id: '/warehousing-storage',
   path: '/warehousing-storage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WasteManagementServicesRoute = WasteManagementServicesRouteImport.update({
+  id: '/waste-management-services',
+  path: '/waste-management-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAiSettingsRoute = AuthenticatedAiSettingsRouteImport.update({
@@ -431,12 +463,15 @@ export interface FileRoutesByFullPath {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/crew-change-transportation': typeof CrewChangeTransportationRoute
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/emergency-response-support': typeof EmergencyResponseSupportRoute
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
+  '/hse-monitoring-reporting': typeof HseMonitoringReportingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -451,6 +486,7 @@ export interface FileRoutesByFullPath {
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
+  '/safety-equipment-supply': typeof SafetyEquipmentSupplyRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
@@ -462,6 +498,7 @@ export interface FileRoutesByFullPath {
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
+  '/waste-management-services': typeof WasteManagementServicesRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -499,12 +536,15 @@ export interface FileRoutesByTo {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/crew-change-transportation': typeof CrewChangeTransportationRoute
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/emergency-response-support': typeof EmergencyResponseSupportRoute
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
+  '/hse-monitoring-reporting': typeof HseMonitoringReportingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -519,6 +559,7 @@ export interface FileRoutesByTo {
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
+  '/safety-equipment-supply': typeof SafetyEquipmentSupplyRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
@@ -530,6 +571,7 @@ export interface FileRoutesByTo {
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
+  '/waste-management-services': typeof WasteManagementServicesRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -569,12 +611,15 @@ export interface FileRoutesById {
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/crew-change-transportation': typeof CrewChangeTransportationRoute
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/emergency-response-support': typeof EmergencyResponseSupportRoute
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
+  '/hse-monitoring-reporting': typeof HseMonitoringReportingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -589,6 +634,7 @@ export interface FileRoutesById {
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
+  '/safety-equipment-supply': typeof SafetyEquipmentSupplyRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
@@ -600,6 +646,7 @@ export interface FileRoutesById {
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
+  '/waste-management-services': typeof WasteManagementServicesRoute
   '/_authenticated/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -639,12 +686,15 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
+    | '/crew-change-transportation'
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/emergency-response-support'
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
+    | '/hse-monitoring-reporting'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -659,6 +709,7 @@ export interface FileRouteTypes {
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
+    | '/safety-equipment-supply'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
@@ -670,6 +721,7 @@ export interface FileRouteTypes {
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
+    | '/waste-management-services'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -707,12 +759,15 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
+    | '/crew-change-transportation'
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/emergency-response-support'
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
+    | '/hse-monitoring-reporting'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -727,6 +782,7 @@ export interface FileRouteTypes {
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
+    | '/safety-equipment-supply'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
@@ -738,6 +794,7 @@ export interface FileRouteTypes {
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
+    | '/waste-management-services'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -776,12 +833,15 @@ export interface FileRouteTypes {
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
+    | '/crew-change-transportation'
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/emergency-response-support'
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
+    | '/hse-monitoring-reporting'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -796,6 +856,7 @@ export interface FileRouteTypes {
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
+    | '/safety-equipment-supply'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
@@ -807,6 +868,7 @@ export interface FileRouteTypes {
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
+    | '/waste-management-services'
     | '/_authenticated/ai-settings'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -846,12 +908,15 @@ export interface RootRouteChildren {
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   ContainerHandlingDrayageRoute: typeof ContainerHandlingDrayageRoute
+  CrewChangeTransportationRoute: typeof CrewChangeTransportationRoute
   CrossBorderLogisticRoute: typeof CrossBorderLogisticRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
+  EmergencyResponseSupportRoute: typeof EmergencyResponseSupportRoute
   EquipmentSupplyRoute: typeof EquipmentSupplyRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
   FuelLubricantDeliveryRoute: typeof FuelLubricantDeliveryRoute
+  HseMonitoringReportingRoute: typeof HseMonitoringReportingRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
   LogisticsConsultingRoute: typeof LogisticsConsultingRoute
@@ -866,6 +931,7 @@ export interface RootRouteChildren {
   PortStevedoresRoute: typeof PortStevedoresRoute
   ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
   RequestRoute: typeof RequestRoute
+  SafetyEquipmentSupplyRoute: typeof SafetyEquipmentSupplyRoute
   SecurityBoatServicesRoute: typeof SecurityBoatServicesRoute
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
@@ -877,6 +943,7 @@ export interface RootRouteChildren {
   TrackRoute: typeof TrackRoute
   UnderwaterServicesRoute: typeof UnderwaterServicesRoute
   WarehousingStorageRoute: typeof WarehousingStorageRoute
+  WasteManagementServicesRoute: typeof WasteManagementServicesRoute
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
   PortsIdRoute: typeof PortsIdRoute
@@ -987,6 +1054,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContainerHandlingDrayageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/crew-change-transportation': {
+      id: '/crew-change-transportation'
+      path: '/crew-change-transportation'
+      fullPath: '/crew-change-transportation'
+      preLoaderRoute: typeof CrewChangeTransportationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cross-border-logistic': {
       id: '/cross-border-logistic'
       path: '/cross-border-logistic'
@@ -1008,6 +1082,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DistributionServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/emergency-response-support': {
+      id: '/emergency-response-support'
+      path: '/emergency-response-support'
+      fullPath: '/emergency-response-support'
+      preLoaderRoute: typeof EmergencyResponseSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/equipment-supply': {
       id: '/equipment-supply'
       path: '/equipment-supply'
@@ -1027,6 +1108,13 @@ declare module '@tanstack/react-router' {
       path: '/fuel-lubricant-delivery'
       fullPath: '/fuel-lubricant-delivery'
       preLoaderRoute: typeof FuelLubricantDeliveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hse-monitoring-reporting': {
+      id: '/hse-monitoring-reporting'
+      path: '/hse-monitoring-reporting'
+      fullPath: '/hse-monitoring-reporting'
+      preLoaderRoute: typeof HseMonitoringReportingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/last-mile-delivery': {
@@ -1127,6 +1215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/safety-equipment-supply': {
+      id: '/safety-equipment-supply'
+      path: '/safety-equipment-supply'
+      fullPath: '/safety-equipment-supply'
+      preLoaderRoute: typeof SafetyEquipmentSupplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/security-boat-services': {
       id: '/security-boat-services'
       path: '/security-boat-services'
@@ -1202,6 +1297,13 @@ declare module '@tanstack/react-router' {
       path: '/warehousing-storage'
       fullPath: '/warehousing-storage'
       preLoaderRoute: typeof WarehousingStorageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waste-management-services': {
+      id: '/waste-management-services'
+      path: '/waste-management-services'
+      fullPath: '/waste-management-services'
+      preLoaderRoute: typeof WasteManagementServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/ai-settings': {
@@ -1413,12 +1515,15 @@ const rootRouteChildren: RootRouteChildren = {
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   ContainerHandlingDrayageRoute: ContainerHandlingDrayageRoute,
+  CrewChangeTransportationRoute: CrewChangeTransportationRoute,
   CrossBorderLogisticRoute: CrossBorderLogisticRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
+  EmergencyResponseSupportRoute: EmergencyResponseSupportRoute,
   EquipmentSupplyRoute: EquipmentSupplyRoute,
   FreightForwardingRoute: FreightForwardingRoute,
   FuelLubricantDeliveryRoute: FuelLubricantDeliveryRoute,
+  HseMonitoringReportingRoute: HseMonitoringReportingRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
   LogisticsConsultingRoute: LogisticsConsultingRoute,
@@ -1433,6 +1538,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortStevedoresRoute: PortStevedoresRoute,
   ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
   RequestRoute: RequestRoute,
+  SafetyEquipmentSupplyRoute: SafetyEquipmentSupplyRoute,
   SecurityBoatServicesRoute: SecurityBoatServicesRoute,
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
@@ -1444,6 +1550,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrackRoute: TrackRoute,
   UnderwaterServicesRoute: UnderwaterServicesRoute,
   WarehousingStorageRoute: WarehousingStorageRoute,
+  WasteManagementServicesRoute: WasteManagementServicesRoute,
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
   PortsIdRoute: PortsIdRoute,

@@ -87,3 +87,7 @@
 - [x] Equipment Supply dedicated page
 - [x] Pipeline Support Services dedicated page
 - [x] Terminal Operations Management dedicated page
+- [x] Safety Equipment Supply dedicated page
+- [x] Emergency Response Support dedicated page
+- [x] Waste Management Services dedicated page
+- [x] HSE Monitoring & Reporting dedicated page
