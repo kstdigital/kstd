@@ -29,6 +29,7 @@ import { Route as DistributionServicesRouteImport } from './routes/distribution-
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
+import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
@@ -169,6 +170,11 @@ const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
 const LogisticsRoute = LogisticsRouteImport.update({
   id: '/logistics',
   path: '/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogisticsConsultingRoute = LogisticsConsultingRouteImport.update({
+  id: '/logistics-consulting',
+  path: '/logistics-consulting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -394,6 +400,7 @@ export interface FileRoutesByFullPath {
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
+  '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
@@ -455,6 +462,7 @@ export interface FileRoutesByTo {
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
+  '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
@@ -518,6 +526,7 @@ export interface FileRoutesById {
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
+  '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
@@ -581,6 +590,7 @@ export interface FileRouteTypes {
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
+    | '/logistics-consulting'
     | '/map'
     | '/maritime'
     | '/mooring-ropes-supply'
@@ -642,6 +652,7 @@ export interface FileRouteTypes {
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
+    | '/logistics-consulting'
     | '/map'
     | '/maritime'
     | '/mooring-ropes-supply'
@@ -704,6 +715,7 @@ export interface FileRouteTypes {
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
+    | '/logistics-consulting'
     | '/map'
     | '/maritime'
     | '/mooring-ropes-supply'
@@ -767,6 +779,7 @@ export interface RootRouteChildren {
   FreightForwardingRoute: typeof FreightForwardingRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
+  LogisticsConsultingRoute: typeof LogisticsConsultingRoute
   MapRoute: typeof MapRoute
   MaritimeRoute: typeof MaritimeRoute
   MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
@@ -935,6 +948,13 @@ declare module '@tanstack/react-router' {
       path: '/logistics'
       fullPath: '/logistics'
       preLoaderRoute: typeof LogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logistics-consulting': {
+      id: '/logistics-consulting'
+      path: '/logistics-consulting'
+      fullPath: '/logistics-consulting'
+      preLoaderRoute: typeof LogisticsConsultingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -1278,6 +1298,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreightForwardingRoute: FreightForwardingRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
+  LogisticsConsultingRoute: LogisticsConsultingRoute,
   MapRoute: MapRoute,
   MaritimeRoute: MaritimeRoute,
   MooringRopesSupplyRoute: MooringRopesSupplyRoute,
