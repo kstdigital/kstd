@@ -770,6 +770,7 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
   const current = allLists.find((l) => l.id === listId);
   const all = contacts.data ?? [];
   const list = current ? all.filter((c) => current.members.includes(c.id)) : all;
+  const listSelected = listId !== "all" && !!current;
 
   const broadcast = useMutation({
     mutationFn: async () => {
@@ -807,33 +808,55 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
               ))}
             </select>
           </div>
-          {list.length > 0 && (
-            <div className="flex justify-end">
-              <Button size="sm" variant="ghost" onClick={() => setSelected(selected.length === list.length ? [] : list.map((c) => c.id))}>
-                {selected.length === list.length ? "Clear all" : "Select all"}
-              </Button>
+          {listSelected ? (
+            <div className="rounded-lg border border-dashed border-border bg-muted/40 px-4 py-4 text-sm">
+              <p className="font-bold">{current?.name}</p>
+              <p className="mt-1 text-muted-foreground">
+                {list.length === 0
+                  ? "This list has no contacts yet — add them in the Contacts tab."
+                  : `Everyone on this list (${list.length} contact${list.length === 1 ? "" : "s"}) will receive the email.`}
+              </p>
+              {onManageList && (
+                <button
+                  type="button"
+                  onClick={onManageList}
+                  className="mt-3 text-xs font-bold uppercase text-primary underline underline-offset-4"
+                >
+                  Manage this list
+                </button>
+              )}
             </div>
-          )}
-          {contacts.isLoading ? (
-            <EmptyState message="Loading contacts…" />
-          ) : list.length === 0 ? (
-            <EmptyState message="No contacts here yet — add them in the Contacts tab." />
           ) : (
-            <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">
-              {list.map((c) => (
-                <li key={c.id} className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
-                  <Checkbox
-                    id={`bc-${c.id}`}
-                    checked={selected.includes(c.id)}
-                    onCheckedChange={(checked) => setSelected((prev) => (checked ? [...prev, c.id] : prev.filter((id) => id !== c.id)))}
-                  />
-                  <label htmlFor={`bc-${c.id}`} className="flex-1 cursor-pointer">
-                    <span className="block font-bold">{c.name ?? c.email}</span>
-                    <span className="block text-xs text-muted-foreground">{c.name ? c.email : ""}{c.company ? `${c.name ? " · " : ""}${c.company}` : ""}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
+            <>
+              {list.length > 0 && (
+                <div className="flex justify-end">
+                  <Button size="sm" variant="ghost" onClick={() => setSelected(selected.length === list.length ? [] : list.map((c) => c.id))}>
+                    {selected.length === list.length ? "Clear all" : "Select all"}
+                  </Button>
+                </div>
+              )}
+              {contacts.isLoading ? (
+                <EmptyState message="Loading contacts…" />
+              ) : list.length === 0 ? (
+                <EmptyState message="No contacts here yet — add them in the Contacts tab." />
+              ) : (
+                <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                  {list.map((c) => (
+                    <li key={c.id} className="flex items-start gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+                      <Checkbox
+                        id={`bc-${c.id}`}
+                        checked={selected.includes(c.id)}
+                        onCheckedChange={(checked) => setSelected((prev) => (checked ? [...prev, c.id] : prev.filter((id) => id !== c.id)))}
+                      />
+                      <label htmlFor={`bc-${c.id}`} className="flex-1 cursor-pointer">
+                        <span className="block font-bold">{c.name ?? c.email}</span>
+                        <span className="block text-xs text-muted-foreground">{c.name ? c.email : ""}{c.company ? `${c.name ? " · " : ""}${c.company}` : ""}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </div>
 
