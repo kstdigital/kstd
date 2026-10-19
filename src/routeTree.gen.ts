@@ -57,6 +57,7 @@ import { Route as TerminalOperationsManagementRouteImport } from './routes/termi
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
 import { Route as WarehousingStorageRouteImport } from './routes/warehousing-storage'
+import { Route as WasteManagementServicesRouteImport } from './routes/waste-management-services'
 import { Route as AuthenticatedAiSettingsRouteImport } from './routes/_authenticated/ai-settings'
 import { Route as AuthenticatedCustomersRouteImport } from './routes/_authenticated/customers'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -325,6 +326,11 @@ const WarehousingStorageRoute = WarehousingStorageRouteImport.update({
   path: '/warehousing-storage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WasteManagementServicesRoute = WasteManagementServicesRouteImport.update({
+  id: '/waste-management-services',
+  path: '/waste-management-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAiSettingsRoute = AuthenticatedAiSettingsRouteImport.update({
   id: '/ai-settings',
   path: '/ai-settings',
@@ -485,6 +491,7 @@ export interface FileRoutesByFullPath {
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
+  '/waste-management-services': typeof WasteManagementServicesRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -556,6 +563,7 @@ export interface FileRoutesByTo {
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
+  '/waste-management-services': typeof WasteManagementServicesRoute
   '/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/customers': typeof AuthenticatedCustomersRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -629,6 +637,7 @@ export interface FileRoutesById {
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
+  '/waste-management-services': typeof WasteManagementServicesRoute
   '/_authenticated/ai-settings': typeof AuthenticatedAiSettingsRoute
   '/_authenticated/customers': typeof AuthenticatedCustomersRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -702,6 +711,7 @@ export interface FileRouteTypes {
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
+    | '/waste-management-services'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -773,6 +783,7 @@ export interface FileRouteTypes {
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
+    | '/waste-management-services'
     | '/ai-settings'
     | '/customers'
     | '/dashboard'
@@ -845,6 +856,7 @@ export interface FileRouteTypes {
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
+    | '/waste-management-services'
     | '/_authenticated/ai-settings'
     | '/_authenticated/customers'
     | '/_authenticated/dashboard'
@@ -918,6 +930,7 @@ export interface RootRouteChildren {
   TrackRoute: typeof TrackRoute
   UnderwaterServicesRoute: typeof UnderwaterServicesRoute
   WarehousingStorageRoute: typeof WarehousingStorageRoute
+  WasteManagementServicesRoute: typeof WasteManagementServicesRoute
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
   PortsIdRoute: typeof PortsIdRoute
@@ -1266,6 +1279,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WarehousingStorageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/waste-management-services': {
+      id: '/waste-management-services'
+      path: '/waste-management-services'
+      fullPath: '/waste-management-services'
+      preLoaderRoute: typeof WasteManagementServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/ai-settings': {
       id: '/_authenticated/ai-settings'
       path: '/ai-settings'
@@ -1509,6 +1529,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrackRoute: TrackRoute,
   UnderwaterServicesRoute: UnderwaterServicesRoute,
   WarehousingStorageRoute: WarehousingStorageRoute,
+  WasteManagementServicesRoute: WasteManagementServicesRoute,
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
   PortsIdRoute: PortsIdRoute,
