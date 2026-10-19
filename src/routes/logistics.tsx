@@ -48,6 +48,20 @@ const SERVICES = [
   { title: "Logistics Consulting", blurb: "Expert planning and strategy to streamline your supply chain operations", image: consulting.url, slug: "logistics-consulting" },
 ] as const;
 
+const SERVICE_ROUTES = {
+  "multimodal-transport": "/multimodal-transport",
+  "customs-clearance": "/customs-clearance",
+  "warehousing-storage": "/warehousing-storage",
+  "freight-forwarding": "/freight-forwarding",
+  "last-mile-delivery": "/last-mile-delivery",
+  "cargo-consolidation": "/cargo-consolidation",
+  "project-cargo-handling": "/project-cargo-handling",
+  "distribution-services": "/distribution-services",
+  "container-handling-drayage": "/container-handling-drayage",
+  "cross-border-logistic": "/cross-border-logistic",
+  "logistics-consulting": "/logistics-consulting",
+} as const;
+
 const shell = "mx-auto w-full max-w-[1400px] px-4 sm:px-5 md:px-6 lg:px-10";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-primary";
 
@@ -75,30 +89,14 @@ function LogisticsPage() {
           <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
             {SERVICES.map((service, index) => (
               <article key={service.slug} className="group flex min-w-0 flex-col border-b border-border pb-6">
-                  {service.slug === "multimodal-transport" ? <Link to="/multimodal-transport" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "customs-clearance" ? <Link to="/customs-clearance" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "warehousing-storage" ? <Link to="/warehousing-storage" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "freight-forwarding" ? <Link to="/freight-forwarding" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "last-mile-delivery" ? <Link to="/last-mile-delivery" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "cargo-consolidation" ? <Link to="/cargo-consolidation" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "project-cargo-handling" ? <Link to="/project-cargo-handling" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : service.slug === "distribution-services" ? <Link to="/distribution-services" aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </Link> : <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Link to={SERVICE_ROUTES[service.slug]} aria-label={service.title} className="block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <img src={service.image} alt={service.title} className="aspect-[16/10] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]" width={640} height={400} loading="lazy" />
-                  </a>}
+                </Link>
                 <p className="mt-5 font-display text-xs text-primary">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 break-words font-display text-xl uppercase leading-tight">{service.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{service.blurb}</p>
                 <Button asChild variant="link" className="mt-auto h-auto w-fit justify-start px-0 pt-5 text-xs font-semibold uppercase tracking-[0.12em]">
-                   {service.slug === "multimodal-transport" ? <Link to="/multimodal-transport" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "customs-clearance" ? <Link to="/customs-clearance" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "warehousing-storage" ? <Link to="/warehousing-storage" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "freight-forwarding" ? <Link to="/freight-forwarding" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "last-mile-delivery" ? <Link to="/last-mile-delivery" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "cargo-consolidation" ? <Link to="/cargo-consolidation" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "project-cargo-handling" ? <Link to="/project-cargo-handling" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : service.slug === "distribution-services" ? <Link to="/distribution-services" aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link> : <a href={`https://kingshippingtradings.com/ks/${service.slug}/`} aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></a>}
+                  <Link to={SERVICE_ROUTES[service.slug]} aria-label={`Learn more about ${service.title}`}>Learn more <ArrowRight aria-hidden /></Link>
                 </Button>
               </article>
             ))}

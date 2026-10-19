@@ -22,11 +22,14 @@ import { Route as BunkerFreshWaterSupplyRouteImport } from './routes/bunker-fres
 import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolidation'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContainerHandlingDrayageRouteImport } from './routes/container-handling-drayage'
+import { Route as CrossBorderLogisticRouteImport } from './routes/cross-border-logistic'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
+import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
@@ -133,6 +136,17 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContainerHandlingDrayageRoute =
+  ContainerHandlingDrayageRouteImport.update({
+    id: '/container-handling-drayage',
+    path: '/container-handling-drayage',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CrossBorderLogisticRoute = CrossBorderLogisticRouteImport.update({
+  id: '/cross-border-logistic',
+  path: '/cross-border-logistic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CustomsClearanceRoute = CustomsClearanceRouteImport.update({
   id: '/customs-clearance',
   path: '/customs-clearance',
@@ -156,6 +170,11 @@ const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
 const LogisticsRoute = LogisticsRouteImport.update({
   id: '/logistics',
   path: '/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogisticsConsultingRoute = LogisticsConsultingRouteImport.update({
+  id: '/logistics-consulting',
+  path: '/logistics-consulting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -374,11 +393,14 @@ export interface FileRoutesByFullPath {
   '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
+  '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
@@ -433,11 +455,14 @@ export interface FileRoutesByTo {
   '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
+  '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
@@ -494,11 +519,14 @@ export interface FileRoutesById {
   '/cargo-consolidation': typeof CargoConsolidationRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
+  '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
+  '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
+  '/logistics-consulting': typeof LogisticsConsultingRoute
   '/map': typeof MapRoute
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
@@ -555,11 +583,14 @@ export interface FileRouteTypes {
     | '/cargo-consolidation'
     | '/construction'
     | '/contact'
+    | '/container-handling-drayage'
+    | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
+    | '/logistics-consulting'
     | '/map'
     | '/maritime'
     | '/mooring-ropes-supply'
@@ -614,11 +645,14 @@ export interface FileRouteTypes {
     | '/cargo-consolidation'
     | '/construction'
     | '/contact'
+    | '/container-handling-drayage'
+    | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
+    | '/logistics-consulting'
     | '/map'
     | '/maritime'
     | '/mooring-ropes-supply'
@@ -674,11 +708,14 @@ export interface FileRouteTypes {
     | '/cargo-consolidation'
     | '/construction'
     | '/contact'
+    | '/container-handling-drayage'
+    | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
     | '/freight-forwarding'
     | '/last-mile-delivery'
     | '/logistics'
+    | '/logistics-consulting'
     | '/map'
     | '/maritime'
     | '/mooring-ropes-supply'
@@ -735,11 +772,14 @@ export interface RootRouteChildren {
   CargoConsolidationRoute: typeof CargoConsolidationRoute
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
+  ContainerHandlingDrayageRoute: typeof ContainerHandlingDrayageRoute
+  CrossBorderLogisticRoute: typeof CrossBorderLogisticRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
+  LogisticsConsultingRoute: typeof LogisticsConsultingRoute
   MapRoute: typeof MapRoute
   MaritimeRoute: typeof MaritimeRoute
   MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
@@ -861,6 +901,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/container-handling-drayage': {
+      id: '/container-handling-drayage'
+      path: '/container-handling-drayage'
+      fullPath: '/container-handling-drayage'
+      preLoaderRoute: typeof ContainerHandlingDrayageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cross-border-logistic': {
+      id: '/cross-border-logistic'
+      path: '/cross-border-logistic'
+      fullPath: '/cross-border-logistic'
+      preLoaderRoute: typeof CrossBorderLogisticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/customs-clearance': {
       id: '/customs-clearance'
       path: '/customs-clearance'
@@ -894,6 +948,13 @@ declare module '@tanstack/react-router' {
       path: '/logistics'
       fullPath: '/logistics'
       preLoaderRoute: typeof LogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logistics-consulting': {
+      id: '/logistics-consulting'
+      path: '/logistics-consulting'
+      fullPath: '/logistics-consulting'
+      preLoaderRoute: typeof LogisticsConsultingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -1230,11 +1291,14 @@ const rootRouteChildren: RootRouteChildren = {
   CargoConsolidationRoute: CargoConsolidationRoute,
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
+  ContainerHandlingDrayageRoute: ContainerHandlingDrayageRoute,
+  CrossBorderLogisticRoute: CrossBorderLogisticRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
   FreightForwardingRoute: FreightForwardingRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
+  LogisticsConsultingRoute: LogisticsConsultingRoute,
   MapRoute: MapRoute,
   MaritimeRoute: MaritimeRoute,
   MooringRopesSupplyRoute: MooringRopesSupplyRoute,
