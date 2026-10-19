@@ -799,7 +799,7 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
                 const id = e.target.value;
                 setListId(id);
                 const l = allLists.find((x) => x.id === id);
-                setSelected(l ? l.members : []);
+                setSelected(l ? l.members.filter((id) => all.some((c) => c.id === id)) : []);
               }}
             >
               <option value="all">All contacts ({all.length})</option>
