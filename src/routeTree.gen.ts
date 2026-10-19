@@ -44,6 +44,7 @@ import { Route as PipelineSupportServicesRouteImport } from './routes/pipeline-s
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as SafetyEquipmentSupplyRouteImport } from './routes/safety-equipment-supply'
 import { Route as SecurityBoatServicesRouteImport } from './routes/security-boat-services'
 import { Route as ShipAgencyHusbandryRouteImport } from './routes/ship-agency-husbandry'
 import { Route as ShipChandellingRouteImport } from './routes/ship-chandelling'
@@ -255,6 +256,11 @@ const RequestRoute = RequestRouteImport.update({
   path: '/request',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SafetyEquipmentSupplyRoute = SafetyEquipmentSupplyRouteImport.update({
+  id: '/safety-equipment-supply',
+  path: '/safety-equipment-supply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecurityBoatServicesRoute = SecurityBoatServicesRouteImport.update({
   id: '/security-boat-services',
   path: '/security-boat-services',
@@ -459,6 +465,7 @@ export interface FileRoutesByFullPath {
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
+  '/safety-equipment-supply': typeof SafetyEquipmentSupplyRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
@@ -528,6 +535,7 @@ export interface FileRoutesByTo {
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
+  '/safety-equipment-supply': typeof SafetyEquipmentSupplyRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
@@ -599,6 +607,7 @@ export interface FileRoutesById {
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
+  '/safety-equipment-supply': typeof SafetyEquipmentSupplyRoute
   '/security-boat-services': typeof SecurityBoatServicesRoute
   '/ship-agency-husbandry': typeof ShipAgencyHusbandryRoute
   '/ship-chandelling': typeof ShipChandellingRoute
@@ -670,6 +679,7 @@ export interface FileRouteTypes {
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
+    | '/safety-equipment-supply'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
@@ -739,6 +749,7 @@ export interface FileRouteTypes {
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
+    | '/safety-equipment-supply'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
@@ -809,6 +820,7 @@ export interface FileRouteTypes {
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
+    | '/safety-equipment-supply'
     | '/security-boat-services'
     | '/ship-agency-husbandry'
     | '/ship-chandelling'
@@ -880,6 +892,7 @@ export interface RootRouteChildren {
   PortStevedoresRoute: typeof PortStevedoresRoute
   ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
   RequestRoute: typeof RequestRoute
+  SafetyEquipmentSupplyRoute: typeof SafetyEquipmentSupplyRoute
   SecurityBoatServicesRoute: typeof SecurityBoatServicesRoute
   ShipAgencyHusbandryRoute: typeof ShipAgencyHusbandryRoute
   ShipChandellingRoute: typeof ShipChandellingRoute
@@ -1146,6 +1159,13 @@ declare module '@tanstack/react-router' {
       path: '/request'
       fullPath: '/request'
       preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety-equipment-supply': {
+      id: '/safety-equipment-supply'
+      path: '/safety-equipment-supply'
+      fullPath: '/safety-equipment-supply'
+      preLoaderRoute: typeof SafetyEquipmentSupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/security-boat-services': {
@@ -1455,6 +1475,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortStevedoresRoute: PortStevedoresRoute,
   ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
   RequestRoute: RequestRoute,
+  SafetyEquipmentSupplyRoute: SafetyEquipmentSupplyRoute,
   SecurityBoatServicesRoute: SecurityBoatServicesRoute,
   ShipAgencyHusbandryRoute: ShipAgencyHusbandryRoute,
   ShipChandellingRoute: ShipChandellingRoute,
