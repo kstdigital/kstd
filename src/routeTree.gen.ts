@@ -39,6 +39,7 @@ import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-s
 import { Route as MultimodalTransportRouteImport } from './routes/multimodal-transport'
 import { Route as OffshoreRigSupplyRouteImport } from './routes/offshore-rig-supply'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
+import { Route as PipelineSupportServicesRouteImport } from './routes/pipeline-support-services'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
 import { Route as RequestRouteImport } from './routes/request'
@@ -224,6 +225,11 @@ const OffshoreRigSupplyRoute = OffshoreRigSupplyRouteImport.update({
 const OilGasRoute = OilGasRouteImport.update({
   id: '/oil-gas',
   path: '/oil-gas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PipelineSupportServicesRoute = PipelineSupportServicesRouteImport.update({
+  id: '/pipeline-support-services',
+  path: '/pipeline-support-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortStevedoresRoute = PortStevedoresRouteImport.update({
@@ -434,6 +440,7 @@ export interface FileRoutesByFullPath {
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
+  '/pipeline-support-services': typeof PipelineSupportServicesRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
@@ -500,6 +507,7 @@ export interface FileRoutesByTo {
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
+  '/pipeline-support-services': typeof PipelineSupportServicesRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
@@ -568,6 +576,7 @@ export interface FileRoutesById {
   '/multimodal-transport': typeof MultimodalTransportRoute
   '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
+  '/pipeline-support-services': typeof PipelineSupportServicesRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
   '/request': typeof RequestRoute
@@ -636,6 +645,7 @@ export interface FileRouteTypes {
     | '/multimodal-transport'
     | '/offshore-rig-supply'
     | '/oil-gas'
+    | '/pipeline-support-services'
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
@@ -702,6 +712,7 @@ export interface FileRouteTypes {
     | '/multimodal-transport'
     | '/offshore-rig-supply'
     | '/oil-gas'
+    | '/pipeline-support-services'
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
@@ -769,6 +780,7 @@ export interface FileRouteTypes {
     | '/multimodal-transport'
     | '/offshore-rig-supply'
     | '/oil-gas'
+    | '/pipeline-support-services'
     | '/port-stevedores'
     | '/project-cargo-handling'
     | '/request'
@@ -837,6 +849,7 @@ export interface RootRouteChildren {
   MultimodalTransportRoute: typeof MultimodalTransportRoute
   OffshoreRigSupplyRoute: typeof OffshoreRigSupplyRoute
   OilGasRoute: typeof OilGasRoute
+  PipelineSupportServicesRoute: typeof PipelineSupportServicesRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
   RequestRoute: typeof RequestRoute
@@ -1070,6 +1083,13 @@ declare module '@tanstack/react-router' {
       path: '/oil-gas'
       fullPath: '/oil-gas'
       preLoaderRoute: typeof OilGasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pipeline-support-services': {
+      id: '/pipeline-support-services'
+      path: '/pipeline-support-services'
+      fullPath: '/pipeline-support-services'
+      preLoaderRoute: typeof PipelineSupportServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/port-stevedores': {
@@ -1388,6 +1408,7 @@ const rootRouteChildren: RootRouteChildren = {
   MultimodalTransportRoute: MultimodalTransportRoute,
   OffshoreRigSupplyRoute: OffshoreRigSupplyRoute,
   OilGasRoute: OilGasRoute,
+  PipelineSupportServicesRoute: PipelineSupportServicesRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
   RequestRoute: RequestRoute,
