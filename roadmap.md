@@ -92,9 +92,8 @@
 - [x] Waste Management Services dedicated page
 - [x] HSE Monitoring & Reporting dedicated page
 
-## Workspace simplification (Oct 19)
 ## Oil & Gas enquiries
-- [ ] Add and verify direct enquiry forms on all eleven service pages.
+- [x] Add and verify direct enquiry forms on all eleven service pages; test submission stored and removed.
 - [ ] Enable owner email notifications — blocked by sender domain verification and recipient inbox address.
 
 ## Workspace simplification (Oct 19)
