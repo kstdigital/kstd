@@ -50,6 +50,7 @@ import { Route as ShipManagementRouteImport } from './routes/ship-management'
 import { Route as ShipSparePartsSupplyRepairsRouteImport } from './routes/ship-spare-parts-supply-repairs'
 import { Route as SludgeSlopRemovalRouteImport } from './routes/sludge-slop-removal'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as TerminalOperationsManagementRouteImport } from './routes/terminal-operations-management'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as UnderwaterServicesRouteImport } from './routes/underwater-services'
 import { Route as WarehousingStorageRouteImport } from './routes/warehousing-storage'
@@ -283,6 +284,12 @@ const StatusRoute = StatusRouteImport.update({
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerminalOperationsManagementRoute =
+  TerminalOperationsManagementRouteImport.update({
+    id: '/terminal-operations-management',
+    path: '/terminal-operations-management',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TrackRoute = TrackRouteImport.update({
   id: '/track',
   path: '/track',
@@ -451,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
+  '/terminal-operations-management': typeof TerminalOperationsManagementRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
@@ -518,6 +526,7 @@ export interface FileRoutesByTo {
   '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
+  '/terminal-operations-management': typeof TerminalOperationsManagementRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
@@ -587,6 +596,7 @@ export interface FileRoutesById {
   '/ship-spare-parts-supply-repairs': typeof ShipSparePartsSupplyRepairsRoute
   '/sludge-slop-removal': typeof SludgeSlopRemovalRoute
   '/status': typeof StatusRoute
+  '/terminal-operations-management': typeof TerminalOperationsManagementRoute
   '/track': typeof TrackRoute
   '/underwater-services': typeof UnderwaterServicesRoute
   '/warehousing-storage': typeof WarehousingStorageRoute
@@ -656,6 +666,7 @@ export interface FileRouteTypes {
     | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
+    | '/terminal-operations-management'
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
@@ -723,6 +734,7 @@ export interface FileRouteTypes {
     | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
+    | '/terminal-operations-management'
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
@@ -791,6 +803,7 @@ export interface FileRouteTypes {
     | '/ship-spare-parts-supply-repairs'
     | '/sludge-slop-removal'
     | '/status'
+    | '/terminal-operations-management'
     | '/track'
     | '/underwater-services'
     | '/warehousing-storage'
@@ -860,6 +873,7 @@ export interface RootRouteChildren {
   ShipSparePartsSupplyRepairsRoute: typeof ShipSparePartsSupplyRepairsRoute
   SludgeSlopRemovalRoute: typeof SludgeSlopRemovalRoute
   StatusRoute: typeof StatusRoute
+  TerminalOperationsManagementRoute: typeof TerminalOperationsManagementRoute
   TrackRoute: typeof TrackRoute
   UnderwaterServicesRoute: typeof UnderwaterServicesRoute
   WarehousingStorageRoute: typeof WarehousingStorageRoute
@@ -1162,6 +1176,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terminal-operations-management': {
+      id: '/terminal-operations-management'
+      path: '/terminal-operations-management'
+      fullPath: '/terminal-operations-management'
+      preLoaderRoute: typeof TerminalOperationsManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/track': {
       id: '/track'
       path: '/track'
@@ -1419,6 +1440,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShipSparePartsSupplyRepairsRoute: ShipSparePartsSupplyRepairsRoute,
   SludgeSlopRemovalRoute: SludgeSlopRemovalRoute,
   StatusRoute: StatusRoute,
+  TerminalOperationsManagementRoute: TerminalOperationsManagementRoute,
   TrackRoute: TrackRoute,
   UnderwaterServicesRoute: UnderwaterServicesRoute,
   WarehousingStorageRoute: WarehousingStorageRoute,
