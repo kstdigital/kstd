@@ -26,7 +26,9 @@ import { Route as ContainerHandlingDrayageRouteImport } from './routes/container
 import { Route as CrossBorderLogisticRouteImport } from './routes/cross-border-logistic'
 import { Route as CustomsClearanceRouteImport } from './routes/customs-clearance'
 import { Route as DistributionServicesRouteImport } from './routes/distribution-services'
+import { Route as EquipmentSupplyRouteImport } from './routes/equipment-supply'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
+import { Route as FuelLubricantDeliveryRouteImport } from './routes/fuel-lubricant-delivery'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
@@ -34,6 +36,7 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as MaritimeRouteImport } from './routes/maritime'
 import { Route as MooringRopesSupplyRouteImport } from './routes/mooring-ropes-supply'
 import { Route as MultimodalTransportRouteImport } from './routes/multimodal-transport'
+import { Route as OffshoreRigSupplyRouteImport } from './routes/offshore-rig-supply'
 import { Route as OilGasRouteImport } from './routes/oil-gas'
 import { Route as PortStevedoresRouteImport } from './routes/port-stevedores'
 import { Route as ProjectCargoHandlingRouteImport } from './routes/project-cargo-handling'
@@ -157,9 +160,19 @@ const DistributionServicesRoute = DistributionServicesRouteImport.update({
   path: '/distribution-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EquipmentSupplyRoute = EquipmentSupplyRouteImport.update({
+  id: '/equipment-supply',
+  path: '/equipment-supply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FreightForwardingRoute = FreightForwardingRouteImport.update({
   id: '/freight-forwarding',
   path: '/freight-forwarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuelLubricantDeliveryRoute = FuelLubricantDeliveryRouteImport.update({
+  id: '/fuel-lubricant-delivery',
+  path: '/fuel-lubricant-delivery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
@@ -195,6 +208,11 @@ const MooringRopesSupplyRoute = MooringRopesSupplyRouteImport.update({
 const MultimodalTransportRoute = MultimodalTransportRouteImport.update({
   id: '/multimodal-transport',
   path: '/multimodal-transport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffshoreRigSupplyRoute = OffshoreRigSupplyRouteImport.update({
+  id: '/offshore-rig-supply',
+  path: '/offshore-rig-supply',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OilGasRoute = OilGasRouteImport.update({
@@ -397,7 +415,9 @@ export interface FileRoutesByFullPath {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -405,6 +425,7 @@ export interface FileRoutesByFullPath {
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
+  '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
@@ -459,7 +480,9 @@ export interface FileRoutesByTo {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -467,6 +490,7 @@ export interface FileRoutesByTo {
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
+  '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
@@ -523,7 +547,9 @@ export interface FileRoutesById {
   '/cross-border-logistic': typeof CrossBorderLogisticRoute
   '/customs-clearance': typeof CustomsClearanceRoute
   '/distribution-services': typeof DistributionServicesRoute
+  '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
+  '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -531,6 +557,7 @@ export interface FileRoutesById {
   '/maritime': typeof MaritimeRoute
   '/mooring-ropes-supply': typeof MooringRopesSupplyRoute
   '/multimodal-transport': typeof MultimodalTransportRoute
+  '/offshore-rig-supply': typeof OffshoreRigSupplyRoute
   '/oil-gas': typeof OilGasRoute
   '/port-stevedores': typeof PortStevedoresRoute
   '/project-cargo-handling': typeof ProjectCargoHandlingRoute
@@ -587,7 +614,9 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/equipment-supply'
     | '/freight-forwarding'
+    | '/fuel-lubricant-delivery'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -595,6 +624,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
+    | '/offshore-rig-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/project-cargo-handling'
@@ -649,7 +679,9 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/equipment-supply'
     | '/freight-forwarding'
+    | '/fuel-lubricant-delivery'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -657,6 +689,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
+    | '/offshore-rig-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/project-cargo-handling'
@@ -712,7 +745,9 @@ export interface FileRouteTypes {
     | '/cross-border-logistic'
     | '/customs-clearance'
     | '/distribution-services'
+    | '/equipment-supply'
     | '/freight-forwarding'
+    | '/fuel-lubricant-delivery'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -720,6 +755,7 @@ export interface FileRouteTypes {
     | '/maritime'
     | '/mooring-ropes-supply'
     | '/multimodal-transport'
+    | '/offshore-rig-supply'
     | '/oil-gas'
     | '/port-stevedores'
     | '/project-cargo-handling'
@@ -776,7 +812,9 @@ export interface RootRouteChildren {
   CrossBorderLogisticRoute: typeof CrossBorderLogisticRoute
   CustomsClearanceRoute: typeof CustomsClearanceRoute
   DistributionServicesRoute: typeof DistributionServicesRoute
+  EquipmentSupplyRoute: typeof EquipmentSupplyRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
+  FuelLubricantDeliveryRoute: typeof FuelLubricantDeliveryRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
   LogisticsConsultingRoute: typeof LogisticsConsultingRoute
@@ -784,6 +822,7 @@ export interface RootRouteChildren {
   MaritimeRoute: typeof MaritimeRoute
   MooringRopesSupplyRoute: typeof MooringRopesSupplyRoute
   MultimodalTransportRoute: typeof MultimodalTransportRoute
+  OffshoreRigSupplyRoute: typeof OffshoreRigSupplyRoute
   OilGasRoute: typeof OilGasRoute
   PortStevedoresRoute: typeof PortStevedoresRoute
   ProjectCargoHandlingRoute: typeof ProjectCargoHandlingRoute
@@ -929,11 +968,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DistributionServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/equipment-supply': {
+      id: '/equipment-supply'
+      path: '/equipment-supply'
+      fullPath: '/equipment-supply'
+      preLoaderRoute: typeof EquipmentSupplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/freight-forwarding': {
       id: '/freight-forwarding'
       path: '/freight-forwarding'
       fullPath: '/freight-forwarding'
       preLoaderRoute: typeof FreightForwardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fuel-lubricant-delivery': {
+      id: '/fuel-lubricant-delivery'
+      path: '/fuel-lubricant-delivery'
+      fullPath: '/fuel-lubricant-delivery'
+      preLoaderRoute: typeof FuelLubricantDeliveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/last-mile-delivery': {
@@ -983,6 +1036,13 @@ declare module '@tanstack/react-router' {
       path: '/multimodal-transport'
       fullPath: '/multimodal-transport'
       preLoaderRoute: typeof MultimodalTransportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offshore-rig-supply': {
+      id: '/offshore-rig-supply'
+      path: '/offshore-rig-supply'
+      fullPath: '/offshore-rig-supply'
+      preLoaderRoute: typeof OffshoreRigSupplyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oil-gas': {
@@ -1295,7 +1355,9 @@ const rootRouteChildren: RootRouteChildren = {
   CrossBorderLogisticRoute: CrossBorderLogisticRoute,
   CustomsClearanceRoute: CustomsClearanceRoute,
   DistributionServicesRoute: DistributionServicesRoute,
+  EquipmentSupplyRoute: EquipmentSupplyRoute,
   FreightForwardingRoute: FreightForwardingRoute,
+  FuelLubricantDeliveryRoute: FuelLubricantDeliveryRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
   LogisticsConsultingRoute: LogisticsConsultingRoute,
@@ -1303,6 +1365,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaritimeRoute: MaritimeRoute,
   MooringRopesSupplyRoute: MooringRopesSupplyRoute,
   MultimodalTransportRoute: MultimodalTransportRoute,
+  OffshoreRigSupplyRoute: OffshoreRigSupplyRoute,
   OilGasRoute: OilGasRoute,
   PortStevedoresRoute: PortStevedoresRoute,
   ProjectCargoHandlingRoute: ProjectCargoHandlingRoute,
