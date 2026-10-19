@@ -294,7 +294,7 @@ function MarketingPage() {
       )}
 
       {tab === "contacts" && <ContactsPanel />}
-      {tab === "broadcast" && <BroadcastPanel />}
+      {tab === "broadcast" && <BroadcastPanel onManageList={() => setTab("contacts")} />}
 
       <Panel title="Send history" description="Every marketing email and how it was received.">
 
@@ -756,7 +756,7 @@ function ContactsPanel() {
   );
 }
 
-function BroadcastPanel() {
+function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
   const queryClient = useQueryClient();
   const sendBroadcast = useServerFn(sendMarketingBroadcast);
   const [selected, setSelected] = useState<string[]>([]);
