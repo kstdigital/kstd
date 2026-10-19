@@ -89,4 +89,4 @@
 - [x] Terminal Operations Management dedicated page
 - [x] Safety Equipment Supply dedicated page
 - [x] Emergency Response Support dedicated page
-- [ ] Waste Management Services dedicated page
+- [x] Waste Management Services dedicated page
