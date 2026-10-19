@@ -31,6 +31,7 @@ import { Route as EmergencyResponseSupportRouteImport } from './routes/emergency
 import { Route as EquipmentSupplyRouteImport } from './routes/equipment-supply'
 import { Route as FreightForwardingRouteImport } from './routes/freight-forwarding'
 import { Route as FuelLubricantDeliveryRouteImport } from './routes/fuel-lubricant-delivery'
+import { Route as HseMonitoringReportingRouteImport } from './routes/hse-monitoring-reporting'
 import { Route as LastMileDeliveryRouteImport } from './routes/last-mile-delivery'
 import { Route as LogisticsRouteImport } from './routes/logistics'
 import { Route as LogisticsConsultingRouteImport } from './routes/logistics-consulting'
@@ -192,6 +193,11 @@ const FreightForwardingRoute = FreightForwardingRouteImport.update({
 const FuelLubricantDeliveryRoute = FuelLubricantDeliveryRouteImport.update({
   id: '/fuel-lubricant-delivery',
   path: '/fuel-lubricant-delivery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HseMonitoringReportingRoute = HseMonitoringReportingRouteImport.update({
+  id: '/hse-monitoring-reporting',
+  path: '/hse-monitoring-reporting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LastMileDeliveryRoute = LastMileDeliveryRouteImport.update({
@@ -465,6 +471,7 @@ export interface FileRoutesByFullPath {
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
+  '/hse-monitoring-reporting': typeof HseMonitoringReportingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -537,6 +544,7 @@ export interface FileRoutesByTo {
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
+  '/hse-monitoring-reporting': typeof HseMonitoringReportingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -611,6 +619,7 @@ export interface FileRoutesById {
   '/equipment-supply': typeof EquipmentSupplyRoute
   '/freight-forwarding': typeof FreightForwardingRoute
   '/fuel-lubricant-delivery': typeof FuelLubricantDeliveryRoute
+  '/hse-monitoring-reporting': typeof HseMonitoringReportingRoute
   '/last-mile-delivery': typeof LastMileDeliveryRoute
   '/logistics': typeof LogisticsRoute
   '/logistics-consulting': typeof LogisticsConsultingRoute
@@ -685,6 +694,7 @@ export interface FileRouteTypes {
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
+    | '/hse-monitoring-reporting'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -757,6 +767,7 @@ export interface FileRouteTypes {
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
+    | '/hse-monitoring-reporting'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -830,6 +841,7 @@ export interface FileRouteTypes {
     | '/equipment-supply'
     | '/freight-forwarding'
     | '/fuel-lubricant-delivery'
+    | '/hse-monitoring-reporting'
     | '/last-mile-delivery'
     | '/logistics'
     | '/logistics-consulting'
@@ -904,6 +916,7 @@ export interface RootRouteChildren {
   EquipmentSupplyRoute: typeof EquipmentSupplyRoute
   FreightForwardingRoute: typeof FreightForwardingRoute
   FuelLubricantDeliveryRoute: typeof FuelLubricantDeliveryRoute
+  HseMonitoringReportingRoute: typeof HseMonitoringReportingRoute
   LastMileDeliveryRoute: typeof LastMileDeliveryRoute
   LogisticsRoute: typeof LogisticsRoute
   LogisticsConsultingRoute: typeof LogisticsConsultingRoute
@@ -1095,6 +1108,13 @@ declare module '@tanstack/react-router' {
       path: '/fuel-lubricant-delivery'
       fullPath: '/fuel-lubricant-delivery'
       preLoaderRoute: typeof FuelLubricantDeliveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hse-monitoring-reporting': {
+      id: '/hse-monitoring-reporting'
+      path: '/hse-monitoring-reporting'
+      fullPath: '/hse-monitoring-reporting'
+      preLoaderRoute: typeof HseMonitoringReportingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/last-mile-delivery': {
@@ -1503,6 +1523,7 @@ const rootRouteChildren: RootRouteChildren = {
   EquipmentSupplyRoute: EquipmentSupplyRoute,
   FreightForwardingRoute: FreightForwardingRoute,
   FuelLubricantDeliveryRoute: FuelLubricantDeliveryRoute,
+  HseMonitoringReportingRoute: HseMonitoringReportingRoute,
   LastMileDeliveryRoute: LastMileDeliveryRoute,
   LogisticsRoute: LogisticsRoute,
   LogisticsConsultingRoute: LogisticsConsultingRoute,
