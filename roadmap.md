@@ -98,6 +98,9 @@
 - [ ] Enable owner email notifications — blocked by sender domain verification and recipient inbox address.
 
 ## Workspace simplification (Oct 19)
+- [ ] Improve Requests & quotes reply access and division/service source visibility; verify available flows.
+- [ ] Improve Track & trace reference lookup with automatically refreshed job status; verify against real saved records.
+- [ ] Requested marketing broadcast test — not supported: list-based marketing sends must use a dedicated marketing email service.
 - [x] Audit overlapping dashboard and workspace sections
 - [x] Simplify duplicate views without removing existing workflows
 - [x] Verify queue filtering tests, clean app checks, and signed-out staff-page protection
