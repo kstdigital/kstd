@@ -35,6 +35,7 @@ export function TrackBox({ inputId = "tracking-reference" }: { inputId?: string 
     queryKey: ["live-tracking", submittedReference],
     enabled: !!submittedReference,
     refetchInterval: 10000,
+    refetchIntervalInBackground: true,
     refetchOnWindowFocus: true,
     queryFn: async () => {
       const [shipment, timeline] = await Promise.all([
@@ -75,7 +76,7 @@ export function TrackBox({ inputId = "tracking-reference" }: { inputId?: string 
     <div>
       <form
         onSubmit={track}
-        className="flex flex-col gap-3 border border-border bg-card p-3 sm:flex-row"
+        className="flex flex-col gap-3 border border-border bg-card p-3 text-card-foreground sm:flex-row"
       >
         <label htmlFor={inputId} className="sr-only">
           Tracking reference
@@ -111,7 +112,7 @@ export function TrackBox({ inputId = "tracking-reference" }: { inputId?: string 
         )}
 
         {result && (
-          <div className="mt-3 border border-border bg-card p-6">
+          <div className="mt-3 border border-border bg-card p-6 text-card-foreground">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="font-display text-lg uppercase">{result.tracking_number}</span>
               <span
