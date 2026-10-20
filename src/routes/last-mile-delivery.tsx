@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -92,6 +93,7 @@ function LastMileDeliveryPage() {
           <Button asChild variant="link" className="mt-7 h-auto px-0"><Link to="/request">Request a service <ArrowRight aria-hidden /></Link></Button>
         </section>
       </main>
+      <OilGasEnquiryForm service="Last-Mile Delivery" />
       <SiteFooter />
     </div>
   );

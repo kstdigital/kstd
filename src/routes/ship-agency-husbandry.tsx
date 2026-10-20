@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -169,6 +170,7 @@ function ShipAgencyHusbandryPage() {
           </div>
         </section>
       </main>
+      <OilGasEnquiryForm service="Ship Agency & Husbandry" />
       <SiteFooter />
     </div>
   );

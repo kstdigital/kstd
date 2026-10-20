@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -112,6 +113,7 @@ function AdmiraltyChartsPublicationPage() {
           </div>
         </section>
       </main>
+      <OilGasEnquiryForm service="Admiralty Charts Publication" />
       <SiteFooter />
     </div>
   );
