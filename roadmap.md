@@ -93,7 +93,7 @@
 - [x] HSE Monitoring & Reporting dedicated page
 
 ## Oil & Gas enquiries
-- [ ] Contact us: add matching enquiry form, save to Requests & quotes, notify confirmed operations inbox, and verify a test.
+- [x] Contact us: matching enquiry form saves to Requests & quotes and notifies the confirmed operations inbox; REQ-1111 verified saved and email provider accepted the notification, then test entry removed.
 - [x] Add and verify direct enquiry forms on all eleven service pages; test submission stored and removed.
 - [ ] Enable owner email notifications — blocked by sender domain verification and recipient inbox address.
 
