@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -199,6 +200,7 @@ function MooringRopesSupplyPage() {
           </div>
         </section>
       </main>
+      <OilGasEnquiryForm service="Mooring Ropes Supply" />
       <SiteFooter />
     </div>
   );

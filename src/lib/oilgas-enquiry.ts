@@ -7,8 +7,29 @@ export const OILGAS_SERVICES = [
   "Waste Management Services", "HSE Monitoring & Reporting",
 ] as const;
 
+export const MARITIME_SERVICES = [
+  "Bonded Terminal", "Ship Chandelling", "Port Stevedores", "Ship Agency & Husbandry",
+  "Underwater Services", "Sludge/Slop Removal", "Bunker & Fresh Water Supply", "Ship Management",
+  "Armed Men Onboard", "Mooring Ropes Supply", "Admiralty Charts Publication",
+  "Security Boat Services", "Ship Spare Parts Supply & Repairs",
+] as const;
+
+export const LOGISTICS_SERVICES = [
+  "Multimodal Transport", "Customs Clearance", "Warehousing & Storage", "Freight Forwarding",
+  "Last-Mile Delivery", "Cargo Consolidation", "Project Cargo Handling", "Distribution Services",
+  "Container Handling & Drayage", "Cross-Border Logistic", "Logistics Consulting",
+] as const;
+
+const ALL_SERVICES = [...OILGAS_SERVICES, ...MARITIME_SERVICES, ...LOGISTICS_SERVICES] as const;
+
+export function serviceDivision(service: string) {
+  if ((MARITIME_SERVICES as readonly string[]).includes(service)) return "Maritime";
+  if ((LOGISTICS_SERVICES as readonly string[]).includes(service)) return "Logistics";
+  return "Oil & Gas";
+}
+
 export const oilGasEnquirySchema = z.object({
-  service: z.enum(OILGAS_SERVICES),
+  service: z.enum(ALL_SERVICES),
   name: z.string().trim().min(2, "Please enter your name.").max(120),
   email: z.string().trim().email("Please enter a valid email address.").max(255).transform((v) => v.toLowerCase()),
   phone: z.string().trim().max(40).default(""),
@@ -21,7 +42,7 @@ export function enquiryRecord(data: z.infer<typeof oilGasEnquirySchema>) {
   return {
     service_type: "general", subject: `${data.service} — Enquiry`,
     description: data.message,
-    details: { subject: data.service, message: data.message, division: "Oil & Gas" },
+    details: { subject: data.service, message: data.message, division: serviceDivision(data.service) },
     contact_name: data.name, contact_email: data.email,
     contact_phone: data.phone || null, contact_company: data.company || null,
     source: "website", priority: "normal", status: "open", follow_up_stage: "new",

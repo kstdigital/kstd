@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -191,6 +192,7 @@ function ArmedMenOnboardPage() {
           </div>
         </section>
       </main>
+      <OilGasEnquiryForm service="Armed Men Onboard" />
       <SiteFooter />
     </div>
   );

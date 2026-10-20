@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -116,6 +117,7 @@ function MultimodalTransportPage() {
           </div>
         </section>
       </main>
+      <OilGasEnquiryForm service="Multimodal Transport" />
       <SiteFooter />
     </div>
   );

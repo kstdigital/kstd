@@ -1,3 +1,4 @@
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -244,6 +245,7 @@ function BondedTerminalPage() {
           </div>
         </section>
       </main>
+      <OilGasEnquiryForm service="Bonded Terminal" />
       <SiteFooter />
     </div>
   );
