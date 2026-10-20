@@ -100,7 +100,7 @@
 ## Workspace simplification (Oct 19)
 - [x] Improve Requests & quotes reply access, saved conversation history, and division/service source visibility; source rules tested.
 - [ ] Verify emailing a reply while signed in — blocked: external Supabase does not provide a staff test session.
-- [ ] Improve Track & trace reference lookup with automatically refreshed job status; verify against real saved records.
+- [x] Track & trace shows saved shipment status and dated updates, refreshes every 10 seconds, and supports manual refresh; MS-4471 lookup, automatic requests, and unknown-reference feedback verified.
 - [x] Declined requested marketing broadcast test: list-based marketing sends require a dedicated marketing email service; no send or inbox/image confirmation performed.
 - [x] Audit overlapping dashboard and workspace sections
 - [x] Simplify duplicate views without removing existing workflows
