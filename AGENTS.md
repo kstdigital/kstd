@@ -13,5 +13,7 @@
 - Logistics overview cards retain original source-site detail links until dedicated local service pages exist, so readers can access the full information without broken local routes.
 
 - Staff request lifecycle and quote follow-up share the Support route with source and stage filters; legacy quote/live URLs redirect to the queue/dashboard to prevent duplicate management screens.
+- Requests & quotes email replies use the authenticated thread-message action and display saved conversation history; source labels derive only from recognized service names so legacy enquiries remain identifiable without trusting arbitrary page URLs.
+- Public tracking refreshes only the minimal tracking and timeline RPC projections; never subscribe public visitors directly to internal shipment tables.
 - The staff dashboard shows read-only counts and attention summaries; detailed editing stays in the owning module so the home view does not duplicate worklists.
 - Public service and Contact page enquiries share a validated form and server action, storing in service_requests with service context so existing staff queues remain the single enquiry workspace; Contact owner notifications run server-side after saving through the existing email provider, and delivery failures never lose the saved enquiry.
