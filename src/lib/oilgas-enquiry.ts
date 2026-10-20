@@ -20,9 +20,10 @@ export const LOGISTICS_SERVICES = [
   "Container Handling & Drayage", "Cross-Border Logistic", "Logistics Consulting",
 ] as const;
 
-const ALL_SERVICES = [...OILGAS_SERVICES, ...MARITIME_SERVICES, ...LOGISTICS_SERVICES] as const;
+const ALL_SERVICES = [...OILGAS_SERVICES, ...MARITIME_SERVICES, ...LOGISTICS_SERVICES, "Contact us"] as const;
 
 export function serviceDivision(service: string) {
+  if (service === "Contact us") return "General";
   if ((MARITIME_SERVICES as readonly string[]).includes(service)) return "Maritime";
   if ((LOGISTICS_SERVICES as readonly string[]).includes(service)) return "Logistics";
   return "Oil & Gas";

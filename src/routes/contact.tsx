@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Mail, MapPin, Phone, Search } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import heroPort from "@/assets/site/m-husbandry.jpg";
 
 export const Route = createFileRoute("/contact")({
@@ -105,6 +106,8 @@ function ContactPage() {
             </div>
           </div>
         </section>
+
+        <OilGasEnquiryForm service="Contact us" />
 
         {/* Editorial split */}
         <section className={`${shell} py-16 md:py-24 lg:py-28`}>

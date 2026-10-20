@@ -15,5 +15,17 @@ export const submitOilGasEnquiry = createServerFn({ method: "POST" })
     const { data: saved, error } = await supabaseAdmin.from("service_requests")
       .insert(enquiryRecord(data)).select("id, request_number").single();
     if (error || !saved) return { ok: false, message: "We could not save your enquiry. Please try again." };
+    if (data.service === "Contact us") {
+      let emailSent = false;
+      try {
+        const { notifyContactEnquiry } = await import("./contact-enquiry-email.server");
+        const notification = await notifyContactEnquiry(data, saved.request_number);
+        emailSent = notification.sent;
+        if (!notification.sent) console.error("Contact enquiry notification failed", notification.reason);
+      } catch {
+        console.error("Contact enquiry notification failed unexpectedly");
+      }
+      return { ok: true, emailSent, message: `Enquiry received. Your reference is ${saved.request_number}.` };
+    }
     return { ok: true, message: `Enquiry received. Your reference is ${saved.request_number}.` };
   });
