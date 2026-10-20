@@ -19,7 +19,8 @@ import {
 } from "@/components/ui/select";
 import { filterRequests, parseRequestQueue } from "@/components/dashboard/request-queues";
 import { SERVICES, fieldLabel, serviceTitle } from "@/lib/service-request-fields";
-import { replyToQuoteRequest } from "@/lib/quotes.functions";
+import { postThreadMessage } from "@/lib/inbox.functions";
+import { enquirySource } from "@/lib/enquiry-source";
 
 const PLACEHOLDER_EMAIL = "chat-visitor@kingshippingtradings.com";
 
@@ -229,6 +230,7 @@ function SupportPage() {
                 <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                   <th className="pb-2 pr-3">Request</th>
                   <th className="pb-2 pr-3">Service</th>
+                  <th className="pb-2 pr-3">Source</th>
                   <th className="pb-2 pr-3">From</th>
                   <th className="pb-2 pr-3">Subject</th>
                   <th className="pb-2 pr-3">Priority</th>
@@ -241,6 +243,7 @@ function SupportPage() {
                   const details = (r.details ?? {}) as Record<string, string>;
                   const detailEntries = Object.entries(details);
                   const contactEmail = realEmail(r.contact_email);
+                  const origin = enquirySource(r);
                   return (
                     <Fragment key={r.id}>
                       <tr className="border-b border-border/60 align-top">
@@ -251,7 +254,7 @@ function SupportPage() {
                           </span>
                         </td>
                         <td className="py-3 pr-3">
-                          {serviceTitle(r.service_type)}
+                          {origin.service}
                           <span className="block text-xs text-muted-foreground">
                             {r.source === "website"
                               ? "Website form"
@@ -259,6 +262,11 @@ function SupportPage() {
                                 ? "Chat handover"
                                 : "Logged by staff"}
                           </span>
+                        </td>
+                        <td className="py-3 pr-3">
+                          <span className="block font-semibold">{origin.division}</span>
+                          <span className="block text-xs text-muted-foreground">{origin.channel}</span>
+                          {origin.page && <a href={origin.page} target="_blank" rel="noreferrer" className="break-words text-xs text-primary hover:underline">{origin.page}</a>}
                         </td>
                         <td className="py-3 pr-3">
                           {r.customers?.company_name ?? r.contact_company ?? "—"}
@@ -315,13 +323,13 @@ function SupportPage() {
                             size="sm"
                             onClick={() => setOpenId(openId === r.id ? null : r.id)}
                           >
-                            {openId === r.id ? "Hide" : "Open"}
+                            {openId === r.id ? "Hide" : "View & reply"}
                           </Button>
                         </td>
                       </tr>
                       {openId === r.id && (
                         <tr className="border-b border-border/60 bg-muted/40">
-                          <td colSpan={7} className="px-3 py-4">
+                          <td colSpan={8} className="px-3 py-4">
                             <div className="grid gap-5 lg:grid-cols-3">
                               <div>
                                 <p className="text-xs font-bold uppercase text-muted-foreground">
@@ -386,6 +394,7 @@ function SupportPage() {
                                 />
                               </div>
                               <div className="lg:col-span-3">
+                                <RequestReplyHistory requestId={r.id} />
                                 {contactEmail ? (
                                   <RequestReplyForm
                                     requestId={r.id}
@@ -623,7 +632,7 @@ function RequestReplyForm({
   contactEmail: string;
 }) {
   const queryClient = useQueryClient();
-  const sendReply = useServerFn(replyToQuoteRequest);
+  const sendReply = useServerFn(postThreadMessage);
   const [subject, setSubject] = useState(
     `Your request ${requestNumber} — ${serviceTitle(serviceType)}`,
   );
@@ -633,7 +642,7 @@ function RequestReplyForm({
   const mutation = useMutation({
     mutationFn: async () =>
       sendReply({
-        data: { request_id: requestId, subject, message, follow_up_stage: stage },
+        data: { request_id: requestId, kind: "email", subject, body: message, follow_up_stage: stage },
       }),
     onSuccess: (result) => {
       if (result.ok) {
@@ -642,6 +651,7 @@ function RequestReplyForm({
         void queryClient.invalidateQueries({ queryKey: ["service-requests"] });
         void queryClient.invalidateQueries({ queryKey: ["overview"] });
         void queryClient.invalidateQueries({ queryKey: ["inbox-requests"] });
+        void queryClient.invalidateQueries({ queryKey: ["request-thread", requestId] });
       } else {
         toast.error(result.message);
       }
@@ -667,6 +677,7 @@ function RequestReplyForm({
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           maxLength={200}
+          minLength={3}
           required
         />
       </div>
@@ -678,6 +689,7 @@ function RequestReplyForm({
           onChange={(e) => setMessage(e.target.value)}
           rows={5}
           maxLength={6000}
+          minLength={10}
           placeholder="Write your reply to this visitor…"
           required
         />
@@ -692,8 +704,28 @@ function RequestReplyForm({
         </Select>
       </div>
       <Button type="submit" disabled={mutation.isPending}>
-        {mutation.isPending ? "Sending…" : "Send reply"}
+        <Mail aria-hidden />{mutation.isPending ? "Sending…" : "Email client"}
       </Button>
     </form>
   );
+}
+
+function RequestReplyHistory({ requestId }: { requestId: string }) {
+  const { data: messages = [], isError } = useQuery({
+    queryKey: ["request-thread", requestId],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("request_messages").select("id, body, subject, direction, author_name, delivery_status, created_at").eq("request_id", requestId).order("created_at", { ascending: true });
+      if (error) throw error;
+      return data;
+    },
+  });
+  return <section aria-label="Enquiry conversation" className="mb-4 space-y-3">
+    <h3 className="text-xs font-bold uppercase text-muted-foreground">Conversation</h3>
+    {isError && <p role="alert" className="text-sm text-destructive">Could not load previous replies.</p>}
+    {messages.map((message) => <article key={message.id} className="border-l-2 border-primary pl-4">
+      <p className="text-xs text-muted-foreground">{message.author_name ?? "Team"} · {new Date(message.created_at).toLocaleString()} · {message.delivery_status}</p>
+      {message.subject && <p className="mt-1 font-semibold">{message.subject}</p>}
+      <p className="mt-1 whitespace-pre-wrap break-words text-sm">{message.body}</p>
+    </article>)}
+  </section>;
 }
