@@ -71,6 +71,7 @@ function SupportPage() {
   const [stageFilter, setStageFilter] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [serviceFilter, setServiceFilter] = useState("all");
+  const [replyFilter, setReplyFilter] = useState("all");
   const [form, setForm] = useState({
     customer_id: "",
     service_type: "general",
@@ -86,6 +87,18 @@ function SupportPage() {
         .from("service_requests")
         .select("*, customers(company_name)")
         .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const { data: replyMessages = [] } = useQuery({
+    queryKey: ["service-requests", "reply-messages"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("request_messages")
+        .select("request_id, direction, channel, delivery_status, author_name, created_at")
+        .in("direction", ["outbound", "inbound"]);
       if (error) throw error;
       return data;
     },
@@ -155,7 +168,21 @@ function SupportPage() {
     onError: (error: Error) => toast.error(error.message),
   });
 
-  const visible = filterRequests(requests, queue, serviceFilter, stageFilter);
+  const replySummaries = useMemo(() => {
+    const byRequest = new Map<string, ReplyMessage[]>();
+    for (const m of replyMessages) {
+      const list = byRequest.get(m.request_id) ?? [];
+      list.push(m);
+      byRequest.set(m.request_id, list);
+    }
+    const out = new Map<string, ReplySummary>();
+    for (const [id, list] of byRequest) out.set(id, replyStatus(list));
+    return out;
+  }, [replyMessages]);
+
+  const visible = filterRequests(requests, queue, serviceFilter, stageFilter).filter(
+    (r) => replyFilter === "all" || (replySummaries.get(r.id)?.state ?? "not_replied") === replyFilter,
+  );
 
   return (
     <div className="space-y-5">
@@ -203,6 +230,15 @@ function SupportPage() {
               {FOLLOW_UP_STAGES.map((stage) => <SelectItem key={stage.id} value={stage.id}>{stage.label}</SelectItem>)}
             </SelectContent>
           </Select>
+          <Select value={replyFilter} onValueChange={setReplyFilter}>
+            <SelectTrigger aria-label="Reply status" className="h-9 w-44"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Any reply status</SelectItem>
+              <SelectItem value="not_replied">Not replied</SelectItem>
+              <SelectItem value="replied">Replied</SelectItem>
+              <SelectItem value="awaiting_staff">Awaiting you</SelectItem>
+            </SelectContent>
+          </Select>
           <Select value={serviceFilter} onValueChange={setServiceFilter}>
             <SelectTrigger aria-label="Service filter" className="h-9 w-56">
               <SelectValue />
@@ -235,6 +271,7 @@ function SupportPage() {
                   <th className="pb-2 pr-3">Subject</th>
                   <th className="pb-2 pr-3">Priority</th>
                   <th className="pb-2 pr-3">Status</th>
+                  <th className="pb-2 pr-3">Reply</th>
                   <th className="pb-2" />
                 </tr>
               </thead>
@@ -315,6 +352,10 @@ function SupportPage() {
                           </div>
                           <span className="mt-1 block text-xs text-muted-foreground">
                             Follow-up: {stageLabel(r.follow_up_stage ?? "new")}
+                          </span>
+                        </td>
+                        <td className="py-3 pr-3">
+                          <ReplyBadge summary={replySummaries.get(r.id) ?? replyStatus([])} />
                           </span>
                         </td>
                         <td className="py-3">
