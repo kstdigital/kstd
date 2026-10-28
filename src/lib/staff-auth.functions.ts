@@ -38,6 +38,7 @@ export const requestStaffLoginCode = createServerFn({ method: "POST" })
       options: { shouldCreateUser: false },
     });
     if (otpError) {
+      console.error("[staff-auth] Supabase sign-in code email failed:", otpError.status, otpError.message);
       return {
         ok: false as const,
         message: otpError.message.toLowerCase().includes("rate")
