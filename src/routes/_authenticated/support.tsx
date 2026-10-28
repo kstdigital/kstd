@@ -1,4 +1,26 @@
-import { Fragment, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
+import { replyStatus, type ReplyMessage, type ReplySummary } from "@/lib/reply-status";
+
+function ReplyBadge({ summary }: { summary: ReplySummary }) {
+  if (summary.state === "not_replied")
+    return <span className="inline-block border border-accent bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent-foreground">Not replied</span>;
+  const when = summary.lastReplyAt
+    ? new Date(summary.lastReplyAt).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+    : "";
+  return (
+    <span className="block text-xs">
+      {summary.state === "awaiting_staff" ? (
+        <span className="inline-block border border-destructive bg-destructive/10 px-2 py-0.5 font-semibold text-destructive">Client replied</span>
+      ) : (
+        <span className="inline-block border border-primary bg-primary/10 px-2 py-0.5 font-semibold text-primary">Replied</span>
+      )}
+      <span className="mt-1 block text-muted-foreground">
+        Last replied {when}{summary.lastReplyBy ? ` · ${summary.lastReplyBy}` : ""}
+        {summary.count > 1 ? ` · ${summary.count} replies` : ""}
+      </span>
+    </span>
+  );
+}
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -71,6 +93,7 @@ function SupportPage() {
   const [stageFilter, setStageFilter] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
   const [serviceFilter, setServiceFilter] = useState("all");
+  const [replyFilter, setReplyFilter] = useState("all");
   const [form, setForm] = useState({
     customer_id: "",
     service_type: "general",
@@ -86,6 +109,18 @@ function SupportPage() {
         .from("service_requests")
         .select("*, customers(company_name)")
         .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const { data: replyMessages = [] } = useQuery({
+    queryKey: ["service-requests", "reply-messages"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("request_messages")
+        .select("request_id, direction, channel, delivery_status, author_name, created_at")
+        .in("direction", ["outbound", "inbound"]);
       if (error) throw error;
       return data;
     },
@@ -155,7 +190,21 @@ function SupportPage() {
     onError: (error: Error) => toast.error(error.message),
   });
 
-  const visible = filterRequests(requests, queue, serviceFilter, stageFilter);
+  const replySummaries = useMemo(() => {
+    const byRequest = new Map<string, ReplyMessage[]>();
+    for (const m of replyMessages) {
+      const list = byRequest.get(m.request_id) ?? [];
+      list.push(m);
+      byRequest.set(m.request_id, list);
+    }
+    const out = new Map<string, ReplySummary>();
+    for (const [id, list] of byRequest) out.set(id, replyStatus(list));
+    return out;
+  }, [replyMessages]);
+
+  const visible = filterRequests(requests, queue, serviceFilter, stageFilter).filter(
+    (r) => replyFilter === "all" || (replySummaries.get(r.id)?.state ?? "not_replied") === replyFilter,
+  );
 
   return (
     <div className="space-y-5">
@@ -203,6 +252,15 @@ function SupportPage() {
               {FOLLOW_UP_STAGES.map((stage) => <SelectItem key={stage.id} value={stage.id}>{stage.label}</SelectItem>)}
             </SelectContent>
           </Select>
+          <Select value={replyFilter} onValueChange={setReplyFilter}>
+            <SelectTrigger aria-label="Reply status" className="h-9 w-44"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Any reply status</SelectItem>
+              <SelectItem value="not_replied">Not replied</SelectItem>
+              <SelectItem value="replied">Replied</SelectItem>
+              <SelectItem value="awaiting_staff">Awaiting you</SelectItem>
+            </SelectContent>
+          </Select>
           <Select value={serviceFilter} onValueChange={setServiceFilter}>
             <SelectTrigger aria-label="Service filter" className="h-9 w-56">
               <SelectValue />
@@ -235,6 +293,7 @@ function SupportPage() {
                   <th className="pb-2 pr-3">Subject</th>
                   <th className="pb-2 pr-3">Priority</th>
                   <th className="pb-2 pr-3">Status</th>
+                  <th className="pb-2 pr-3">Reply</th>
                   <th className="pb-2" />
                 </tr>
               </thead>
@@ -317,6 +376,9 @@ function SupportPage() {
                             Follow-up: {stageLabel(r.follow_up_stage ?? "new")}
                           </span>
                         </td>
+                        <td className="py-3 pr-3">
+                          <ReplyBadge summary={replySummaries.get(r.id) ?? replyStatus([])} />
+                        </td>
                         <td className="py-3">
                           <Button
                             variant="outline"
@@ -329,7 +391,7 @@ function SupportPage() {
                       </tr>
                       {openId === r.id && (
                         <tr className="border-b border-border/60 bg-muted/40">
-                          <td colSpan={8} className="px-3 py-4">
+                          <td colSpan={9} className="px-3 py-4">
                             <div className="grid gap-5 lg:grid-cols-3">
                               <div>
                                 <p className="text-xs font-bold uppercase text-muted-foreground">
@@ -720,7 +782,10 @@ function RequestReplyHistory({ requestId }: { requestId: string }) {
     },
   });
   return <section aria-label="Enquiry conversation" className="mb-4 space-y-3">
-    <h3 className="text-xs font-bold uppercase text-muted-foreground">Conversation</h3>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="text-xs font-bold uppercase text-muted-foreground">Conversation</h3>
+      <ReplyBadge summary={replyStatus(messages)} />
+    </div>
     {isError && <p role="alert" className="text-sm text-destructive">Could not load previous replies.</p>}
     {messages.map((message) => <article key={message.id} className="border-l-2 border-primary pl-4">
       <p className="text-xs text-muted-foreground">{message.author_name ?? "Team"} · {new Date(message.created_at).toLocaleString()} · {message.delivery_status}</p>
