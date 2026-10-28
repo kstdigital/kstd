@@ -1,4 +1,26 @@
-import { Fragment, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
+import { replyStatus, type ReplyMessage, type ReplySummary } from "@/lib/reply-status";
+
+function ReplyBadge({ summary }: { summary: ReplySummary }) {
+  if (summary.state === "not_replied")
+    return <span className="inline-block border border-accent bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent-foreground">Not replied</span>;
+  const when = summary.lastReplyAt
+    ? new Date(summary.lastReplyAt).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+    : "";
+  return (
+    <span className="block text-xs">
+      {summary.state === "awaiting_staff" ? (
+        <span className="inline-block border border-destructive bg-destructive/10 px-2 py-0.5 font-semibold text-destructive">Client replied</span>
+      ) : (
+        <span className="inline-block border border-primary bg-primary/10 px-2 py-0.5 font-semibold text-primary">Replied</span>
+      )}
+      <span className="mt-1 block text-muted-foreground">
+        Last replied {when}{summary.lastReplyBy ? ` · ${summary.lastReplyBy}` : ""}
+        {summary.count > 1 ? ` · ${summary.count} replies` : ""}
+      </span>
+    </span>
+  );
+}
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -761,7 +783,10 @@ function RequestReplyHistory({ requestId }: { requestId: string }) {
     },
   });
   return <section aria-label="Enquiry conversation" className="mb-4 space-y-3">
-    <h3 className="text-xs font-bold uppercase text-muted-foreground">Conversation</h3>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="text-xs font-bold uppercase text-muted-foreground">Conversation</h3>
+      <ReplyBadge summary={replyStatus(messages)} />
+    </div>
     {isError && <p role="alert" className="text-sm text-destructive">Could not load previous replies.</p>}
     {messages.map((message) => <article key={message.id} className="border-l-2 border-primary pl-4">
       <p className="text-xs text-muted-foreground">{message.author_name ?? "Team"} · {new Date(message.created_at).toLocaleString()} · {message.delivery_status}</p>
