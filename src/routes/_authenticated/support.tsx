@@ -378,7 +378,6 @@ function SupportPage() {
                         </td>
                         <td className="py-3 pr-3">
                           <ReplyBadge summary={replySummaries.get(r.id) ?? replyStatus([])} />
-                          </span>
                         </td>
                         <td className="py-3">
                           <Button
