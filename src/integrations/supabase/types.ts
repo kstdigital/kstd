@@ -972,6 +972,7 @@ export type Database = {
       }
       shipments: {
         Row: {
+          assigned_to: string | null
           cargo_type: string | null
           container_count: number
           created_at: string
@@ -990,6 +991,7 @@ export type Database = {
           vessel_name: string | null
         }
         Insert: {
+          assigned_to?: string | null
           cargo_type?: string | null
           container_count?: number
           created_at?: string
@@ -1008,6 +1010,7 @@ export type Database = {
           vessel_name?: string | null
         }
         Update: {
+          assigned_to?: string | null
           cargo_type?: string | null
           container_count?: number
           created_at?: string
