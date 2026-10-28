@@ -107,3 +107,7 @@
 - [x] Verify queue filtering tests, clean app checks, and signed-out staff-page protection
 - [ ] Verify the dashboard and request queue while signed in — blocked: external Supabase does not provide a test session
 - [x] Chat launcher: green "available" dot no longer clipped by the button's round edge; badge and chat opening verified in preview
+
+## Workspace tabs (Oct 28)
+- [x] Invoices, Requests & quotes and Client onboarding: the create forms moved into their own tabs at the top of each page, sharing one tab control
+- [ ] Verify the new tabs on screen while signed in — blocked: external Supabase does not provide a staff test session
