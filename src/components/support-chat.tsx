@@ -435,7 +435,7 @@ export function SupportChat() {
         <span className="fixed bottom-5 right-5 z-50 block h-16 w-16 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none">
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={openChat}
             className="block h-full w-full overflow-hidden rounded-full border-2 border-primary bg-background shadow-xl"
             aria-label="Open customer support chat"
           >
