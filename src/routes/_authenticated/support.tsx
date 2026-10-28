@@ -370,7 +370,7 @@ function SupportPage() {
                       </tr>
                       {openId === r.id && (
                         <tr className="border-b border-border/60 bg-muted/40">
-                          <td colSpan={8} className="px-3 py-4">
+                          <td colSpan={9} className="px-3 py-4">
                             <div className="grid gap-5 lg:grid-cols-3">
                               <div>
                                 <p className="text-xs font-bold uppercase text-muted-foreground">
