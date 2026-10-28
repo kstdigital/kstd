@@ -7,7 +7,7 @@ import { Download, FileText, Mail, Plus, Receipt, Trash2, X } from "lucide-react
 import { supabase } from "@/integrations/supabase/client";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { buildInvoiceDocument, emailInvoiceDocument } from "@/lib/invoices.functions";
-import { EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
+import { DashboardTabs, EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -51,6 +51,7 @@ function InvoicesPage() {
   const { has } = useRoles(user?.id);
   const canManage = has("finance");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tab, setTab] = useState<"ledger" | "new">("ledger");
 
   const [form, setForm] = useState({
     invoice_number: "",
@@ -190,6 +191,7 @@ function InvoicesPage() {
       });
       setLines([{ ...emptyLine }]);
       setSelectedId(id);
+      setTab("ledger");
       void queryClient.invalidateQueries({ queryKey: ["invoices"] });
       void queryClient.invalidateQueries({ queryKey: ["customer-accounts"] });
     },
@@ -335,6 +337,18 @@ function InvoicesPage() {
         />
       </div>
 
+      {canManage && (
+        <DashboardTabs
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { id: "ledger" as const, label: "Ledger", hint: "All invoices, charges & receipts" },
+            { id: "new" as const, label: "New invoice", hint: "Client, charges & due date" },
+          ]}
+        />
+      )}
+
+      {tab === "ledger" && (
       <Panel title="Ledger" description="Select an invoice to open its charges, payments and documents.">
         {invoicesQuery.isLoading ? (
           <EmptyState message="Loading invoices…" />
@@ -398,8 +412,9 @@ function InvoicesPage() {
           </div>
         )}
       </Panel>
+      )}
 
-      {selected && (
+      {tab === "ledger" && selected && (
         <Panel
           title={`${selected.invoice_number} · ${selected.customers?.company_name ?? "No client"}`}
           description={`${selected.status.replace(/_/g, " ")} · issued ${selected.issued_on ?? "—"} · due ${selected.due_date ?? "—"}`}
@@ -597,7 +612,7 @@ function InvoicesPage() {
         </Panel>
       )}
 
-      {canManage && (
+      {tab === "new" && canManage && (
         <Panel title="New invoice" description="Add the client, shipment, charges and due date.">
           <form
             className="space-y-4"

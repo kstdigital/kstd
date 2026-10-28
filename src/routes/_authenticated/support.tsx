@@ -28,7 +28,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Mail, Phone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
+import { DashboardTabs, EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -95,6 +95,7 @@ function SupportPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [serviceFilter, setServiceFilter] = useState("all");
   const [replyFilter, setReplyFilter] = useState("all");
+  const [tab, setTab] = useState<"queue" | "log">("queue");
   const [form, setForm] = useState({
     customer_id: "",
     service_type: "general",
@@ -153,6 +154,7 @@ function SupportPage() {
     },
     onSuccess: () => {
       toast.success("Request logged");
+      setTab("queue");
       setForm({
         customer_id: "",
         service_type: "general",
@@ -232,6 +234,16 @@ function SupportPage() {
         />
       </div>
 
+      <DashboardTabs
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: "queue" as const, label: "Request queue", hint: "Enquiries, quotes & replies" },
+          { id: "log" as const, label: "Log a request or quote", hint: "Add one by hand" },
+        ]}
+      />
+
+      {tab === "queue" && (
       <Panel
         title="Request queue"
 
@@ -494,7 +506,9 @@ function SupportPage() {
           </div>
         )}
       </Panel>
+      )}
 
+      {tab === "log" && (
       <Panel title="Log a request or quote">
         <form
           className="grid gap-3 sm:grid-cols-2"
@@ -584,6 +598,7 @@ function SupportPage() {
           </div>
         </form>
       </Panel>
+      )}
      </div>
   );
 }

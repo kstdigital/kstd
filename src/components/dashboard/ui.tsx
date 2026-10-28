@@ -126,3 +126,39 @@ export function Bar({ percent }: { percent: number }) {
 export function EmptyState({ message }: { message: string }) {
   return <p className="py-6 text-center text-sm text-muted-foreground">{message}</p>;
 }
+
+export function DashboardTabs<T extends string>({
+  tabs,
+  value,
+  onChange,
+}: {
+  tabs: { id: T; label: string; hint?: string }[];
+  value: T;
+  onChange: (id: T) => void;
+}) {
+  return (
+    <div role="tablist" className="flex flex-wrap gap-2">
+      {tabs.map((tab) => {
+        const active = tab.id === value;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(tab.id)}
+            className={cn(
+              "rounded-lg border px-4 py-2.5 text-left transition",
+              active
+                ? "border-primary bg-primary/5"
+                : "border-border bg-muted/40 hover:border-primary/40",
+            )}
+          >
+            <span className="block text-sm font-bold uppercase">{tab.label}</span>
+            {tab.hint && <span className="block text-xs text-muted-foreground">{tab.hint}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
