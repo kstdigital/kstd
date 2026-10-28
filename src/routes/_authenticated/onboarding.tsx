@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Bar, EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
+import { Bar, DashboardTabs, EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
 
 function OnboardingPage() {
   const queryClient = useQueryClient();
+  const [tab, setTab] = useState<"board" | "start">("board");
   const [form, setForm] = useState({
     customer_id: "",
     owner_name: "",
@@ -82,6 +83,7 @@ function OnboardingPage() {
       toast.success("Onboarding project started");
       setForm({ customer_id: "", owner_name: "", next_action: "", target_launch_date: "" });
       void queryClient.invalidateQueries({ queryKey: ["onboarding"] });
+      setTab("board");
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -126,6 +128,16 @@ function OnboardingPage() {
         />
       </div>
 
+      <DashboardTabs
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: "board" as const, label: "Progress board", hint: "Stages, owners & next actions" },
+          { id: "start" as const, label: "Start onboarding", hint: "Open a new client file" },
+        ]}
+      />
+
+      {tab === "board" && (
       <Panel title="Progress board">
         {isLoading ? (
           <EmptyState message="Loading projects…" />
@@ -184,7 +196,9 @@ function OnboardingPage() {
           </ul>
         )}
       </Panel>
+      )}
 
+      {tab === "start" && (
       <Panel title="Start onboarding">
         <form
           className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
@@ -243,6 +257,7 @@ function OnboardingPage() {
           </div>
         </form>
       </Panel>
+      )}
     </div>
   );
 }
