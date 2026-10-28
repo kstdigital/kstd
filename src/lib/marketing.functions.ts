@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { BROADCAST_DESIGNS } from "./broadcast-designs";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const TEMPLATE_IDS = ["new_client", "overdue_balance", "shipping_update"] as const;
@@ -221,6 +222,7 @@ export const runOverdueRemindersNow = createServerFn({ method: "POST" })
   });
 
 const broadcastInput = z.object({
+  design: z.enum(BROADCAST_DESIGNS).default("classic"),
   subject: z.string().trim().min(3).max(200),
   message: z.string().trim().min(10).max(20000),
   recipients: z
@@ -251,7 +253,7 @@ export const sendMarketingBroadcast = createServerFn({ method: "POST" })
         to: recipient.email,
         toName: recipient.name ?? recipient.email,
         subject: data.subject,
-        html: broadcastHtml(data.message, recipient.name ?? null),
+        html: broadcastHtml(data.message, recipient.name ?? null, data.design, data.subject),
         sender: "marketing",
       });
 
