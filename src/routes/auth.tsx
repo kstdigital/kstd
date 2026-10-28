@@ -174,7 +174,7 @@ function AuthPage() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={busy || code.length !== 6}>
+              <Button type="submit" className="w-full" disabled={busy || code.length < 6}>
                 {busy ? "Verifying…" : "Sign in"}
               </Button>
               <button
