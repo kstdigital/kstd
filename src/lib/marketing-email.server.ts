@@ -1,6 +1,7 @@
 // Marketing email bodies sent from marketing@. Server-only.
 import { escapeHtml } from "./zeptomail.server";
 import { CONTACT } from "./kst-knowledge";
+import { renderBroadcastDesign, type BroadcastDesign } from "./broadcast-designs";
 
 export type MarketingTemplateId = "new_client" | "overdue_balance" | "shipping_update";
 
@@ -179,22 +180,8 @@ export function sanitizeRichHtml(input: string) {
     });
 }
 
-export function broadcastHtml(message: string, recipientName?: string | null) {
-  const greeting = recipientName ? `Dear ${escapeHtml(recipientName)},` : "Hello,";
+export function broadcastHtml(message: string, recipientName?: string | null, design: BroadcastDesign = "classic", subject = "") {
   const isRich = /<[a-z][^>]*>/i.test(message);
-  const content = isRich ? sanitizeRichHtml(message) : escapeHtml(message).replace(/\n/g, "<br />");
-  const body = block(`<strong>${greeting}</strong>`) + block(content);
-  return `<!doctype html><html><body style="margin:0;background:#eef1f7;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
-<div style="max-width:620px;margin:0 auto;padding:24px">
-  <div style="background:#12224a;color:#ffffff;padding:20px 22px">
-    <div style="font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;font-size:15px">King Shipping Trading &amp; Marine Services</div>
-    <div style="font-size:12px;opacity:.8;margin-top:4px">One network. Global reach.</div>
-  </div>
-  <div style="background:#ffffff;padding:24px 22px;font-size:15px">${body}</div>
-  <div style="background:#ffffff;border-top:1px solid #e3e7ef;padding:16px 22px;font-size:12px;color:#7a8395;line-height:1.6">
-    ${escapeHtml(CONTACT.hq)}<br />
-    ${escapeHtml(CONTACT.phone)} · ${escapeHtml(CONTACT.email)}<br />
-    ${escapeHtml(CONTACT.hours)}
-  </div>
-</div></body></html>`;
+  const contentHtml = isRich ? sanitizeRichHtml(message) : escapeHtml(message).replace(/\n/g, "<br />");
+  return renderBroadcastDesign({ design, subject, contentHtml, recipientName });
 }

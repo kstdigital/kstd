@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { BROADCAST_DESIGNS, BROADCAST_DESIGN_INFO, renderBroadcastDesign, type BroadcastDesign } from "@/lib/broadcast-designs";
 import { RichTextEditor, richTextLength } from "@/components/dashboard/rich-text-editor";
 import { Checkbox } from "@/components/ui/checkbox";
 import { listMarketingAudience, sendMarketingCampaign, sendMarketingBroadcast } from "@/lib/marketing.functions";
@@ -838,6 +839,7 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [listId, setListId] = useState("all");
+  const [design, setDesign] = useState<BroadcastDesign>("classic");
 
   const contacts = useContacts();
   const lists = useLists();
@@ -850,7 +852,7 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
   const broadcast = useMutation({
     mutationFn: async () => {
       if (list.length === 0) throw new Error("No contacts to send to yet.");
-      return sendBroadcast({ data: { subject, message, recipients: list.map((c) => ({ email: c.email, name: c.name })) } });
+      return sendBroadcast({ data: { design, subject, message, recipients: list.map((c) => ({ email: c.email, name: c.name })) } });
     },
     onSuccess: (result) => {
       toast.success(result.message);
@@ -907,6 +909,21 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
             broadcast.mutate();
           }}
         >
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium">Email design</legend>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {BROADCAST_DESIGNS.map((d) => (
+                <label
+                  key={d}
+                  className={`cursor-pointer rounded-md border p-3 text-sm transition-colors ${design === d ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
+                >
+                  <input type="radio" name="bc-design" value={d} checked={design === d} onChange={() => setDesign(d)} className="sr-only" />
+                  <span className="block font-bold">{BROADCAST_DESIGN_INFO[d].title}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">{BROADCAST_DESIGN_INFO[d].blurb}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div className="space-y-1.5">
             <Label htmlFor="bc-subject">Subject</Label>
             <Input id="bc-subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="News from King Shipping Trading" required />
@@ -914,6 +931,20 @@ function BroadcastPanel({ onManageList }: { onManageList?: () => void }) {
           <div className="space-y-1.5">
             <Label htmlFor="bc-message">Message</Label>
             <RichTextEditor id="bc-message" value={message} onChange={setMessage} placeholder="Write the email your recipients will read." />
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-sm font-medium">Preview</p>
+            <iframe
+              title="Email preview"
+              sandbox=""
+              className="h-[520px] w-full rounded-md border border-border bg-background"
+              srcDoc={renderBroadcastDesign({
+                design,
+                subject,
+                contentHtml: message || "<p>Your message will appear here.</p>",
+                recipientName: "Client name",
+              })}
+            />
           </div>
           <Button type="submit" disabled={broadcast.isPending || list.length === 0 || richTextLength(message) < 10}>
             {broadcast.isPending ? "Sending…" : `Send to ${list.length} contact${list.length === 1 ? "" : "s"}`}
