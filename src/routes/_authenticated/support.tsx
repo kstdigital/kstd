@@ -1,3 +1,4 @@
+import { ClaimButton } from "@/components/dashboard/claim-button";
 import { Fragment, useMemo, useState } from "react";
 import { replyStatus, type ReplyMessage, type ReplySummary } from "@/lib/reply-status";
 
@@ -294,6 +295,7 @@ function SupportPage() {
                   <th className="pb-2 pr-3">Priority</th>
                   <th className="pb-2 pr-3">Status</th>
                   <th className="pb-2 pr-3">Reply</th>
+                  <th className="pb-2 pr-3">Owner</th>
                   <th className="pb-2" />
                 </tr>
               </thead>
@@ -379,6 +381,14 @@ function SupportPage() {
                         <td className="py-3 pr-3">
                           <ReplyBadge summary={replySummaries.get(r.id) ?? replyStatus([])} />
                         </td>
+                        <td className="py-3 pr-3">
+                          <ClaimButton
+                            table="service_requests"
+                            id={r.id}
+                            assignedTo={r.assigned_to}
+                            invalidate={["service-requests", "overview", "inbox-requests"]}
+                          />
+                        </td>
                         <td className="py-3">
                           <Button
                             variant="outline"
@@ -391,7 +401,7 @@ function SupportPage() {
                       </tr>
                       {openId === r.id && (
                         <tr className="border-b border-border/60 bg-muted/40">
-                          <td colSpan={9} className="px-3 py-4">
+                          <td colSpan={10} className="px-3 py-4">
                             <div className="grid gap-5 lg:grid-cols-3">
                               <div>
                                 <p className="text-xs font-bold uppercase text-muted-foreground">

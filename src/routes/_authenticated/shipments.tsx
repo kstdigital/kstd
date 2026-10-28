@@ -285,6 +285,14 @@ function ShipmentsPage() {
                         <StatusBadge value={s.status} />
                       </div>
                     </td>
+                    <td className="py-3 pr-3">
+                      <ClaimButton
+                        table="shipments"
+                        id={s.id}
+                        assignedTo={s.assigned_to}
+                        invalidate={["shipments", "shipment-updates", "overview"]}
+                      />
+                    </td>
                   </tr>
                 ))}
               </tbody>
