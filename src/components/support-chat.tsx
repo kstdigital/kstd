@@ -445,24 +445,26 @@ export function SupportChat() {
   return (
     <>
       {!open && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="group fixed bottom-5 right-5 z-50 block h-16 w-16 overflow-hidden rounded-full border-2 border-primary bg-background shadow-xl transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
-          aria-label="Open customer support chat"
-        >
-          <img
-            src={supportAgent}
-            alt="Talk to King Shipping Trading support"
-            width={128}
-            height={128}
-            className="h-full w-full object-cover object-top"
-          />
+        <span className="fixed bottom-5 right-5 z-50 block h-16 w-16 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="block h-full w-full overflow-hidden rounded-full border-2 border-primary bg-background shadow-xl"
+            aria-label="Open customer support chat"
+          >
+            <img
+              src={supportAgent}
+              alt="Talk to King Shipping Trading support"
+              width={128}
+              height={128}
+              className="h-full w-full object-cover object-top"
+            />
+          </button>
           <span
-            className="absolute bottom-0 right-0 h-4 w-4 rounded-full border-2 border-background bg-success"
+            className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 rounded-full border-2 border-background bg-success"
             aria-hidden="true"
           />
-        </button>
+        </span>
       )}
 
       {open && (
