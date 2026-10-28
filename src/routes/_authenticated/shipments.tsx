@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import { ClaimButton } from "@/components/dashboard/claim-button";
 import { Textarea } from "@/components/ui/textarea";
 
 const STATUSES = ["booking", "loading", "in_transit", "delayed", "arrived", "delivered"];
@@ -231,6 +232,7 @@ function ShipmentsPage() {
                   <th className="pb-2 pr-3">Vessel</th>
                   <th className="pb-2 pr-3">Progress</th>
                   <th className="pb-2 pr-3">Status</th>
+                  <th className="pb-2 pr-3">Owner</th>
                 </tr>
               </thead>
               <tbody>
