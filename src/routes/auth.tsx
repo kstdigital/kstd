@@ -76,9 +76,9 @@ function AuthPage() {
         toast.error(result.message);
         return;
       }
-      const { error } = await supabase.auth.verifyOtp({
-        token_hash: result.tokenHash,
-        type: "email",
+      const { error } = await supabase.auth.setSession({
+        access_token: result.accessToken,
+        refresh_token: result.refreshToken,
       });
       if (error) throw error;
       await ensureProfile();
@@ -162,12 +162,12 @@ function AuthPage() {
           ) : (
             <form className="mt-6 space-y-4" onSubmit={submitCode}>
               <div className="space-y-1.5">
-                <Label htmlFor="code">6-digit code</Label>
+                <Label htmlFor="code">Sign-in code</Label>
                 <Input
                   id="code"
                   inputMode="numeric"
                   autoComplete="one-time-code"
-                  maxLength={6}
+                  maxLength={8}
                   value={code}
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                   className="text-center text-lg tracking-[0.5em]"
