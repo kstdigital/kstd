@@ -29,7 +29,7 @@ export function renderBroadcastDesign(opts: {
   design: BroadcastDesign;
   subject: string;
   contentHtml: string;
-  recipientName?: string | null;
+  recipientName?: string | null | undefined;
 }) {
   const greeting = opts.recipientName ? `Dear ${esc(opts.recipientName)},` : "Hello,";
   const subject = esc(opts.subject || "News from King Shipping Trading");
