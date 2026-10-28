@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { replyStatus } from "./reply-status";
 
 const sent = { direction: "outbound", delivery_status: "sent", author_name: "Ada", created_at: "2026-10-28T14:10:00Z" };
