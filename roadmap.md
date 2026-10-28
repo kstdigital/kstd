@@ -111,3 +111,7 @@
 ## Workspace tabs (Oct 28)
 - [x] Invoices, Requests & quotes and Client onboarding: the create forms moved into their own tabs at the top of each page, sharing one tab control
 - [ ] Verify the new tabs on screen while signed in — blocked: external Supabase does not provide a staff test session
+
+## Track page booking button (Oct 28)
+- [x] "Booking a vessel? Maritime booking form" no longer hidden: the support chat no longer opens itself over page content; opening and closing it by hand still greets the visitor, and the button is reachable at 1440x900, 1280x800, 998x634 and 390x844
+- [ ] kingshippingtradings.com/track currently serves a hosting "This Page Does Not Exist" page — the live deployment needs republishing so the domain serves the current site
