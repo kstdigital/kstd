@@ -76,9 +76,9 @@ function AuthPage() {
         toast.error(result.message);
         return;
       }
-      const { error } = await supabase.auth.verifyOtp({
-        token_hash: result.tokenHash,
-        type: "email",
+      const { error } = await supabase.auth.setSession({
+        access_token: result.accessToken,
+        refresh_token: result.refreshToken,
       });
       if (error) throw error;
       await ensureProfile();
