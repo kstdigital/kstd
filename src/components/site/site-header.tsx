@@ -99,12 +99,12 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
       </div>
 
       <div className="border-b border-border">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-4 py-3 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:px-10">
-          <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="King Shipping Trading — home">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:gap-6 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 lg:px-10">
+          <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="King Shipping Trading — home">
             <img
               src={kingLogo}
               alt="King Shipping Trading logo"
-              className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+              className="h-14 w-14 shrink-0 object-contain sm:h-20 sm:w-20 lg:h-24 lg:w-24"
               width={96}
               height={96}
             />
