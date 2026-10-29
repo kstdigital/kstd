@@ -402,13 +402,22 @@ function SupportPage() {
                           />
                         </td>
                         <td className="py-3">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setOpenId(openId === r.id ? null : r.id)}
-                          >
-                            {openId === r.id ? "Hide" : "View & reply"}
-                          </Button>
+                          <div className="flex items-center gap-1">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setOpenId(openId === r.id ? null : r.id)}
+                            >
+                              {openId === r.id ? "Hide" : "View & reply"}
+                            </Button>
+                            <DeleteButton
+                              table="service_requests"
+                              id={r.id}
+                              label={`request ${r.request_number}`}
+                              invalidate={["service-requests", "overview", "inbox-requests"]}
+                              onDeleted={() => openId === r.id && setOpenId(null)}
+                            />
+                          </div>
                         </td>
                       </tr>
                       {openId === r.id && (

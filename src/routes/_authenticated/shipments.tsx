@@ -233,6 +233,7 @@ function ShipmentsPage() {
                   <th className="pb-2 pr-3">Progress</th>
                   <th className="pb-2 pr-3">Status</th>
                   <th className="pb-2 pr-3">Owner</th>
+                  <th className="pb-2" />
                 </tr>
               </thead>
               <tbody>
@@ -290,6 +291,14 @@ function ShipmentsPage() {
                         table="shipments"
                         id={s.id}
                         assignedTo={s.assigned_to}
+                        invalidate={["shipments", "shipment-updates", "overview"]}
+                      />
+                    </td>
+                    <td className="py-3">
+                      <DeleteButton
+                        table="shipments"
+                        id={s.id}
+                        label={`shipment ${s.reference}`}
                         invalidate={["shipments", "shipment-updates", "overview"]}
                       />
                     </td>
