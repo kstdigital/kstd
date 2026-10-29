@@ -85,9 +85,18 @@ function ProjectCard({
         <p className="text-display text-sm">
           {(project.customers?.company_name ?? "Client").toUpperCase()}
         </p>
-        <p className="text-xs text-muted-foreground">
-          Owner: {project.owner_name ?? "—"} · Target launch: {project.target_launch_date ?? "—"}
-        </p>
+        <div className="flex items-center gap-2">
+          <p className="text-xs text-muted-foreground">
+            Owner: {project.owner_name ?? "—"} · Target launch: {project.target_launch_date ?? "—"}
+          </p>
+          <DeleteButton
+            table="onboarding_projects"
+            id={project.id}
+            label={`onboarding for ${project.customers?.company_name ?? "this client"}`}
+            invalidate={["onboarding", "overview"]}
+            allowedRoles={["operations", "customer_service"]}
+          />
+        </div>
       </div>
 
       <div className="mt-3">
