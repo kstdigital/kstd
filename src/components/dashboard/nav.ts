@@ -34,7 +34,11 @@ export type NavItem = {
   hint: string;
   icon: typeof Ship;
   roles: AppRole[] | "all";
+  group: NavGroup;
 };
+
+export type NavGroup = "Overview" | "Clients & jobs" | "Messages" | "Money" | "Settings";
+export const NAV_GROUPS: NavGroup[] = ["Overview", "Clients & jobs", "Messages", "Money", "Settings"];
 
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -43,6 +47,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Workspace summary",
     icon: LayoutDashboard,
     roles: "all",
+    group: "Overview",
   },
   {
     to: "/live-chats",
@@ -50,6 +55,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Chat with visitors",
     icon: MessagesSquare,
     roles: ["customer_service", "operations"],
+    group: "Messages",
   },
   {
     to: "/inbox",
@@ -57,6 +63,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Replies & internal notes",
     icon: Inbox,
     roles: "all",
+    group: "Messages",
   },
   {
     to: "/shipments",
@@ -64,6 +71,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Cargo tracking",
     icon: Ship,
     roles: ["operations"],
+    group: "Clients & jobs",
   },
   {
     to: "/customers",
@@ -71,6 +79,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Accounts & balances",
     icon: Users,
     roles: ["operations", "customer_service", "finance"],
+    group: "Clients & jobs",
   },
   {
     to: "/invoices",
@@ -78,6 +87,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Payments & receipts",
     icon: Banknote,
     roles: ["finance"],
+    group: "Money",
   },
   {
     to: "/support",
@@ -85,6 +95,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Enquiries & follow-up",
     icon: LifeBuoy,
     roles: ["customer_service", "operations"],
+    group: "Clients & jobs",
   },
   {
     to: "/onboarding",
@@ -92,6 +103,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Client progress",
     icon: Rocket,
     roles: ["operations", "customer_service"],
+    group: "Clients & jobs",
   },
   {
     to: "/marketing",
@@ -99,6 +111,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Client emails",
     icon: Megaphone,
     roles: ["content_manager", "customer_service", "finance"],
+    group: "Messages",
   },
   {
     to: "/import",
@@ -106,6 +119,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Clients & invoices",
     icon: Upload,
     roles: ["finance"],
+    group: "Money",
   },
   {
     to: "/staff",
@@ -113,6 +127,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Accounts & roles",
     icon: UserCog,
     roles: [],
+    group: "Settings",
   },
   {
     to: "/ai-settings",
@@ -120,6 +135,7 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "King Assist provider",
     icon: KeyRound,
     roles: [],
+    group: "Settings",
   },
 ];
 
