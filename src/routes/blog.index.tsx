@@ -54,7 +54,7 @@ function BlogIndex() {
                     kind === k ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary hover:text-primary",
                   )}
                 >
-                  {k === "all" ? "All" : `${BLOG_KIND_LABELS[k]}s`}
+                  {k === "all" ? "All" : k === "story" ? "Stories" : `${BLOG_KIND_LABELS[k]}s`}
                 </button>
               ))}
             </div>
