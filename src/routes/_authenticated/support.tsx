@@ -1,3 +1,4 @@
+import { DeleteButton } from "@/components/dashboard/delete-button";
 import { ClaimButton } from "@/components/dashboard/claim-button";
 import { Fragment, useMemo, useState } from "react";
 import { replyStatus, type ReplyMessage, type ReplySummary } from "@/lib/reply-status";
