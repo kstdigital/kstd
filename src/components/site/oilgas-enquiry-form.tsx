@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { oilGasEnquirySchema } from "@/lib/oilgas-enquiry";
 import { submitOilGasEnquiry } from "@/lib/oilgas-enquiry.functions";
 
-export function OilGasEnquiryForm({ service }: { service: string }) {
+export function OilGasEnquiryForm({ service, label, title = "Send an enquiry" }: { service: string; label?: string; title?: string }) {
   const id = useId();
   const submit = useServerFn(submitOilGasEnquiry);
   const [pending, setPending] = useState(false);
@@ -32,8 +32,8 @@ export function OilGasEnquiryForm({ service }: { service: string }) {
     <section id="enquiry" className="border-t border-border bg-secondary/40">
       <div className="mx-auto grid w-full max-w-[1400px] gap-10 px-4 py-12 sm:px-5 sm:py-16 md:px-6 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:px-10">
         <div>
-          <h2 className="break-words font-display text-2xl uppercase leading-tight sm:text-3xl">Send an enquiry</h2>
-          <p className="mt-5 break-words text-lg font-semibold text-primary">{service}</p>
+          <h2 className="break-words font-display text-2xl uppercase leading-tight sm:text-3xl">{title}</h2>
+          <p className="mt-5 break-words text-lg font-semibold text-primary">{label ?? service}</p>
         </div>
         {result?.ok ? (
           <div role="status" className="space-y-5">

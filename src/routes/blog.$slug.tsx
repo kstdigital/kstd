@@ -4,7 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { getPublishedPost } from "@/lib/blog.functions";
-import { BLOG_KIND_LABELS, readingMinutes, sanitizeBlogHtml, type BlogKind } from "@/lib/blog";
+import { sanitizeBlogHtml } from "@/lib/blog";
+import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 
 const postQuery = (slug: string) =>
   queryOptions({ queryKey: ["blog", "post", slug], queryFn: () => getPublishedPost({ data: { slug } }) });
@@ -52,23 +53,19 @@ function BlogPost() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main>
-        <article className="mx-auto max-w-3xl px-4 py-12 md:px-6 md:py-16">
+        <article className="mx-auto max-w-3xl px-5 py-10 sm:py-12 md:px-6 md:py-16">
           <Link to="/blog" className="inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground hover:text-primary">
             <ArrowLeft className="h-4 w-4" aria-hidden /> All posts
           </Link>
-          <p className="mt-8 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
-            {BLOG_KIND_LABELS[post.kind as BlogKind] ?? post.kind}
-            {post.published_at && ` · ${new Date(post.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`}
-            {` · ${readingMinutes(post.body_html)} min read`}
-          </p>
-          <h1 className="mt-4 font-display text-3xl uppercase leading-[1] tracking-tight md:text-5xl">{post.title}</h1>
-          {post.author_name && <p className="mt-4 text-sm text-muted-foreground">By {post.author_name}</p>}
-          {post.cover_url && <img src={post.cover_url} alt="" className="mt-10 aspect-[16/9] w-full object-cover" />}
+          <h1 className="mt-8 break-words font-display text-[1.9rem] uppercase leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">{post.title}</h1>
+          {post.excerpt && <p className="mt-5 text-lg leading-relaxed text-muted-foreground md:text-xl">{post.excerpt}</p>}
+          {post.cover_url && <img src={post.cover_url} alt="" className="mt-8 aspect-[16/9] w-full object-cover md:mt-10" />}
           <div
-            className="blog-prose mt-10"
+            className="blog-prose mt-8 break-words md:mt-10"
             dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.body_html) }}
           />
         </article>
+        <OilGasEnquiryForm service="Contact us" title="Request a service" label="Tell us what you need and our team will reply to your email." />
       </main>
       <SiteFooter />
     </div>
