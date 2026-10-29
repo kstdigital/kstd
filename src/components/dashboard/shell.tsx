@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, ChevronDown, LockKeyhole, LogOut, Menu, Search, X } from "lucide-react";
+import { Bell, ChevronDown, LogOut, Menu, Search, X } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png";
 import { supabase } from "@/integrations/supabase/client";
 import { ROLE_LABELS, useRoles, useSession } from "@/hooks/use-session";
-import { NAV_ITEMS, canAccess } from "@/components/dashboard/nav";
+import { NAV_GROUPS, NAV_ITEMS, canAccess } from "@/components/dashboard/nav";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
