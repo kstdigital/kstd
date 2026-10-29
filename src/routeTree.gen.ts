@@ -75,6 +75,8 @@ import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as AdminDataRouteImport } from './routes/admin.data'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PortsIndexRouteImport } from './routes/ports.index'
 import { Route as PortsIdRouteImport } from './routes/ports.$id'
 import { Route as VesselsIndexRouteImport } from './routes/vessels.index'
@@ -417,6 +419,16 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortsIndexRoute = PortsIndexRouteImport.update({
   id: '/ports/',
   path: '/ports/',
@@ -515,8 +527,10 @@ export interface FileRoutesByFullPath {
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
   '/vessels/$id': typeof VesselsIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/ports/': typeof PortsIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
@@ -588,8 +602,10 @@ export interface FileRoutesByTo {
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
   '/vessels/$id': typeof VesselsIdRoute
+  '/blog': typeof BlogIndexRoute
   '/ports': typeof PortsIndexRoute
   '/vessels': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
@@ -663,8 +679,10 @@ export interface FileRoutesById {
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
   '/vessels/$id': typeof VesselsIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/ports/': typeof PortsIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
@@ -738,8 +756,10 @@ export interface FileRouteTypes {
     | '/support'
     | '/admin/data'
     | '/api/chat'
+    | '/blog/$slug'
     | '/ports/$id'
     | '/vessels/$id'
+    | '/blog/'
     | '/ports/'
     | '/vessels/'
     | '/api/public/ais-collect'
@@ -811,8 +831,10 @@ export interface FileRouteTypes {
     | '/support'
     | '/admin/data'
     | '/api/chat'
+    | '/blog/$slug'
     | '/ports/$id'
     | '/vessels/$id'
+    | '/blog'
     | '/ports'
     | '/vessels'
     | '/api/public/ais-collect'
@@ -885,8 +907,10 @@ export interface FileRouteTypes {
     | '/_authenticated/support'
     | '/admin/data'
     | '/api/chat'
+    | '/blog/$slug'
     | '/ports/$id'
     | '/vessels/$id'
+    | '/blog/'
     | '/ports/'
     | '/vessels/'
     | '/api/public/ais-collect'
@@ -946,8 +970,10 @@ export interface RootRouteChildren {
   WasteManagementServicesRoute: typeof WasteManagementServicesRoute
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   PortsIdRoute: typeof PortsIdRoute
   VesselsIdRoute: typeof VesselsIdRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   PortsIndexRoute: typeof PortsIndexRoute
   VesselsIndexRoute: typeof VesselsIndexRoute
   ApiPublicAisCollectRoute: typeof ApiPublicAisCollectRoute
@@ -1418,6 +1444,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ports/': {
       id: '/ports/'
       path: '/ports'
@@ -1553,8 +1593,10 @@ const rootRouteChildren: RootRouteChildren = {
   WasteManagementServicesRoute: WasteManagementServicesRoute,
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
   PortsIdRoute: PortsIdRoute,
   VesselsIdRoute: VesselsIdRoute,
+  BlogIndexRoute: BlogIndexRoute,
   PortsIndexRoute: PortsIndexRoute,
   VesselsIndexRoute: VesselsIndexRoute,
   ApiPublicAisCollectRoute: ApiPublicAisCollectRoute,
