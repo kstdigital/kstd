@@ -33,43 +33,40 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   };
 
   const nav = (
-    <nav className="flex flex-1 flex-col px-4 py-4">
-      <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-        Workspace
-      </p>
-      {NAV_ITEMS.map((item) => {
-        const active = pathname === item.to;
-        const available = canAccess(item, roles);
-        const Icon = item.icon;
-        if (!available) {
-          return (
-            <div
-              key={item.to}
-              title={`${item.label} is not included in your assigned role`}
-              className="mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-muted-foreground/45"
-            >
-              <Icon className="h-5 w-5 shrink-0" />
-              <span className="flex-1">{item.label}</span>
-              <LockKeyhole className="h-3.5 w-3.5" />
-            </div>
-          );
-        }
+    <nav className="flex flex-1 flex-col overflow-y-auto px-4 py-4">
+      {NAV_GROUPS.map((group) => {
+        const items = NAV_ITEMS.filter((item) => item.group === group && canAccess(item, roles));
+        if (!items.length) return null;
         return (
-          <Link
-            key={item.to}
-            to={item.to}
-            preload="intent"
-            onClick={() => setMenuOpen(false)}
-            className={cn(
-              "group mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition",
-              active
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            <Icon className="h-5 w-5 shrink-0" />
-            <span className="flex-1">{item.label}</span>
-          </Link>
+          <div key={group} className="mb-4">
+            {group !== "Overview" ? (
+              <p className="mb-1 px-3 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                {group}
+              </p>
+            ) : null}
+            {items.map((item) => {
+              const active = pathname === item.to;
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  preload="intent"
+                  onClick={() => setMenuOpen(false)}
+                  title={item.hint}
+                  className={cn(
+                    "group mb-0.5 flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition",
+                    active
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  )}
+                >
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <span className="flex-1">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
         );
       })}
     </nav>
