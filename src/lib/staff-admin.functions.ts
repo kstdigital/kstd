@@ -121,9 +121,10 @@ export const inviteStaffMember = createServerFn({ method: "POST" })
     return {
       ok: true as const,
       emailed: sent.sent,
+      credentials: { email: data.email, password },
       message: sent.sent
         ? `Invitation emailed to ${data.email}.`
-        : `Account created, but the invitation email failed: ${sent.error}`,
+        : `Account created. The email could not be sent, so share the sign-in details shown on screen.`,
     };
   });
 
@@ -144,7 +145,7 @@ export const resendStaffInvite = createServerFn({ method: "POST" })
       .select("email, full_name, role, user_id")
       .eq("email", data.email)
       .maybeSingle();
-    if (!invite?.user_id) return { ok: false as const, message: "That staff member was not found." };
+    if (!invite?.user_id) throw new Error("That staff member was not found.");
 
     const password = tempPassword();
     const { error } = await supabaseAdmin.auth.admin.updateUserById(invite.user_id, { password });
@@ -170,10 +171,12 @@ export const resendStaffInvite = createServerFn({ method: "POST" })
       .eq("email", invite.email);
 
     return {
-      ok: sent.sent,
+      ok: true as const,
+      emailed: sent.sent,
+      credentials: { email: invite.email, password },
       message: sent.sent
         ? `New invitation emailed to ${invite.email}.`
-        : `Password reset, but the email failed: ${sent.error}`,
+        : `New password set. The email could not be sent, so share the sign-in details shown on screen.`,
     };
   });
 

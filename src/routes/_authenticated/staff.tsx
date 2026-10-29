@@ -58,6 +58,7 @@ function StaffPage() {
   const revokeAll = useServerFn(revokeStaffMember);
 
   const [form, setForm] = useState({ email: "", full_name: "", role: "operations" as AppRole });
+  const [issued, setIssued] = useState<{ email: string; password: string } | null>(null);
   const [selected, setSelected] = useState({ userId: "", role: "operations" as AppRole });
 
   const { data, isLoading } = useQuery({
@@ -83,6 +84,7 @@ function StaffPage() {
     onSuccess: (result) => {
       if (result.emailed) toast.success(result.message);
       else toast.warning(result.message);
+      setIssued(result.credentials);
       setForm({ email: "", full_name: "", role: "operations" });
       refresh();
     },
@@ -92,7 +94,8 @@ function StaffPage() {
   const resendInvite = useMutation({
     mutationFn: async (email: string) => resend({ data: { email } }),
     onSuccess: (result) => {
-      result.ok ? toast.success(result.message) : toast.error(result.message);
+      result.emailed ? toast.success(result.message) : toast.warning(result.message);
+      setIssued(result.credentials);
       refresh();
     },
     onError: (error: Error) => toast.error(error.message),
@@ -174,7 +177,44 @@ function StaffPage() {
         />
       </div>
 
-      <Panel title="Invite a staff member">
+      {issued && (
+        <Panel title="Sign-in details to share">
+          <p className="text-sm text-muted-foreground">
+            Give these to the team member privately. This password is shown only once; they will
+            also need the code emailed to them each time they sign in.
+          </p>
+          <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-muted-foreground">Email</dt>
+              <dd className="font-medium">{issued.email}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                Temporary password
+              </dt>
+              <dd className="font-mono font-medium">{issued.password}</dd>
+            </div>
+          </dl>
+          <div className="mt-3 flex gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                void navigator.clipboard
+                  .writeText(`Email: ${issued.email}\nTemporary password: ${issued.password}\nSign in: ${window.location.origin}/auth`)
+                  .then(() => toast.success("Copied"));
+              }}
+            >
+              Copy details
+            </Button>
+            <Button type="button" variant="ghost" onClick={() => setIssued(null)}>
+              Done
+            </Button>
+          </div>
+        </Panel>
+      )}
+
+      <Panel title="Create a staff account">
         <form
           className="grid gap-3 sm:grid-cols-4"
           onSubmit={(e) => {
@@ -221,13 +261,13 @@ function StaffPage() {
           </div>
           <div className="flex items-end">
             <Button type="submit" disabled={sendInvite.isPending}>
-              {sendInvite.isPending ? "Sending…" : "Send invitation"}
+              {sendInvite.isPending ? "Creating…" : "Create account"}
             </Button>
           </div>
         </form>
         <p className="mt-3 text-xs text-muted-foreground">
-          The invitation email contains their sign-in address and a temporary password. They still
-          need the emailed 6-digit code each time they sign in.
+          Creates the account with the chosen role and emails a temporary password. The sign-in
+          details also appear here so you can share them if the email doesn't arrive.
         </p>
       </Panel>
 
