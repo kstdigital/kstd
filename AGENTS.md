@@ -17,3 +17,4 @@
 - Public tracking refreshes only the minimal tracking and timeline RPC projections; never subscribe public visitors directly to internal shipment tables.
 - The staff dashboard shows read-only counts and attention summaries; detailed editing stays in the owning module so the home view does not duplicate worklists.
 - Public service and Contact page enquiries share a validated form and server action, storing in service_requests with service context so existing staff queues remain the single enquiry workspace; Contact owner notifications run server-side after saving through the existing email provider, and delivery failures never lose the saved enquiry.
+- Blog posts live in blog_posts; public pages read published rows through a server function using the publishable client, and all post HTML is sanitized with sanitizeBlogHtml on save and on render, because staff-written HTML is shown to public visitors.

@@ -69,12 +69,15 @@ import { Route as AuthenticatedLiveRouteImport } from './routes/_authenticated/l
 import { Route as AuthenticatedLiveChatsRouteImport } from './routes/_authenticated/live-chats'
 import { Route as AuthenticatedMarketingRouteImport } from './routes/_authenticated/marketing'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedPostsRouteImport } from './routes/_authenticated/posts'
 import { Route as AuthenticatedQuotesRouteImport } from './routes/_authenticated/quotes'
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as AdminDataRouteImport } from './routes/admin.data'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PortsIndexRouteImport } from './routes/ports.index'
 import { Route as PortsIdRouteImport } from './routes/ports.$id'
 import { Route as VesselsIndexRouteImport } from './routes/vessels.index'
@@ -387,6 +390,11 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPostsRoute = AuthenticatedPostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedQuotesRoute = AuthenticatedQuotesRouteImport.update({
   id: '/quotes',
   path: '/quotes',
@@ -415,6 +423,16 @@ const AdminDataRoute = AdminDataRouteImport.update({
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortsIndexRoute = PortsIndexRouteImport.update({
@@ -509,14 +527,17 @@ export interface FileRoutesByFullPath {
   '/live-chats': typeof AuthenticatedLiveChatsRoute
   '/marketing': typeof AuthenticatedMarketingRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/posts': typeof AuthenticatedPostsRoute
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
   '/vessels/$id': typeof VesselsIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/ports/': typeof PortsIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
@@ -582,14 +603,17 @@ export interface FileRoutesByTo {
   '/live-chats': typeof AuthenticatedLiveChatsRoute
   '/marketing': typeof AuthenticatedMarketingRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/posts': typeof AuthenticatedPostsRoute
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
   '/vessels/$id': typeof VesselsIdRoute
+  '/blog': typeof BlogIndexRoute
   '/ports': typeof PortsIndexRoute
   '/vessels': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
@@ -657,14 +681,17 @@ export interface FileRoutesById {
   '/_authenticated/live-chats': typeof AuthenticatedLiveChatsRoute
   '/_authenticated/marketing': typeof AuthenticatedMarketingRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/posts': typeof AuthenticatedPostsRoute
   '/_authenticated/quotes': typeof AuthenticatedQuotesRoute
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
   '/vessels/$id': typeof VesselsIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/ports/': typeof PortsIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
@@ -732,14 +759,17 @@ export interface FileRouteTypes {
     | '/live-chats'
     | '/marketing'
     | '/onboarding'
+    | '/posts'
     | '/quotes'
     | '/shipments'
     | '/staff'
     | '/support'
     | '/admin/data'
     | '/api/chat'
+    | '/blog/$slug'
     | '/ports/$id'
     | '/vessels/$id'
+    | '/blog/'
     | '/ports/'
     | '/vessels/'
     | '/api/public/ais-collect'
@@ -805,14 +835,17 @@ export interface FileRouteTypes {
     | '/live-chats'
     | '/marketing'
     | '/onboarding'
+    | '/posts'
     | '/quotes'
     | '/shipments'
     | '/staff'
     | '/support'
     | '/admin/data'
     | '/api/chat'
+    | '/blog/$slug'
     | '/ports/$id'
     | '/vessels/$id'
+    | '/blog'
     | '/ports'
     | '/vessels'
     | '/api/public/ais-collect'
@@ -879,14 +912,17 @@ export interface FileRouteTypes {
     | '/_authenticated/live-chats'
     | '/_authenticated/marketing'
     | '/_authenticated/onboarding'
+    | '/_authenticated/posts'
     | '/_authenticated/quotes'
     | '/_authenticated/shipments'
     | '/_authenticated/staff'
     | '/_authenticated/support'
     | '/admin/data'
     | '/api/chat'
+    | '/blog/$slug'
     | '/ports/$id'
     | '/vessels/$id'
+    | '/blog/'
     | '/ports/'
     | '/vessels/'
     | '/api/public/ais-collect'
@@ -946,8 +982,10 @@ export interface RootRouteChildren {
   WasteManagementServicesRoute: typeof WasteManagementServicesRoute
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   PortsIdRoute: typeof PortsIdRoute
   VesselsIdRoute: typeof VesselsIdRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   PortsIndexRoute: typeof PortsIndexRoute
   VesselsIndexRoute: typeof VesselsIndexRoute
   ApiPublicAisCollectRoute: typeof ApiPublicAisCollectRoute
@@ -1376,6 +1414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/posts': {
+      id: '/_authenticated/posts'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof AuthenticatedPostsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/quotes': {
       id: '/_authenticated/quotes'
       path: '/quotes'
@@ -1416,6 +1461,20 @@ declare module '@tanstack/react-router' {
       path: '/api/chat'
       fullPath: '/api/chat'
       preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ports/': {
@@ -1474,6 +1533,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLiveChatsRoute: typeof AuthenticatedLiveChatsRoute
   AuthenticatedMarketingRoute: typeof AuthenticatedMarketingRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedPostsRoute: typeof AuthenticatedPostsRoute
   AuthenticatedQuotesRoute: typeof AuthenticatedQuotesRoute
   AuthenticatedShipmentsRoute: typeof AuthenticatedShipmentsRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
@@ -1491,6 +1551,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLiveChatsRoute: AuthenticatedLiveChatsRoute,
   AuthenticatedMarketingRoute: AuthenticatedMarketingRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedPostsRoute: AuthenticatedPostsRoute,
   AuthenticatedQuotesRoute: AuthenticatedQuotesRoute,
   AuthenticatedShipmentsRoute: AuthenticatedShipmentsRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
@@ -1553,8 +1614,10 @@ const rootRouteChildren: RootRouteChildren = {
   WasteManagementServicesRoute: WasteManagementServicesRoute,
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
   PortsIdRoute: PortsIdRoute,
   VesselsIdRoute: VesselsIdRoute,
+  BlogIndexRoute: BlogIndexRoute,
   PortsIndexRoute: PortsIndexRoute,
   VesselsIndexRoute: VesselsIndexRoute,
   ApiPublicAisCollectRoute: ApiPublicAisCollectRoute,
