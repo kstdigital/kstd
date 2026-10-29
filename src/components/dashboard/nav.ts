@@ -9,6 +9,7 @@ import {
   UserCog,
   Rocket,
   Upload,
+  Newspaper,
   KeyRound,
   MessagesSquare,
 } from "lucide-react";
@@ -29,7 +30,8 @@ export type NavItem = {
     | "/marketing"
     | "/staff"
     | "/import"
-    | "/ai-settings";
+    | "/ai-settings"
+    | "/posts";
   label: string;
   hint: string;
   icon: typeof Ship;
@@ -37,8 +39,8 @@ export type NavItem = {
   group: NavGroup;
 };
 
-export type NavGroup = "Overview" | "Clients & jobs" | "Messages" | "Money" | "Settings";
-export const NAV_GROUPS: NavGroup[] = ["Overview", "Clients & jobs", "Messages", "Money", "Settings"];
+export type NavGroup = "Overview" | "Clients & jobs" | "Messages" | "Website" | "Money" | "Settings";
+export const NAV_GROUPS: NavGroup[] = ["Overview", "Clients & jobs", "Messages", "Website", "Money", "Settings"];
 
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -112,6 +114,14 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Megaphone,
     roles: ["content_manager", "customer_service", "finance"],
     group: "Messages",
+  },
+  {
+    to: "/posts",
+    label: "Blog",
+    hint: "Articles, stories & blogs",
+    icon: Newspaper,
+    roles: "all",
+    group: "Website",
   },
   {
     to: "/import",
