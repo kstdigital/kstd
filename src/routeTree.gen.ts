@@ -69,6 +69,7 @@ import { Route as AuthenticatedLiveRouteImport } from './routes/_authenticated/l
 import { Route as AuthenticatedLiveChatsRouteImport } from './routes/_authenticated/live-chats'
 import { Route as AuthenticatedMarketingRouteImport } from './routes/_authenticated/marketing'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedPostsRouteImport } from './routes/_authenticated/posts'
 import { Route as AuthenticatedQuotesRouteImport } from './routes/_authenticated/quotes'
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
@@ -389,6 +390,11 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPostsRoute = AuthenticatedPostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedQuotesRoute = AuthenticatedQuotesRouteImport.update({
   id: '/quotes',
   path: '/quotes',
@@ -521,6 +527,7 @@ export interface FileRoutesByFullPath {
   '/live-chats': typeof AuthenticatedLiveChatsRoute
   '/marketing': typeof AuthenticatedMarketingRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/posts': typeof AuthenticatedPostsRoute
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
@@ -596,6 +603,7 @@ export interface FileRoutesByTo {
   '/live-chats': typeof AuthenticatedLiveChatsRoute
   '/marketing': typeof AuthenticatedMarketingRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/posts': typeof AuthenticatedPostsRoute
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
@@ -673,6 +681,7 @@ export interface FileRoutesById {
   '/_authenticated/live-chats': typeof AuthenticatedLiveChatsRoute
   '/_authenticated/marketing': typeof AuthenticatedMarketingRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/posts': typeof AuthenticatedPostsRoute
   '/_authenticated/quotes': typeof AuthenticatedQuotesRoute
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
@@ -750,6 +759,7 @@ export interface FileRouteTypes {
     | '/live-chats'
     | '/marketing'
     | '/onboarding'
+    | '/posts'
     | '/quotes'
     | '/shipments'
     | '/staff'
@@ -825,6 +835,7 @@ export interface FileRouteTypes {
     | '/live-chats'
     | '/marketing'
     | '/onboarding'
+    | '/posts'
     | '/quotes'
     | '/shipments'
     | '/staff'
@@ -901,6 +912,7 @@ export interface FileRouteTypes {
     | '/_authenticated/live-chats'
     | '/_authenticated/marketing'
     | '/_authenticated/onboarding'
+    | '/_authenticated/posts'
     | '/_authenticated/quotes'
     | '/_authenticated/shipments'
     | '/_authenticated/staff'
@@ -1402,6 +1414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/posts': {
+      id: '/_authenticated/posts'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof AuthenticatedPostsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/quotes': {
       id: '/_authenticated/quotes'
       path: '/quotes'
@@ -1514,6 +1533,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLiveChatsRoute: typeof AuthenticatedLiveChatsRoute
   AuthenticatedMarketingRoute: typeof AuthenticatedMarketingRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedPostsRoute: typeof AuthenticatedPostsRoute
   AuthenticatedQuotesRoute: typeof AuthenticatedQuotesRoute
   AuthenticatedShipmentsRoute: typeof AuthenticatedShipmentsRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
@@ -1531,6 +1551,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLiveChatsRoute: AuthenticatedLiveChatsRoute,
   AuthenticatedMarketingRoute: AuthenticatedMarketingRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedPostsRoute: AuthenticatedPostsRoute,
   AuthenticatedQuotesRoute: AuthenticatedQuotesRoute,
   AuthenticatedShipmentsRoute: AuthenticatedShipmentsRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
