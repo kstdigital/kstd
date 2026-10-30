@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { oilGasEnquirySchema } from "@/lib/oilgas-enquiry";
 import { submitOilGasEnquiry } from "@/lib/oilgas-enquiry.functions";
 
-export function OilGasEnquiryForm({ service, label, title = "Send an enquiry" }: { service: string; label?: string; title?: string }) {
+export function OilGasEnquiryForm({ service, label, blogPostId, title = "Send an enquiry" }: { service: string; label?: string; blogPostId?: string; title?: string }) {
   const id = useId();
   const submit = useServerFn(submitOilGasEnquiry);
   const [pending, setPending] = useState(false);
@@ -17,7 +17,7 @@ export function OilGasEnquiryForm({ service, label, title = "Send an enquiry" }:
     event.preventDefault();
     if (pending) return;
     const fields = new FormData(event.currentTarget);
-    const parsed = oilGasEnquirySchema.safeParse({ service, ...Object.fromEntries(fields) });
+    const parsed = oilGasEnquirySchema.safeParse({ service, blogPostId, ...Object.fromEntries(fields) });
     if (!parsed.success) {
       setResult({ ok: false, message: parsed.error.issues[0]?.message ?? "Please check your details." });
       return;

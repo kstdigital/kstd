@@ -6,6 +6,13 @@ export const submitOilGasEnquiry = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.website) return { ok: false, message: "Please try again." };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    let blog: { id: string; title: string; slug: string } | undefined;
+    if (data.blogPostId) {
+      const { data: post, error: postError } = await supabaseAdmin.from("blog_posts")
+        .select("id, title, slug").eq("id", data.blogPostId).eq("status", "published").single();
+      if (postError || !post) return { ok: false, message: "This article is no longer available. Please contact us directly." };
+      blog = post;
+    }
     const { count, error: limitError } = await supabaseAdmin.from("service_requests")
       .select("id", { count: "exact", head: true })
       .eq("contact_email", data.email)
@@ -13,13 +20,13 @@ export const submitOilGasEnquiry = createServerFn({ method: "POST" })
     if (limitError) return { ok: false, message: "We could not submit your enquiry. Please try again." };
     if ((count ?? 0) >= 5) return { ok: false, message: "Too many enquiries. Please wait 15 minutes before trying again." };
     const { data: saved, error } = await supabaseAdmin.from("service_requests")
-      .insert(enquiryRecord(data)).select("id, request_number").single();
+      .insert(enquiryRecord(data, blog)).select("id, request_number").single();
     if (error || !saved) return { ok: false, message: "We could not save your enquiry. Please try again." };
     if (data.service === "Contact us") {
       let emailSent = false;
       try {
         const { notifyContactEnquiry } = await import("./contact-enquiry-email.server");
-        const notification = await notifyContactEnquiry(data, saved.request_number);
+        const notification = await notifyContactEnquiry(data, saved.request_number, blog);
         emailSent = notification.sent;
         if (!notification.sent) console.error("Contact enquiry notification failed", notification.reason);
       } catch {

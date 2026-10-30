@@ -117,6 +117,8 @@
 - [ ] kingshippingtradings.com/track currently serves a hosting "This Page Does Not Exist" page — the live deployment needs republishing so the domain serves the current site
 
 ## Blog (Oct 29)
+- [ ] Store article-specific enquiries and show their source and article filter in Requests & quotes
+- [ ] Refine desktop article layout and verify a real form submission
 - [x] Staff Blog page with full editor, drafts/publish, cover image
 - [x] Public /blog list + article pages, menu, footer, sitemap
 - [ ] Verify writing & publishing while signed in
