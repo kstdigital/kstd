@@ -18,4 +18,4 @@
 - The staff dashboard shows read-only counts and attention summaries; detailed editing stays in the owning module so the home view does not duplicate worklists.
 - Public service and Contact page enquiries share a validated form and server action, storing in service_requests with service context so existing staff queues remain the single enquiry workspace; Contact owner notifications run server-side after saving through the existing email provider, and delivery failures never lose the saved enquiry.
 - Blog posts live in blog_posts; public pages read published rows through a server function using the publishable client, and all post HTML is sanitized with sanitizeBlogHtml on save and on render, because staff-written HTML is shown to public visitors.
-- Blog article request forms reuse the shared Contact enquiry action, so submissions enter the existing staff queue without introducing a separate workflow.
+- Blog article request forms reuse the shared enquiry action with a post ID; the server resolves only published article titles/slugs and saves them in request details, so article-specific leads remain in the existing permission-scoped staff queue.

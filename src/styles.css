@@ -204,4 +204,6 @@
   & blockquote { border-left: 4px solid var(--color-primary); padding-left: 1em; margin: 1.5em 0; font-style: italic; color: var(--color-muted-foreground); }
   & img { max-width: 100%; height: auto; margin: 1.5em 0; }
   & hr { margin: 2em 0; border-color: var(--color-border); }
+  & p:empty { display: none; }
+  & p:has(> br:only-child) { display: none; }
 }
