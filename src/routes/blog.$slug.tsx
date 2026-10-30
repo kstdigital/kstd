@@ -53,18 +53,18 @@ function BlogPost() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main>
-        <article className="mx-auto max-w-3xl px-5 py-10 sm:py-12 md:px-6 md:py-16">
+        <article className="mx-auto max-w-6xl px-5 py-10 sm:py-12 md:px-8 md:py-16">
           <Link to="/blog" className="inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground hover:text-primary">
             <ArrowLeft className="h-4 w-4" aria-hidden /> All posts
           </Link>
-          <h1 className="mt-8 break-words font-display text-[1.9rem] uppercase leading-[1.05] tracking-normal sm:text-4xl md:text-5xl">{post.title}</h1>
-          {post.cover_url && <img src={post.cover_url} alt="" className="mt-8 aspect-[16/9] w-full object-cover md:mt-10" />}
+          <h1 className="mt-8 max-w-5xl break-words font-display text-[1.9rem] uppercase leading-[1.1] tracking-normal sm:text-4xl md:text-5xl lg:text-6xl">{post.title}</h1>
+          {post.cover_url && <img src={post.cover_url} alt="" className="mt-8 aspect-[16/9] w-full object-cover md:mt-10 md:aspect-[2/1]" />}
           <div
-            className="blog-prose mt-8 break-words md:mt-10"
+            className="blog-prose mx-auto mt-8 max-w-3xl break-words md:mt-14"
             dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.body_html) }}
           />
         </article>
-        <OilGasEnquiryForm service="Contact us" title="Request a service" label="Tell us what you need and our team will reply to your email." />
+        <OilGasEnquiryForm key={post.id} service="Contact us" blogPostId={post.id} title="Request a service" label={post.title} />
       </main>
       <SiteFooter />
     </div>

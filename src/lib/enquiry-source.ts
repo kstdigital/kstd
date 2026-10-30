@@ -20,6 +20,12 @@ export function enquiryPage(service: string): string | null {
 export function enquirySource(request: { source: string; service_type: string; details?: unknown }) {
   const parsed = z.record(z.unknown()).safeParse(request.details);
   const details = parsed.success ? parsed.data : {};
+  if (request.source === "website" && typeof details["blog_post_id"] === "string"
+    && z.string().uuid().safeParse(details["blog_post_id"]).success
+    && typeof details["blog_slug"] === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(details["blog_slug"])
+    && typeof details["blog_title"] === "string") {
+    return { service: details["blog_title"], division: "Blog", page: `/blog/${details["blog_slug"]}`, channel: "Website" };
+  }
   const service = typeof details["subject"] === "string" && enquiryPage(details["subject"])
     ? details["subject"] : serviceTitle(request.service_type);
   const page = request.source === "website" ? enquiryPage(service) ?? "/request" : null;

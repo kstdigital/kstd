@@ -31,6 +31,7 @@ export function serviceDivision(service: string) {
 
 export const oilGasEnquirySchema = z.object({
   service: z.enum(ALL_SERVICES),
+  blogPostId: z.string().uuid().optional(),
   name: z.string().trim().min(2, "Please enter your name.").max(120),
   email: z.string().trim().email("Please enter a valid email address.").max(255).transform((v) => v.toLowerCase()),
   phone: z.string().trim().max(40).default(""),
@@ -39,11 +40,12 @@ export const oilGasEnquirySchema = z.object({
   website: z.string().max(200).default(""),
 });
 
-export function enquiryRecord(data: z.infer<typeof oilGasEnquirySchema>) {
+export function enquiryRecord(data: z.infer<typeof oilGasEnquirySchema>, blog?: { id: string; title: string; slug: string }) {
   return {
-    service_type: "general", subject: `${data.service} — Enquiry`,
+    service_type: "general", subject: blog ? `${blog.title} — Service enquiry` : `${data.service} — Enquiry`,
     description: data.message,
-    details: { subject: data.service, message: data.message, division: serviceDivision(data.service) },
+    details: { subject: data.service, message: data.message, division: blog ? "Blog" : serviceDivision(data.service),
+      ...(blog ? { blog_post_id: blog.id, blog_title: blog.title, blog_slug: blog.slug } : {}) },
     contact_name: data.name, contact_email: data.email,
     contact_phone: data.phone || null, contact_company: data.company || null,
     source: "website", priority: "normal", status: "open", follow_up_stage: "new",

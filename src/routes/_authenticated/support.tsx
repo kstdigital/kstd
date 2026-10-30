@@ -96,6 +96,7 @@ function SupportPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [serviceFilter, setServiceFilter] = useState("all");
   const [replyFilter, setReplyFilter] = useState("all");
+  const [articleFilter, setArticleFilter] = useState("all");
   const [tab, setTab] = useState<"queue" | "log">("queue");
   const [form, setForm] = useState({
     customer_id: "",
@@ -206,7 +207,17 @@ function SupportPage() {
     return out;
   }, [replyMessages]);
 
-  const visible = filterRequests(requests, queue, serviceFilter, stageFilter).filter(
+  const articles = new Map<string, string>();
+  for (const request of requests) {
+    const details = request.details as Record<string, unknown> | null;
+    if (enquirySource(request).division === "Blog" && typeof details?.["blog_post_id"] === "string" && typeof details["blog_title"] === "string") {
+      articles.set(details["blog_post_id"], details["blog_title"]);
+    }
+  }
+  const visible = filterRequests(requests, queue, serviceFilter, stageFilter).filter((r) => {
+    const details = r.details as Record<string, unknown> | null;
+    return articleFilter === "all" || (enquirySource(r).division === "Blog" && (articleFilter === "blog" || details?.["blog_post_id"] === articleFilter));
+  }).filter(
     (r) => replyFilter === "all" || (replySummaries.get(r.id)?.state ?? "not_replied") === replyFilter,
   );
 
@@ -264,6 +275,14 @@ function SupportPage() {
             <SelectContent>
               <SelectItem value="all">All follow-up stages</SelectItem>
               {FOLLOW_UP_STAGES.map((stage) => <SelectItem key={stage.id} value={stage.id}>{stage.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={articleFilter} onValueChange={(value) => { setArticleFilter(value); setOpenId(null); }}>
+            <SelectTrigger aria-label="Blog article filter" className="h-9 w-56"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All articles & services</SelectItem>
+              <SelectItem value="blog">All blog enquiries</SelectItem>
+              {[...articles].map(([id, title]) => <SelectItem key={id} value={id}>{title}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={replyFilter} onValueChange={setReplyFilter}>

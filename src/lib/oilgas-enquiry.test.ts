@@ -25,6 +25,18 @@ test("Contact us enquiries enter Requests & quotes with their contact details", 
 test("Contact us owner notifications use the confirmed operations inbox", () => {
   strictEqual(CONTACT_ENQUIRY_INBOX, "ops@kingshippingtradings.com");
 });
+test("each blog lead retains the exact article identity in Requests & quotes", () => {
+  const blog = { id: "2e3b6615-fb28-4b9a-a388-66a246f02f36", title: "Ship Husbandry", slug: "ship-husbandry" };
+  const data = oilGasEnquirySchema.parse({ service: "Contact us", blogPostId: blog.id, name: "Test Client", email: "client@example.com", message: "Please quote for our vessel." });
+  const row = enquiryRecord(data, blog);
+  strictEqual(row.subject, "Ship Husbandry — Service enquiry");
+  strictEqual(row.details.blog_post_id, blog.id);
+  strictEqual(row.details.blog_title, blog.title);
+  strictEqual(row.details.blog_slug, blog.slug);
+  strictEqual(row.details.division, "Blog");
+  strictEqual(row.source, "website");
+  strictEqual(row.status, "open");
+});
 test("invalid service names and email addresses cannot be submitted", () => {
   strictEqual(oilGasEnquirySchema.safeParse({ service: "Unknown", name: "Test", email: "client@example.com", message: "Please quote our project." }).success, false);
   strictEqual(oilGasEnquirySchema.safeParse({ service: "Equipment Supply", name: "Test", email: "invalid", message: "Please quote our project." }).success, false);
