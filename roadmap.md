@@ -120,3 +120,5 @@
 - [x] Staff Blog page with full editor, drafts/publish, cover image
 - [x] Public /blog list + article pages, menu, footer, sitemap
 - [ ] Verify writing & publishing while signed in
+- [x] Hide article type, date, reading time and author; add the shared services request form at the end
+- [x] Verify a real published article and request form at desktop, 390px and 320px phone widths without page overflow
