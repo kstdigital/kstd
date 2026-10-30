@@ -14,3 +14,9 @@ test("Contact us and legacy maritime enquiries have correct source pages", () =>
   strictEqual(enquiryPage("Crew Change & Transportation"), "/crew-change-transportation");
   strictEqual(enquiryPage("https://untrusted.example"), null);
 });
+test("blog enquiries link to their article rather than the Contact page", () => {
+  const source = enquirySource({ source: "website", service_type: "general", details: { subject: "Contact us", blog_post_id: "2e3b6615-fb28-4b9a-a388-66a246f02f36", blog_title: "Ship Husbandry", blog_slug: "ship-husbandry" } });
+  strictEqual(source.division, "Blog");
+  strictEqual(source.service, "Ship Husbandry");
+  strictEqual(source.page, "/blog/ship-husbandry");
+});
