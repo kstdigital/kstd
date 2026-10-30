@@ -57,8 +57,7 @@ function BlogPost() {
           <Link to="/blog" className="inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground hover:text-primary">
             <ArrowLeft className="h-4 w-4" aria-hidden /> All posts
           </Link>
-          <h1 className="mt-8 break-words font-display text-[1.9rem] uppercase leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">{post.title}</h1>
-          {post.excerpt && <p className="mt-5 text-lg leading-relaxed text-muted-foreground md:text-xl">{post.excerpt}</p>}
+          <h1 className="mt-8 break-words font-display text-[1.9rem] uppercase leading-[1.05] tracking-normal sm:text-4xl md:text-5xl">{post.title}</h1>
           {post.cover_url && <img src={post.cover_url} alt="" className="mt-8 aspect-[16/9] w-full object-cover md:mt-10" />}
           <div
             className="blog-prose mt-8 break-words md:mt-10"
