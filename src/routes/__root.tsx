@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SupportChat } from "@/components/support-chat";
+import { BrochurePopup } from "@/components/site/brochure-popup";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -180,6 +181,7 @@ function RootComponent() {
       <Outlet />
       <Toaster richColors position="top-center" />
       {!isMarine && <SupportChat />}
+      {!isMarine && <BrochurePopup />}
     </QueryClientProvider>
   );
 }
