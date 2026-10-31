@@ -117,8 +117,9 @@
 - [ ] kingshippingtradings.com/track currently serves a hosting "This Page Does Not Exist" page — the live deployment needs republishing so the domain serves the current site
 
 ## Blog (Oct 29)
-- [ ] Store article-specific enquiries and show their source and article filter in Requests & quotes
-- [ ] Refine desktop article layout and verify a real form submission
+- [x] Store article-specific enquiries and show their source and article filter in Requests & quotes
+- [x] Refine desktop article layout; verify at 1280px, 1920px and phone width; submit REQ-1112, confirm saved article identity, then remove only the test enquiry
+- [ ] Verify article filter and saved enquiry in signed-in workspace — blocked: external Supabase has no available staff test session
 - [x] Staff Blog page with full editor, drafts/publish, cover image
 - [x] Public /blog list + article pages, menu, footer, sitemap
 - [ ] Verify writing & publishing while signed in
