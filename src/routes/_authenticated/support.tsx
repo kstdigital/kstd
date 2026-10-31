@@ -97,7 +97,7 @@ function SupportPage() {
   const [serviceFilter, setServiceFilter] = useState("all");
   const [replyFilter, setReplyFilter] = useState("all");
   const [articleFilter, setArticleFilter] = useState("all");
-  const [tab, setTab] = useState<"queue" | "log">("queue");
+  const [tab, setTab] = useState<"queue" | "follow" | "log">("queue");
   const [form, setForm] = useState({
     customer_id: "",
     service_type: "general",
@@ -251,9 +251,58 @@ function SupportPage() {
         onChange={setTab}
         tabs={[
           { id: "queue" as const, label: "Request queue", hint: "Enquiries, quotes & replies" },
+          { id: "follow" as const, label: "Follow-ups", hint: "Who you've replied to" },
           { id: "log" as const, label: "Log a request or quote", hint: "Add one by hand" },
         ]}
       />
+
+      {tab === "follow" && (
+        <div className="grid gap-4 lg:grid-cols-3">
+          {([
+            ["not_replied", "Not replied yet", "No email sent to the client"],
+            ["awaiting_staff", "Client replied", "Waiting for your answer"],
+            ["replied", "Replied", "You've answered — track the outcome"],
+          ] as const).map(([state, title, hint]) => {
+            const items = requests.filter((r) => (replySummaries.get(r.id)?.state ?? "not_replied") === state && r.follow_up_stage !== "resolved" && r.follow_up_stage !== "lost");
+            return (
+              <Panel key={state} title={`${title} (${items.length})`}>
+                <p className="-mt-2 mb-3 text-xs text-muted-foreground">{hint}</p>
+                {items.length === 0 ? <EmptyState message="Nothing here — all caught up." /> : (
+                  <ul className="space-y-3">
+                    {items.map((r) => {
+                      const src = enquirySource(r);
+                      const summary = replySummaries.get(r.id) ?? replyStatus([]);
+                      return (
+                        <li key={r.id} className="border border-border p-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="min-w-0 text-sm font-semibold">{r.subject}</p>
+                            <span className="shrink-0 text-xs text-muted-foreground">{r.request_number}</span>
+                          </div>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {r.contact_name ?? r.customers?.company_name ?? "Unknown"} · {src.division}{src.service ? ` · ${src.service}` : ""}
+                          </p>
+                          <p className="text-xs text-muted-foreground">Received {new Date(r.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</p>
+                          {state !== "not_replied" && <div className="mt-2"><ReplyBadge summary={summary} /></div>}
+                          <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <Select value={r.follow_up_stage ?? "new"} onValueChange={(v) => patchRequest.mutate({ id: r.id, follow_up_stage: v })}>
+                              <SelectTrigger className="h-8 w-full text-xs sm:w-56"><SelectValue /></SelectTrigger>
+                              <SelectContent>
+                                {FOLLOW_UP_STAGES.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
+                              </SelectContent>
+                            </Select>
+                            <Button size="sm" variant="outline" className="h-8" onClick={() => { setTab("queue"); setOpenId(r.id); }}>View &amp; reply</Button>
+                          </div>
+                          {r.follow_up_at && <p className="mt-2 text-xs text-muted-foreground">Status updated {new Date(r.follow_up_at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </Panel>
+            );
+          })}
+        </div>
+      )}
 
       {tab === "queue" && (
       <Panel
