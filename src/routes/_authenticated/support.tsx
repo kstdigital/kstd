@@ -267,7 +267,7 @@ function SupportPage() {
             return (
               <Panel key={state} title={`${title} (${items.length})`}>
                 <p className="-mt-2 mb-3 text-xs text-muted-foreground">{hint}</p>
-                {items.length === 0 ? <EmptyState title="Nothing here" description="All caught up." /> : (
+                {items.length === 0 ? <EmptyState message="Nothing here — all caught up." /> : (
                   <ul className="space-y-3">
                     {items.map((r) => {
                       const src = enquirySource(r);
