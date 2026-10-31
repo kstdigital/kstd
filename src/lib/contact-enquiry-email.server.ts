@@ -14,7 +14,8 @@ export async function notifyContactEnquiry(
     sender: "ops",
     subject: `${blog ? "Blog service" : "Contact us"} enquiry — ${requestNumber}`,
     html: reminderHtml([
-      `New Contact us enquiry — ${requestNumber}`,
+      `New ${blog ? "Blog" : "Contact us"} enquiry — ${requestNumber}`,
+      ...(blog ? [`Service: ${data.service}`] : []),
       ...(blog ? [`Article: ${blog.title}\nPage: /blog/${blog.slug}`] : []),
       `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "Not provided"}\nPhone: ${data.phone || "Not provided"}`,
       data.message,

@@ -22,7 +22,7 @@ export const submitOilGasEnquiry = createServerFn({ method: "POST" })
     const { data: saved, error } = await supabaseAdmin.from("service_requests")
       .insert(enquiryRecord(data, blog)).select("id, request_number").single();
     if (error || !saved) return { ok: false, message: "We could not save your enquiry. Please try again." };
-    if (data.service === "Contact us") {
+    if (data.service === "Contact us" || blog) {
       let emailSent = false;
       try {
         const { notifyContactEnquiry } = await import("./contact-enquiry-email.server");
