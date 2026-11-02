@@ -1,4 +1,5 @@
 import { DeleteButton } from "@/components/dashboard/delete-button";
+import { BrochureActivity } from "@/components/dashboard/brochure-activity";
 import { ClaimButton } from "@/components/dashboard/claim-button";
 import { Fragment, useMemo, useState } from "react";
 import { replyStatus, type ReplyMessage, type ReplySummary } from "@/lib/reply-status";
@@ -97,7 +98,7 @@ function SupportPage() {
   const [serviceFilter, setServiceFilter] = useState("all");
   const [replyFilter, setReplyFilter] = useState("all");
   const [articleFilter, setArticleFilter] = useState("all");
-  const [tab, setTab] = useState<"queue" | "follow" | "log">("queue");
+  const [tab, setTab] = useState<"queue" | "follow" | "log" | "brochure">("queue");
   const [form, setForm] = useState({
     customer_id: "",
     service_type: "general",
@@ -252,9 +253,12 @@ function SupportPage() {
         tabs={[
           { id: "queue" as const, label: "Request queue", hint: "Enquiries, quotes & replies" },
           { id: "follow" as const, label: "Follow-ups", hint: "Who you've replied to" },
+          { id: "brochure" as const, label: "Brochure activity", hint: "Pop-up views & downloads" },
           { id: "log" as const, label: "Log a request or quote", hint: "Add one by hand" },
         ]}
       />
+
+      {tab === "brochure" && <BrochureActivity />}
 
       {tab === "follow" && (
         <div className="grid gap-4 lg:grid-cols-3">
