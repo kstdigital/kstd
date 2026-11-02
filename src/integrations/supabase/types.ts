@@ -125,6 +125,33 @@ export type Database = {
         }
         Relationships: []
       }
+      brochure_visits: {
+        Row: {
+          created_at: string
+          downloaded_at: string | null
+          id: string
+          source_page: string
+          updated_at: string
+          viewed_at: string
+        }
+        Insert: {
+          created_at?: string
+          downloaded_at?: string | null
+          id: string
+          source_page: string
+          updated_at?: string
+          viewed_at?: string
+        }
+        Update: {
+          created_at?: string
+          downloaded_at?: string | null
+          id?: string
+          source_page?: string
+          updated_at?: string
+          viewed_at?: string
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           created_at: string
@@ -1397,6 +1424,10 @@ export type Database = {
       }
       recalc_invoice_total: {
         Args: { p_invoice_id: string }
+        Returns: undefined
+      }
+      record_brochure_activity: {
+        Args: { p_event: string; p_offer_id: string; p_source_page: string }
         Returns: undefined
       }
       shipment_timeline: {
