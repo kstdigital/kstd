@@ -125,3 +125,8 @@
 - [ ] Verify writing & publishing while signed in
 - [x] Hide article type, date, reading time and author; add the shared services request form at the end
 - [x] Verify a real published article and request form at desktop, 390px and 320px phone widths without page overflow
+
+## Brochure activity (Nov 2)
+- [ ] Record anonymous pop-up views and successful brochure download starts without duplicating repeat reports
+- [ ] Show totals and dated download records in Requests & quotes
+- [ ] Verify the public download flow and staff access rules; signed-in workspace check depends on an external Supabase session
