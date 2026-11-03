@@ -177,17 +177,46 @@ function AuthPage() {
               <Button type="submit" className="w-full" disabled={busy || code.length < 6}>
                 {busy ? "Verifying…" : "Sign in"}
               </Button>
-              <button
-                type="button"
-                className="text-sm font-semibold text-primary hover:underline"
-                onClick={() => {
-                  setStep("password");
-                  setCode("");
-                  setPassword("");
-                }}
-              >
-                ← Start again
-              </button>
+              <p className="text-xs text-muted-foreground">
+                Type the code from your newest email. Don’t click the link in that email — it uses up the code.
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  className="text-sm font-semibold text-primary hover:underline"
+                  onClick={() => {
+                    setStep("password");
+                    setCode("");
+                    setPassword("");
+                  }}
+                >
+                  ← Start again
+                </button>
+                <button
+                  type="button"
+                  className="text-sm font-semibold text-primary hover:underline disabled:opacity-50"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      const result = await requestCode({ data: { email, password } });
+                      if (!result.ok) {
+                        toast.error(result.message);
+                        return;
+                      }
+                      setCode("");
+                      setNotice(`${result.message} Use the code in this newest email.`);
+                      toast.success("New code sent");
+                    } catch {
+                      toast.error("Could not send a new code. Please try again.");
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  Send a new code
+                </button>
+              </div>
             </form>
           )}
 
