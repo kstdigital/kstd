@@ -38,11 +38,13 @@ export const requestStaffLoginCode = createServerFn({ method: "POST" })
       options: { shouldCreateUser: false },
     });
     if (otpError) {
-      console.error("[staff-auth] Supabase sign-in code email failed:", otpError.status, otpError.message);
+      console.error("[staff-auth] Supabase sign-in code email failed:", otpError.status, otpError.code, otpError.message);
+      const text = otpError.message.toLowerCase();
+      const tooSoon = otpError.status === 429 || text.includes("rate") || text.includes("security purposes");
       return {
         ok: false as const,
-        message: otpError.message.toLowerCase().includes("rate")
-          ? "Too many codes requested. Please wait a minute and try again."
+        message: tooSoon
+          ? "A code was sent moments ago. Please use the code in your newest email, or wait a minute before asking for another."
           : "We could not email your sign-in code. Please contact the Super Admin.",
       };
     }
@@ -68,7 +70,14 @@ export const verifyStaffLoginCode = createServerFn({ method: "POST" })
       type: "email",
     });
     if (error || !verified.session) {
-      return { ok: false as const, message: "That code is not correct or has expired." };
+      console.error("[staff-auth] Sign-in code check failed:", error?.status, error?.code, error?.message);
+      const tooMany = error?.status === 429 || error?.code === "over_request_rate_limit";
+      return {
+        ok: false as const,
+        message: tooMany
+          ? "Too many attempts. Please wait a minute, then try again."
+          : "That code did not work. Only the newest code works, and it stops working once the link in the same email is opened. Tap “Send a new code” and enter the code from that email.",
+      };
     }
 
     await supabaseAdmin
