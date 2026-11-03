@@ -127,6 +127,7 @@
 - [x] Verify a real published article and request form at desktop, 390px and 320px phone widths without page overflow
 
 ## Brochure activity (Nov 2)
-- [ ] Record anonymous pop-up views and successful brochure download starts without duplicating repeat reports
-- [ ] Show totals and dated download records in Requests & quotes
-- [ ] Verify the public download flow and staff access rules; signed-in workspace check depends on an external Supabase session
+- [x] Record anonymous pop-up views and successful brochure download starts without duplicating repeat reports
+- [x] Show totals and dated download records in Requests & quotes
+- [x] Verify real PDF download, saved activity, dismissal persistence, duplicate reports, staff read policy and clean checks; remove test activity
+- [ ] Verify brochure tab while signed in — blocked: external Supabase does not provide a staff test session
