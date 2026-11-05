@@ -85,11 +85,20 @@ function MarketingPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("marketing_sends")
-        .select("id, template, subject, to_email, status, error, created_at")
+        .select("id, template, subject, to_email, status, error, created_at, created_by")
         .order("created_at", { ascending: false })
-        .limit(40);
+        .limit(100);
       if (error) throw error;
-      return data;
+      const ids = [...new Set(data.map((r) => r.created_by).filter(Boolean))] as string[];
+      const names = new Map<string, string>();
+      if (ids.length) {
+        const { data: profs } = await supabase.from("profiles").select("id, full_name").in("id", ids);
+        for (const p of profs ?? []) names.set(p.id, p.full_name);
+      }
+      return data.map((r) => ({
+        ...r,
+        sender: r.created_by ? names.get(r.created_by) ?? "Staff member" : "Unknown",
+      }));
     },
   });
 
@@ -308,6 +317,7 @@ function MarketingPage() {
               <thead className="text-left text-xs uppercase text-muted-foreground">
                 <tr>
                   <th className="pb-2">Sent</th>
+                  <th className="pb-2">Sent by</th>
                   <th className="pb-2">Template</th>
                   <th className="pb-2">Recipient</th>
                   <th className="pb-2">Subject</th>
@@ -320,6 +330,7 @@ function MarketingPage() {
                     <td className="py-2 text-xs text-muted-foreground">
                       {new Date(row.created_at).toLocaleString()}
                     </td>
+                    <td className="py-2">{row.sender}</td>
                     <td className="py-2">{row.template.replace(/_/g, " ")}</td>
                     <td className="py-2">{row.to_email}</td>
                     <td className="py-2 max-w-[260px] truncate">{row.subject}</td>
