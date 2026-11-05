@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import kingLogo from "@/assets/king-logo.png";
 
 const BRANCHES = [
-  ["Port Harcourt", "No1 Oheato Street D/Line Port Harcourt, Rivers State"],
+  ["Port Harcourt", "No 2 Charles Ogan Avenue Amadi Ama Extension behind Rivers State Internal Revenue House"],
   ["Ghana", "5 Achicba Street, Middle East Ashama, Tems, Ghana"],
   ["Togo", "Luxolin Baguida, Lomé, Togo"],
   ["Cotonou", "Maison Feu Atchiu Francois, Quatiero Hee Lot 72, Cotonou, Benin"],
