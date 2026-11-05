@@ -12,6 +12,7 @@ import { ReminderSchedule } from "@/components/dashboard/reminder-schedule";
 import { EmptyState, Panel, StatCard, StatusBadge, formatMoney } from "@/components/dashboard/ui";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
+import { DeleteButton } from "@/components/dashboard/delete-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -456,6 +457,17 @@ King Shipping Trading & Marine Services`,
                         >
                           Open
                         </Button>
+                        <span className="ml-1 inline-block align-middle">
+                          <DeleteButton
+                            table="customers"
+                            id={a.customer_id!}
+                            label={`customer ${a.company_name ?? ""}`.trim()}
+                            invalidate={["customer-accounts", "customers", "overview", "invoices"]}
+                            onDeleted={() => {
+                              if (selectedId === a.customer_id) setSelectedId(null);
+                            }}
+                          />
+                        </span>
                       </td>
                     </tr>
                   );

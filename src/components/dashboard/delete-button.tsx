@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useRoles, useSession, type AppRole } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 
-type DeletableTable = "shipments" | "service_requests" | "onboarding_projects";
+type DeletableTable = "shipments" | "service_requests" | "onboarding_projects" | "customers";
 
 /**
  * Trash-can button with a confirm prompt. Hidden for people the database would refuse,
