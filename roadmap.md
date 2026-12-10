@@ -131,3 +131,8 @@
 - [x] Show totals and dated download records in Requests & quotes
 - [x] Verify real PDF download, saved activity, dismissal persistence, duplicate reports, staff read policy and clean checks; remove test activity
 - [ ] Verify brochure tab while signed in — blocked: external Supabase does not provide a staff test session
+
+## In-house store (Dec 10)
+- [ ] Add product categories, product records, image storage, public catalog and staff product manager; use KST DIGITAL only, no Shopify
+- [ ] Add Flutterwave checkout after its private API credential is available; verify payment callbacks server-side
+- [ ] Verify product management and public catalog on desktop and mobile
