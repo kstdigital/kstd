@@ -128,9 +128,9 @@ export const NAV_ITEMS: NavItem[] = [
   {
     to: "/store",
     label: "Store",
-    hint: "Products & categories",
+    hint: "Products, orders & payments",
     icon: Store,
-    roles: ["content_manager"],
+    roles: ["content_manager", "finance"],
     group: "Website",
   },
   {

@@ -12,6 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { StoreOrders } from "@/components/dashboard/store-orders";
+import { StorePayments } from "@/components/dashboard/store-payments";
 import { STORE_CURRENCY, formatStorePrice, slugifyStoreItem } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/store")({
@@ -56,8 +58,9 @@ function StorePage() {
   const queryClient = useQueryClient();
   const { user } = useSession();
   const { roles } = useRoles(user?.id);
-  const isEditor = roles.includes("super_admin") || roles.includes("content_manager");
-  const [tab, setTab] = useState<"products" | "edit" | "categories" | "preview">("products");
+  const isSuperAdmin = roles.includes("super_admin");
+  const isEditor = isSuperAdmin || roles.includes("content_manager");
+  const [tab, setTab] = useState<"products" | "edit" | "categories" | "preview" | "orders" | "payments">("products");
   const [draft, setDraft] = useState<ProductDraft>(EMPTY_PRODUCT);
   const [category, setCategory] = useState<CategoryDraft>(EMPTY_CATEGORY);
   const [uploading, setUploading] = useState(false);
@@ -256,6 +259,8 @@ function StorePage() {
           ...(isEditor ? [{ id: "edit" as const, label: draft.id ? "Edit product" : "Add product", hint: "Details & image" }] : []),
           { id: "categories" as const, label: "Categories", hint: "Group products" },
           { id: "preview" as const, label: "Customer view", hint: "How the store looks" },
+          { id: "orders" as const, label: "Orders", hint: "Customer purchases" },
+          ...(isSuperAdmin ? [{ id: "payments" as const, label: "Payments", hint: "Flutterwave & Bachs" }] : []),
         ]}
       />
 
@@ -478,6 +483,9 @@ function StorePage() {
           />
         </Panel>
       )}
+
+      {tab === "orders" && <StoreOrders />}
+      {tab === "payments" && isSuperAdmin && <StorePayments />}
 
       {tab === "categories" && (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">

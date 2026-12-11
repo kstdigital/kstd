@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, Search, ShoppingCart, X } from "lucide-react";
+import { cartCount, useCart } from "@/lib/cart";
 import kingLogo from "@/assets/king-logo.png";
 
 const SERVICES_LINKS = [
@@ -76,6 +77,7 @@ const linkClass =
 
 export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const itemCount = cartCount(useCart());
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur">
@@ -173,6 +175,18 @@ export function SiteHeader({ trackHref = "/track" }: { trackHref?: string }) {
           </nav>
 
           <div className="flex shrink-0 items-center justify-end gap-3 lg:justify-self-end">
+            {itemCount > 0 && (
+              <Link
+                to="/cart"
+                aria-label={`Cart, ${itemCount} item${itemCount === 1 ? "" : "s"}`}
+                className="relative flex h-11 w-11 items-center justify-center border border-border text-foreground hover:border-primary hover:text-primary"
+              >
+                <ShoppingCart className="h-5 w-5" aria-hidden />
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center bg-primary px-1 text-[0.65rem] font-bold text-primary-foreground">
+                  {itemCount}
+                </span>
+              </Link>
+            )}
             <a
               href={trackHref}
               className="hidden items-center gap-2 border border-foreground/20 px-4 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary xl:inline-flex"

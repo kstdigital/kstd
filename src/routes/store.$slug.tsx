@@ -1,6 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { ArrowLeft, ShoppingCart } from "lucide-react";
+import { addToCart } from "@/lib/cart";
+import { getStoreCheckoutStatus } from "@/lib/store-orders.functions";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
@@ -48,7 +51,10 @@ export const Route = createFileRoute("/store/$slug")({
 function ProductPage() {
   const { slug } = Route.useParams();
   const { data: product } = useSuspenseQuery(productQuery(slug));
+  const { data: checkout } = useQuery({ queryKey: ["store", "checkout-status"], queryFn: () => getStoreCheckoutStatus(), staleTime: 60_000 });
+  const [added, setAdded] = useState(false);
   if (!product) return null;
+  const canBuy = Boolean(checkout?.enabled) && Number(product.price) > 0;
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -76,12 +82,38 @@ function ProductPage() {
               {product.description && (
                 <p className="mt-6 whitespace-pre-line break-words leading-relaxed text-muted-foreground">{product.description}</p>
               )}
-              <a
-                href="#enquiry"
-                className="mt-8 inline-flex h-11 items-center bg-primary px-6 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary/90"
-              >
-                Request this product
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                {canBuy && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(product.id);
+                      setAdded(true);
+                    }}
+                    className="inline-flex h-11 items-center gap-2 bg-primary px-6 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary/90"
+                  >
+                    <ShoppingCart className="h-4 w-4" aria-hidden /> Add to cart
+                  </button>
+                )}
+                <a
+                  href="#enquiry"
+                  className={
+                    canBuy
+                      ? "inline-flex h-11 items-center border border-foreground/20 px-6 text-[0.75rem] font-semibold uppercase tracking-[0.16em] hover:border-primary hover:text-primary"
+                      : "inline-flex h-11 items-center bg-primary px-6 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary/90"
+                  }
+                >
+                  Request this product
+                </a>
+              </div>
+              {added && (
+                <p role="status" className="mt-4 text-sm">
+                  Added to your cart.{" "}
+                  <Link to="/cart" className="font-semibold text-primary underline">
+                    View cart &amp; pay
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         </article>

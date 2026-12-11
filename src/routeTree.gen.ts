@@ -20,6 +20,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as BookShipmentRouteImport } from './routes/book-shipment'
 import { Route as BunkerFreshWaterSupplyRouteImport } from './routes/bunker-fresh-water-supply'
 import { Route as CargoConsolidationRouteImport } from './routes/cargo-consolidation'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as ConstructionRouteImport } from './routes/construction'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContainerHandlingDrayageRouteImport } from './routes/container-handling-drayage'
@@ -79,6 +80,7 @@ import { Route as AdminDataRouteImport } from './routes/admin.data'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CheckoutCompleteRouteImport } from './routes/checkout.complete'
 import { Route as PortsIndexRouteImport } from './routes/ports.index'
 import { Route as PortsIdRouteImport } from './routes/ports.$id'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
@@ -86,6 +88,8 @@ import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as VesselsIndexRouteImport } from './routes/vessels.index'
 import { Route as VesselsIdRouteImport } from './routes/vessels.$id'
 import { Route as ApiPublicAisCollectRouteImport } from './routes/api/public/ais-collect'
+import { Route as ApiPublicBachsWebhookRouteImport } from './routes/api/public/bachs-webhook'
+import { Route as ApiPublicFlutterwaveWebhookRouteImport } from './routes/api/public/flutterwave-webhook'
 import { Route as ApiPublicSendDueRemindersRouteImport } from './routes/api/public/send-due-reminders'
 
 const IndexRoute = IndexRouteImport.update({
@@ -141,6 +145,11 @@ const BunkerFreshWaterSupplyRoute = BunkerFreshWaterSupplyRouteImport.update({
 const CargoConsolidationRoute = CargoConsolidationRouteImport.update({
   id: '/cargo-consolidation',
   path: '/cargo-consolidation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConstructionRoute = ConstructionRouteImport.update({
@@ -443,6 +452,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutCompleteRoute = CheckoutCompleteRouteImport.update({
+  id: '/checkout/complete',
+  path: '/checkout/complete',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortsIndexRoute = PortsIndexRouteImport.update({
   id: '/ports/',
   path: '/ports/',
@@ -478,6 +492,17 @@ const ApiPublicAisCollectRoute = ApiPublicAisCollectRouteImport.update({
   path: '/api/public/ais-collect',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBachsWebhookRoute = ApiPublicBachsWebhookRouteImport.update({
+  id: '/api/public/bachs-webhook',
+  path: '/api/public/bachs-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFlutterwaveWebhookRoute =
+  ApiPublicFlutterwaveWebhookRouteImport.update({
+    id: '/api/public/flutterwave-webhook',
+    path: '/api/public/flutterwave-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSendDueRemindersRoute =
   ApiPublicSendDueRemindersRouteImport.update({
     id: '/api/public/send-due-reminders',
@@ -496,6 +521,7 @@ export interface FileRoutesByFullPath {
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
   '/cargo-consolidation': typeof CargoConsolidationRoute
+  '/cart': typeof CartRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
@@ -554,6 +580,7 @@ export interface FileRoutesByFullPath {
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/complete': typeof CheckoutCompleteRoute
   '/ports/$id': typeof PortsIdRoute
   '/store/$slug': typeof StoreSlugRoute
   '/vessels/$id': typeof VesselsIdRoute
@@ -562,6 +589,8 @@ export interface FileRoutesByFullPath {
   '/store/': typeof StoreIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
+  '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
+  '/api/public/flutterwave-webhook': typeof ApiPublicFlutterwaveWebhookRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
 }
 export interface FileRoutesByTo {
@@ -575,6 +604,7 @@ export interface FileRoutesByTo {
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
   '/cargo-consolidation': typeof CargoConsolidationRoute
+  '/cart': typeof CartRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
@@ -633,6 +663,7 @@ export interface FileRoutesByTo {
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/complete': typeof CheckoutCompleteRoute
   '/ports/$id': typeof PortsIdRoute
   '/store/$slug': typeof StoreSlugRoute
   '/vessels/$id': typeof VesselsIdRoute
@@ -640,6 +671,8 @@ export interface FileRoutesByTo {
   '/ports': typeof PortsIndexRoute
   '/vessels': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
+  '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
+  '/api/public/flutterwave-webhook': typeof ApiPublicFlutterwaveWebhookRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
 }
 export interface FileRoutesById {
@@ -655,6 +688,7 @@ export interface FileRoutesById {
   '/book-shipment': typeof BookShipmentRoute
   '/bunker-fresh-water-supply': typeof BunkerFreshWaterSupplyRoute
   '/cargo-consolidation': typeof CargoConsolidationRoute
+  '/cart': typeof CartRoute
   '/construction': typeof ConstructionRoute
   '/contact': typeof ContactRoute
   '/container-handling-drayage': typeof ContainerHandlingDrayageRoute
@@ -713,6 +747,7 @@ export interface FileRoutesById {
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/complete': typeof CheckoutCompleteRoute
   '/ports/$id': typeof PortsIdRoute
   '/store/$slug': typeof StoreSlugRoute
   '/vessels/$id': typeof VesselsIdRoute
@@ -721,6 +756,8 @@ export interface FileRoutesById {
   '/store/': typeof StoreIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
+  '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
+  '/api/public/flutterwave-webhook': typeof ApiPublicFlutterwaveWebhookRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
 }
 export interface FileRouteTypes {
@@ -736,6 +773,7 @@ export interface FileRouteTypes {
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
     | '/cargo-consolidation'
+    | '/cart'
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
@@ -794,6 +832,7 @@ export interface FileRouteTypes {
     | '/admin/data'
     | '/api/chat'
     | '/blog/$slug'
+    | '/checkout/complete'
     | '/ports/$id'
     | '/store/$slug'
     | '/vessels/$id'
@@ -802,6 +841,8 @@ export interface FileRouteTypes {
     | '/store/'
     | '/vessels/'
     | '/api/public/ais-collect'
+    | '/api/public/bachs-webhook'
+    | '/api/public/flutterwave-webhook'
     | '/api/public/send-due-reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -815,6 +856,7 @@ export interface FileRouteTypes {
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
     | '/cargo-consolidation'
+    | '/cart'
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
@@ -873,6 +915,7 @@ export interface FileRouteTypes {
     | '/admin/data'
     | '/api/chat'
     | '/blog/$slug'
+    | '/checkout/complete'
     | '/ports/$id'
     | '/store/$slug'
     | '/vessels/$id'
@@ -880,6 +923,8 @@ export interface FileRouteTypes {
     | '/ports'
     | '/vessels'
     | '/api/public/ais-collect'
+    | '/api/public/bachs-webhook'
+    | '/api/public/flutterwave-webhook'
     | '/api/public/send-due-reminders'
   id:
     | '__root__'
@@ -894,6 +939,7 @@ export interface FileRouteTypes {
     | '/book-shipment'
     | '/bunker-fresh-water-supply'
     | '/cargo-consolidation'
+    | '/cart'
     | '/construction'
     | '/contact'
     | '/container-handling-drayage'
@@ -952,6 +998,7 @@ export interface FileRouteTypes {
     | '/admin/data'
     | '/api/chat'
     | '/blog/$slug'
+    | '/checkout/complete'
     | '/ports/$id'
     | '/store/$slug'
     | '/vessels/$id'
@@ -960,6 +1007,8 @@ export interface FileRouteTypes {
     | '/store/'
     | '/vessels/'
     | '/api/public/ais-collect'
+    | '/api/public/bachs-webhook'
+    | '/api/public/flutterwave-webhook'
     | '/api/public/send-due-reminders'
   fileRoutesById: FileRoutesById
 }
@@ -975,6 +1024,7 @@ export interface RootRouteChildren {
   BookShipmentRoute: typeof BookShipmentRoute
   BunkerFreshWaterSupplyRoute: typeof BunkerFreshWaterSupplyRoute
   CargoConsolidationRoute: typeof CargoConsolidationRoute
+  CartRoute: typeof CartRoute
   ConstructionRoute: typeof ConstructionRoute
   ContactRoute: typeof ContactRoute
   ContainerHandlingDrayageRoute: typeof ContainerHandlingDrayageRoute
@@ -1017,6 +1067,7 @@ export interface RootRouteChildren {
   AdminDataRoute: typeof AdminDataRoute
   ApiChatRoute: typeof ApiChatRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CheckoutCompleteRoute: typeof CheckoutCompleteRoute
   PortsIdRoute: typeof PortsIdRoute
   StoreSlugRoute: typeof StoreSlugRoute
   VesselsIdRoute: typeof VesselsIdRoute
@@ -1025,6 +1076,8 @@ export interface RootRouteChildren {
   StoreIndexRoute: typeof StoreIndexRoute
   VesselsIndexRoute: typeof VesselsIndexRoute
   ApiPublicAisCollectRoute: typeof ApiPublicAisCollectRoute
+  ApiPublicBachsWebhookRoute: typeof ApiPublicBachsWebhookRoute
+  ApiPublicFlutterwaveWebhookRoute: typeof ApiPublicFlutterwaveWebhookRoute
   ApiPublicSendDueRemindersRoute: typeof ApiPublicSendDueRemindersRoute
 }
 
@@ -1105,6 +1158,13 @@ declare module '@tanstack/react-router' {
       path: '/cargo-consolidation'
       fullPath: '/cargo-consolidation'
       preLoaderRoute: typeof CargoConsolidationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/construction': {
@@ -1520,6 +1580,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/complete': {
+      id: '/checkout/complete'
+      path: '/checkout/complete'
+      fullPath: '/checkout/complete'
+      preLoaderRoute: typeof CheckoutCompleteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ports/': {
       id: '/ports/'
       path: '/ports'
@@ -1567,6 +1634,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/ais-collect'
       fullPath: '/api/public/ais-collect'
       preLoaderRoute: typeof ApiPublicAisCollectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bachs-webhook': {
+      id: '/api/public/bachs-webhook'
+      path: '/api/public/bachs-webhook'
+      fullPath: '/api/public/bachs-webhook'
+      preLoaderRoute: typeof ApiPublicBachsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/flutterwave-webhook': {
+      id: '/api/public/flutterwave-webhook'
+      path: '/api/public/flutterwave-webhook'
+      fullPath: '/api/public/flutterwave-webhook'
+      preLoaderRoute: typeof ApiPublicFlutterwaveWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/send-due-reminders': {
@@ -1632,6 +1713,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookShipmentRoute: BookShipmentRoute,
   BunkerFreshWaterSupplyRoute: BunkerFreshWaterSupplyRoute,
   CargoConsolidationRoute: CargoConsolidationRoute,
+  CartRoute: CartRoute,
   ConstructionRoute: ConstructionRoute,
   ContactRoute: ContactRoute,
   ContainerHandlingDrayageRoute: ContainerHandlingDrayageRoute,
@@ -1674,6 +1756,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminDataRoute: AdminDataRoute,
   ApiChatRoute: ApiChatRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CheckoutCompleteRoute: CheckoutCompleteRoute,
   PortsIdRoute: PortsIdRoute,
   StoreSlugRoute: StoreSlugRoute,
   VesselsIdRoute: VesselsIdRoute,
@@ -1682,6 +1765,8 @@ const rootRouteChildren: RootRouteChildren = {
   StoreIndexRoute: StoreIndexRoute,
   VesselsIndexRoute: VesselsIndexRoute,
   ApiPublicAisCollectRoute: ApiPublicAisCollectRoute,
+  ApiPublicBachsWebhookRoute: ApiPublicBachsWebhookRoute,
+  ApiPublicFlutterwaveWebhookRoute: ApiPublicFlutterwaveWebhookRoute,
   ApiPublicSendDueRemindersRoute: ApiPublicSendDueRemindersRoute,
 }
 export const routeTree = rootRouteImport
