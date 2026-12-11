@@ -57,7 +57,7 @@ function StorePage() {
   const { user } = useSession();
   const { roles } = useRoles(user?.id);
   const isEditor = roles.includes("super_admin") || roles.includes("content_manager");
-  const [tab, setTab] = useState<"products" | "edit" | "categories">("products");
+  const [tab, setTab] = useState<"products" | "edit" | "categories" | "preview">("products");
   const [draft, setDraft] = useState<ProductDraft>(EMPTY_PRODUCT);
   const [category, setCategory] = useState<CategoryDraft>(EMPTY_CATEGORY);
   const [uploading, setUploading] = useState(false);
@@ -255,6 +255,7 @@ function StorePage() {
           { id: "products" as const, label: "Products", hint: "Catalogue" },
           ...(isEditor ? [{ id: "edit" as const, label: draft.id ? "Edit product" : "Add product", hint: "Details & image" }] : []),
           { id: "categories" as const, label: "Categories", hint: "Group products" },
+          { id: "preview" as const, label: "Customer view", hint: "How the store looks" },
         ]}
       />
 
@@ -431,6 +432,50 @@ function StorePage() {
               </div>
             </aside>
           </div>
+          <div className="mt-6 border-t border-border pt-5">
+            <p className="mb-3 text-sm font-bold uppercase tracking-wide text-muted-foreground">How customers will see this</p>
+            <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+              <div>
+                <p className="mb-2 text-xs text-muted-foreground">Store listing</p>
+                <PreviewCard
+                  name={draft.name}
+                  category={draft.category_id === NO_CATEGORY ? undefined : categoryName(draft.category_id)}
+                  price={draft.price}
+                  currency={draft.currency}
+                  imageUrl={draft.image_url}
+                />
+              </div>
+              <div>
+                <p className="mb-2 text-xs text-muted-foreground">Product page</p>
+                <PreviewDetail
+                  name={draft.name}
+                  category={draft.category_id === NO_CATEGORY ? undefined : categoryName(draft.category_id)}
+                  description={draft.description}
+                  price={draft.price}
+                  currency={draft.currency}
+                  imageUrl={draft.image_url}
+                />
+              </div>
+            </div>
+          </div>
+        </Panel>
+      )}
+
+      {tab === "preview" && (
+        <Panel
+          title="Customer view"
+          description="The store exactly as visitors see it: only published products in active categories."
+          action={
+            <Button asChild size="sm" variant="outline">
+              <Link to="/store" target="_blank"><ExternalLink className="mr-1.5 h-4 w-4" /> Open live store</Link>
+            </Button>
+          }
+        >
+          <CustomerView
+            categories={categories.filter((c) => c.is_active)}
+            products={products.filter((p) => p.is_published)}
+            draftCount={products.length - published}
+          />
         </Panel>
       )}
 
@@ -516,6 +561,108 @@ function StorePage() {
             </Panel>
           )}
         </div>
+      )}
+    </div>
+  );
+}
+
+function priceLabel(price: string | number, currency: string) {
+  const n = typeof price === "number" ? price : price.trim() === "" ? 0 : Number(price);
+  return Number.isFinite(n) && n > 0 ? formatStorePrice(n, currency || STORE_CURRENCY) : "Price on request";
+}
+
+const previewEyebrow = "text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary";
+
+function PreviewCard({ name, category, price, currency, imageUrl }: {
+  name: string; category?: string | undefined; price: string | number; currency: string; imageUrl: string | null;
+}) {
+  return (
+    <div className="max-w-[240px]">
+      <div className="aspect-square overflow-hidden bg-muted">
+        {imageUrl ? (
+          <img src={imageUrl} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center font-display text-2xl uppercase text-muted-foreground/40">KST</div>
+        )}
+      </div>
+      {category && <p className={`${previewEyebrow} mt-4`}>{category}</p>}
+      <h3 className="mt-2 break-words font-display text-lg uppercase leading-tight tracking-tight">{name || "Product name"}</h3>
+      <p className="mt-2 text-sm font-semibold">{priceLabel(price, currency)}</p>
+      <span className="mt-3 inline-block text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary">View product →</span>
+    </div>
+  );
+}
+
+function PreviewDetail({ name, category, description, price, currency, imageUrl }: {
+  name: string; category?: string | undefined; description: string; price: string | number; currency: string; imageUrl: string | null;
+}) {
+  return (
+    <div className="grid gap-6 rounded border border-border bg-background p-4 sm:grid-cols-2">
+      <div className="aspect-square overflow-hidden bg-muted">
+        {imageUrl ? (
+          <img src={imageUrl} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center font-display text-3xl uppercase text-muted-foreground/40">KST</div>
+        )}
+      </div>
+      <div className="min-w-0">
+        {category && <p className={previewEyebrow}>{category}</p>}
+        <h3 className="mt-2 break-words font-display text-2xl uppercase leading-[1.05] tracking-tight">{name || "Product name"}</h3>
+        <p className="mt-3 text-xl font-semibold">{priceLabel(price, currency)}</p>
+        {description && <p className="mt-4 line-clamp-6 whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground">{description}</p>}
+        <span className="mt-5 inline-flex h-10 items-center bg-primary px-5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground">
+          Request this product
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function CustomerView({ categories, products, draftCount }: {
+  categories: { id: string; name: string }[];
+  products: {
+    id: string; name: string; category_id: string | null; price: number; currency: string; image_url: string | null;
+  }[];
+  draftCount: number;
+}) {
+  const [active, setActive] = useState("all");
+  const shown = active === "all" ? products : products.filter((p) => p.category_id === active);
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap gap-2">
+        {[{ id: "all", name: "All" }, ...categories].map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => setActive(c.id)}
+            className={
+              "border px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors " +
+              (active === c.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary hover:text-primary")
+            }
+          >
+            {c.name}
+          </button>
+        ))}
+      </div>
+      {shown.length === 0 ? (
+        <EmptyState message="Nothing published here yet — visitors would see an empty store." />
+      ) : (
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {shown.map((p) => (
+            <li key={p.id}>
+              <PreviewCard
+                name={p.name}
+                category={categories.find((c) => c.id === p.category_id)?.name}
+                price={Number(p.price)}
+                currency={p.currency}
+                imageUrl={p.image_url}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+      {draftCount > 0 && (
+        <p className="text-xs text-muted-foreground">{draftCount} draft product{draftCount === 1 ? " is" : "s are"} hidden from customers until published.</p>
       )}
     </div>
   );
