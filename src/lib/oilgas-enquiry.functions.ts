@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { enquiryRecord, oilGasEnquirySchema } from "./oilgas-enquiry";
+import { enquiryRecord, oilGasEnquirySchema, type StoreEnquiryProduct } from "./oilgas-enquiry";
 
 export const submitOilGasEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => oilGasEnquirySchema.parse(input))
@@ -13,6 +13,13 @@ export const submitOilGasEnquiry = createServerFn({ method: "POST" })
       if (postError || !post) return { ok: false, message: "This article is no longer available. Please contact us directly." };
       blog = post;
     }
+    let product: StoreEnquiryProduct | undefined;
+    if (data.productId) {
+      const { data: found, error: productError } = await supabaseAdmin.from("store_products")
+        .select("id, name, slug, price, currency").eq("id", data.productId).eq("is_published", true).single();
+      if (productError || !found) return { ok: false, message: "This product is no longer available. Please contact us directly." };
+      product = { ...found, price: Number(found.price) };
+    }
     const { count, error: limitError } = await supabaseAdmin.from("service_requests")
       .select("id", { count: "exact", head: true })
       .eq("contact_email", data.email)
@@ -20,13 +27,13 @@ export const submitOilGasEnquiry = createServerFn({ method: "POST" })
     if (limitError) return { ok: false, message: "We could not submit your enquiry. Please try again." };
     if ((count ?? 0) >= 5) return { ok: false, message: "Too many enquiries. Please wait 15 minutes before trying again." };
     const { data: saved, error } = await supabaseAdmin.from("service_requests")
-      .insert(enquiryRecord(data, blog)).select("id, request_number").single();
+      .insert(enquiryRecord(data, blog, product)).select("id, request_number").single();
     if (error || !saved) return { ok: false, message: "We could not save your enquiry. Please try again." };
-    if (data.service === "Contact us" || blog) {
+    if (data.service === "Contact us" || blog || product) {
       let emailSent = false;
       try {
         const { notifyContactEnquiry } = await import("./contact-enquiry-email.server");
-        const notification = await notifyContactEnquiry(data, saved.request_number, blog);
+        const notification = await notifyContactEnquiry(data, saved.request_number, blog, product);
         emailSent = notification.sent;
         if (!notification.sent) console.error("Contact enquiry notification failed", notification.reason);
       } catch {

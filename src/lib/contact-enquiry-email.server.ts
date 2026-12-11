@@ -8,13 +8,16 @@ export async function notifyContactEnquiry(
   data: z.infer<typeof oilGasEnquirySchema>,
   requestNumber: string,
   blog?: { title: string; slug: string },
+  product?: { name: string; slug: string; price: number; currency: string },
 ) {
+  const kind = product ? "Store" : blog ? "Blog" : "Contact us";
   return sendZeptoMail({
     to: CONTACT_ENQUIRY_INBOX,
     sender: "ops",
-    subject: `${blog ? "Blog service" : "Contact us"} enquiry — ${requestNumber}`,
+    subject: `${product ? "Store product" : blog ? "Blog service" : "Contact us"} enquiry — ${requestNumber}`,
     html: reminderHtml([
-      `New ${blog ? "Blog" : "Contact us"} enquiry — ${requestNumber}`,
+      `New ${kind} enquiry — ${requestNumber}`,
+      ...(product ? [`Product: ${product.name} (${product.currency} ${product.price.toLocaleString("en-NG")})\nPage: /store/${product.slug}`] : []),
       ...(blog ? [`Service: ${data.service}`] : []),
       ...(blog ? [`Article: ${blog.title}\nPage: /blog/${blog.slug}`] : []),
       `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company || "Not provided"}\nPhone: ${data.phone || "Not provided"}`,

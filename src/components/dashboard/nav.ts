@@ -12,6 +12,7 @@ import {
   Newspaper,
   KeyRound,
   MessagesSquare,
+  Store,
 } from "lucide-react";
 import type { AppRole } from "@/hooks/use-session";
 
@@ -31,7 +32,8 @@ export type NavItem = {
     | "/staff"
     | "/import"
     | "/ai-settings"
-    | "/posts";
+    | "/posts"
+    | "/store";
   label: string;
   hint: string;
   icon: typeof Ship;
@@ -121,6 +123,14 @@ export const NAV_ITEMS: NavItem[] = [
     hint: "Articles, stories & blogs",
     icon: Newspaper,
     roles: "all",
+    group: "Website",
+  },
+  {
+    to: "/store",
+    label: "Store",
+    hint: "Products & categories",
+    icon: Store,
+    roles: ["content_manager"],
     group: "Website",
   },
   {

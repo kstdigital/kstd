@@ -20,3 +20,9 @@ test("blog enquiries link to their article rather than the Contact page", () => 
   strictEqual(source.service, "Ship Husbandry");
   strictEqual(source.page, "/blog/ship-husbandry");
 });
+test("store product enquiries link to their product page", () => {
+  const source = enquirySource({ source: "website", service_type: "general", details: { subject: "Contact us", product_id: "2e3b6615-fb28-4b9a-a388-66a246f02f36", product_name: "Mooring Rope", product_slug: "mooring-rope" } });
+  strictEqual(source.division, "Store");
+  strictEqual(source.service, "Mooring Rope");
+  strictEqual(source.page, "/store/mooring-rope");
+});

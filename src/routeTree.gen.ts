@@ -73,6 +73,7 @@ import { Route as AuthenticatedPostsRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedQuotesRouteImport } from './routes/_authenticated/quotes'
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
+import { Route as AuthenticatedStoreRouteImport } from './routes/_authenticated/store'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as AdminDataRouteImport } from './routes/admin.data'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -80,6 +81,8 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PortsIndexRouteImport } from './routes/ports.index'
 import { Route as PortsIdRouteImport } from './routes/ports.$id'
+import { Route as StoreIndexRouteImport } from './routes/store.index'
+import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as VesselsIndexRouteImport } from './routes/vessels.index'
 import { Route as VesselsIdRouteImport } from './routes/vessels.$id'
 import { Route as ApiPublicAisCollectRouteImport } from './routes/api/public/ais-collect'
@@ -410,6 +413,11 @@ const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStoreRoute = AuthenticatedStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -443,6 +451,16 @@ const PortsIndexRoute = PortsIndexRouteImport.update({
 const PortsIdRoute = PortsIdRouteImport.update({
   id: '/ports/$id',
   path: '/ports/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreIndexRoute = StoreIndexRouteImport.update({
+  id: '/store/',
+  path: '/store/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreSlugRoute = StoreSlugRouteImport.update({
+  id: '/store/$slug',
+  path: '/store/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VesselsIndexRoute = VesselsIndexRouteImport.update({
@@ -531,14 +549,17 @@ export interface FileRoutesByFullPath {
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
+  '/store': typeof AuthenticatedStoreRoute
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
+  '/store/$slug': typeof StoreSlugRoute
   '/vessels/$id': typeof VesselsIdRoute
   '/blog/': typeof BlogIndexRoute
   '/ports/': typeof PortsIndexRoute
+  '/store/': typeof StoreIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
@@ -607,11 +628,13 @@ export interface FileRoutesByTo {
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
+  '/store': typeof StoreIndexRoute
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
+  '/store/$slug': typeof StoreSlugRoute
   '/vessels/$id': typeof VesselsIdRoute
   '/blog': typeof BlogIndexRoute
   '/ports': typeof PortsIndexRoute
@@ -685,14 +708,17 @@ export interface FileRoutesById {
   '/_authenticated/quotes': typeof AuthenticatedQuotesRoute
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
+  '/_authenticated/store': typeof AuthenticatedStoreRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/ports/$id': typeof PortsIdRoute
+  '/store/$slug': typeof StoreSlugRoute
   '/vessels/$id': typeof VesselsIdRoute
   '/blog/': typeof BlogIndexRoute
   '/ports/': typeof PortsIndexRoute
+  '/store/': typeof StoreIndexRoute
   '/vessels/': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
   '/api/public/send-due-reminders': typeof ApiPublicSendDueRemindersRoute
@@ -763,14 +789,17 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/shipments'
     | '/staff'
+    | '/store'
     | '/support'
     | '/admin/data'
     | '/api/chat'
     | '/blog/$slug'
     | '/ports/$id'
+    | '/store/$slug'
     | '/vessels/$id'
     | '/blog/'
     | '/ports/'
+    | '/store/'
     | '/vessels/'
     | '/api/public/ais-collect'
     | '/api/public/send-due-reminders'
@@ -839,11 +868,13 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/shipments'
     | '/staff'
+    | '/store'
     | '/support'
     | '/admin/data'
     | '/api/chat'
     | '/blog/$slug'
     | '/ports/$id'
+    | '/store/$slug'
     | '/vessels/$id'
     | '/blog'
     | '/ports'
@@ -916,14 +947,17 @@ export interface FileRouteTypes {
     | '/_authenticated/quotes'
     | '/_authenticated/shipments'
     | '/_authenticated/staff'
+    | '/_authenticated/store'
     | '/_authenticated/support'
     | '/admin/data'
     | '/api/chat'
     | '/blog/$slug'
     | '/ports/$id'
+    | '/store/$slug'
     | '/vessels/$id'
     | '/blog/'
     | '/ports/'
+    | '/store/'
     | '/vessels/'
     | '/api/public/ais-collect'
     | '/api/public/send-due-reminders'
@@ -984,9 +1018,11 @@ export interface RootRouteChildren {
   ApiChatRoute: typeof ApiChatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PortsIdRoute: typeof PortsIdRoute
+  StoreSlugRoute: typeof StoreSlugRoute
   VesselsIdRoute: typeof VesselsIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
   PortsIndexRoute: typeof PortsIndexRoute
+  StoreIndexRoute: typeof StoreIndexRoute
   VesselsIndexRoute: typeof VesselsIndexRoute
   ApiPublicAisCollectRoute: typeof ApiPublicAisCollectRoute
   ApiPublicSendDueRemindersRoute: typeof ApiPublicSendDueRemindersRoute
@@ -1442,6 +1478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/store': {
+      id: '/_authenticated/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof AuthenticatedStoreRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/support': {
       id: '/_authenticated/support'
       path: '/support'
@@ -1491,6 +1534,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store/': {
+      id: '/store/'
+      path: '/store'
+      fullPath: '/store/'
+      preLoaderRoute: typeof StoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store/$slug': {
+      id: '/store/$slug'
+      path: '/store/$slug'
+      fullPath: '/store/$slug'
+      preLoaderRoute: typeof StoreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vessels/': {
       id: '/vessels/'
       path: '/vessels'
@@ -1537,6 +1594,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedQuotesRoute: typeof AuthenticatedQuotesRoute
   AuthenticatedShipmentsRoute: typeof AuthenticatedShipmentsRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
+  AuthenticatedStoreRoute: typeof AuthenticatedStoreRoute
   AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
 }
 
@@ -1555,6 +1613,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedQuotesRoute: AuthenticatedQuotesRoute,
   AuthenticatedShipmentsRoute: AuthenticatedShipmentsRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
+  AuthenticatedStoreRoute: AuthenticatedStoreRoute,
   AuthenticatedSupportRoute: AuthenticatedSupportRoute,
 }
 
@@ -1616,9 +1675,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatRoute: ApiChatRoute,
   BlogSlugRoute: BlogSlugRoute,
   PortsIdRoute: PortsIdRoute,
+  StoreSlugRoute: StoreSlugRoute,
   VesselsIdRoute: VesselsIdRoute,
   BlogIndexRoute: BlogIndexRoute,
   PortsIndexRoute: PortsIndexRoute,
+  StoreIndexRoute: StoreIndexRoute,
   VesselsIndexRoute: VesselsIndexRoute,
   ApiPublicAisCollectRoute: ApiPublicAisCollectRoute,
   ApiPublicSendDueRemindersRoute: ApiPublicSendDueRemindersRoute,

@@ -45,3 +45,13 @@ test("invalid service names and email addresses cannot be submitted", () => {
   strictEqual(enquiryRecord(oilGasEnquirySchema.parse({ ...base, service: "Ship Chandelling" })).details.division, "Maritime");
   strictEqual(enquiryRecord(oilGasEnquirySchema.parse({ ...base, service: "Customs Clearance" })).details.division, "Logistics");
 });
+
+test("each store lead retains the exact product identity in Requests & quotes", () => {
+  const product = { id: "2e3b6615-fb28-4b9a-a388-66a246f02f36", name: "Mooring Rope", slug: "mooring-rope", price: 1500, currency: "NGN" };
+  const data = oilGasEnquirySchema.parse({ service: "Contact us", productId: product.id, name: "Test Client", email: "client@example.com", message: "Please quote for 20 units." });
+  const row = enquiryRecord(data, undefined, product);
+  strictEqual(row.subject, "Mooring Rope — Store enquiry");
+  strictEqual(row.details.product_id, product.id);
+  strictEqual(row.details.product_slug, product.slug);
+  strictEqual(row.details.division, "Store");
+});

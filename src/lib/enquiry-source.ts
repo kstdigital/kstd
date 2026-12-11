@@ -26,6 +26,12 @@ export function enquirySource(request: { source: string; service_type: string; d
     && typeof details["blog_title"] === "string") {
     return { service: details["blog_title"], division: "Blog", page: `/blog/${details["blog_slug"]}`, channel: "Website" };
   }
+  if (request.source === "website" && typeof details["product_id"] === "string"
+    && z.string().uuid().safeParse(details["product_id"]).success
+    && typeof details["product_slug"] === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(details["product_slug"])
+    && typeof details["product_name"] === "string") {
+    return { service: details["product_name"], division: "Store", page: `/store/${details["product_slug"]}`, channel: "Website" };
+  }
   const service = typeof details["subject"] === "string" && enquiryPage(details["subject"])
     ? details["subject"] : serviceTitle(request.service_type);
   const page = request.source === "website" ? enquiryPage(service) ?? "/request" : null;

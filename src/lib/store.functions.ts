@@ -4,9 +4,10 @@ import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 
 function publicStoreClient() {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("The public store is not connected yet.");
+  // Publishable (anon) credentials of the KING DIGITAL Supabase project — safe to ship; RLS only exposes published products.
+  const url = process.env["SUPABASE_URL"] || "https://gttuhpavpqaxpizffsii.supabase.co";
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]
+    || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0dHVocGF2cHFheHBpemZmc2lpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3NDM5MDEsImV4cCI6MjEwNTMxOTkwMX0.xgwau5akqjGk9ZldF_dts7YcuvMm7IMgP-D2aBOUhAk";
 
   return createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },

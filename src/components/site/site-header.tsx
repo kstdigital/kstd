@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
+  { label: "Store", href: "/store" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -39,6 +40,7 @@ type RouteLink =
   | "/oil-gas"
   | "/contact"
   | "/blog"
+  | "/store"
   | "/track";
 const ROUTE_LINKS: RouteLink[] = [
   "/",
@@ -62,6 +64,7 @@ const ROUTE_LINKS: RouteLink[] = [
   "/oil-gas",
   "/contact",
   "/blog",
+  "/store",
   "/track",
 ];
 function isRouteLink(href: string): href is RouteLink {
