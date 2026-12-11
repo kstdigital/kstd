@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { ProductCard } from "@/components/site/product-card";
 import { listPublicStoreCategories, listPublicStoreProducts } from "@/lib/store.functions";
 import { getStoreCheckoutStatus } from "@/lib/store-orders.functions";
+import { STORE_DELIVERY_NOTE } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const categoriesQuery = queryOptions({ queryKey: ["store", "categories"], queryFn: () => listPublicStoreCategories() });
@@ -94,6 +95,9 @@ function StorePage() {
               {online
                 ? "Buy marine, oil & gas and logistics supplies online, or request a quote for bulk and made-to-order items."
                 : "Browse our catalogue and send an enquiry for any product — our team will confirm availability, delivery and your final quote."}
+            </p>
+            <p className="mt-5 inline-block border border-primary/30 bg-primary/10 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-primary">
+              {STORE_DELIVERY_NOTE}
             </p>
           </div>
         </section>

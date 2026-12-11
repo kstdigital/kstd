@@ -12,9 +12,12 @@ export function slugifyStoreItem(value: string) {
     .replace(/-+$/g, "");
 }
 
+/** Shown on the store and product pages for bond price-list items. */
+export const STORE_DELIVERY_NOTE = "10% discount & free delivery — Cotonou, Lomé";
+
 export function formatStorePrice(amount: number, currency = STORE_CURRENCY) {
   try {
-    return new Intl.NumberFormat("en-NG", {
+    return new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", {
       style: "currency",
       currency,
       maximumFractionDigits: 2,

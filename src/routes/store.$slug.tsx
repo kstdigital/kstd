@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
 import { ProductCard } from "@/components/site/product-card";
 import { getPublicStoreProduct, listPublicStoreProducts } from "@/lib/store.functions";
-import { formatStorePrice } from "@/lib/store";
+import { STORE_DELIVERY_NOTE, formatStorePrice } from "@/lib/store";
 
 const productQuery = (slug: string) =>
   queryOptions({ queryKey: ["store", "product", slug], queryFn: () => getPublicStoreProduct({ data: { slug } }) });
@@ -82,6 +82,7 @@ function ProductPage() {
               <p className="mt-5 text-2xl font-semibold">
                 {Number(product.price) > 0 ? formatStorePrice(Number(product.price), product.currency) : "Price on request"}
               </p>
+              <p className="mt-2 text-sm font-semibold text-primary">{STORE_DELIVERY_NOTE}</p>
               {product.description && (
                 <p className="mt-6 whitespace-pre-line break-words leading-relaxed text-muted-foreground">{product.description}</p>
               )}
