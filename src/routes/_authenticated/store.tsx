@@ -585,7 +585,7 @@ function PreviewCard({ name, category, price, currency, imageUrl }: {
   name: string; category?: string | undefined; price: string | number; currency: string; imageUrl: string | null;
 }) {
   return (
-    <div className="max-w-[240px]">
+    <div className="flex max-w-[240px] flex-col border border-border bg-card">
       <div className="aspect-square overflow-hidden bg-muted">
         {imageUrl ? (
           <img src={imageUrl} alt="" className="h-full w-full object-cover" />
@@ -593,10 +593,16 @@ function PreviewCard({ name, category, price, currency, imageUrl }: {
           <div className="flex h-full items-center justify-center font-display text-2xl uppercase text-muted-foreground/40">KST</div>
         )}
       </div>
-      {category && <p className={`${previewEyebrow} mt-4`}>{category}</p>}
-      <h3 className="mt-2 break-words font-display text-lg uppercase leading-tight tracking-tight">{name || "Product name"}</h3>
-      <p className="mt-2 text-sm font-semibold">{priceLabel(price, currency)}</p>
-      <span className="mt-3 inline-block text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary">View product →</span>
+      <div className="p-4">
+        {category && <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-primary">{category}</p>}
+        <h3 className="mt-2 line-clamp-2 min-h-[2.6rem] break-words font-display text-base uppercase leading-tight tracking-tight">
+          {name || "Product name"}
+        </h3>
+        <p className="mt-4 text-lg font-bold">{priceLabel(price, currency)}</p>
+        <span className="mt-3 flex h-10 w-full items-center justify-center bg-primary text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground">
+          {Number(price) > 0 ? "Add to cart" : "Request a quote"}
+        </span>
+      </div>
     </div>
   );
 }

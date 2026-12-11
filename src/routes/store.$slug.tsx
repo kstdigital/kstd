@@ -7,7 +7,8 @@ import { getStoreCheckoutStatus } from "@/lib/store-orders.functions";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { OilGasEnquiryForm } from "@/components/site/oilgas-enquiry-form";
-import { getPublicStoreProduct } from "@/lib/store.functions";
+import { ProductCard } from "@/components/site/product-card";
+import { getPublicStoreProduct, listPublicStoreProducts } from "@/lib/store.functions";
 import { formatStorePrice } from "@/lib/store";
 
 const productQuery = (slug: string) =>
@@ -52,8 +53,10 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const { data: product } = useSuspenseQuery(productQuery(slug));
   const { data: checkout } = useQuery({ queryKey: ["store", "checkout-status"], queryFn: () => getStoreCheckoutStatus(), staleTime: 60_000 });
+  const { data: allProducts = [] } = useQuery({ queryKey: ["store", "products"], queryFn: () => listPublicStoreProducts(), staleTime: 60_000 });
   const [added, setAdded] = useState(false);
   if (!product) return null;
+  const related = allProducts.filter((p) => p.id !== product.id && p.category_id && p.category_id === product.category_id).slice(0, 4);
   const canBuy = Boolean(checkout?.enabled) && Number(product.price) > 0;
   return (
     <div className="min-h-screen bg-background">
@@ -117,6 +120,20 @@ function ProductPage() {
             </div>
           </div>
         </article>
+        {related.length > 0 && (
+          <section className="border-t border-border" aria-labelledby="related-heading">
+            <div className="mx-auto max-w-[1400px] px-4 py-12 md:px-6 lg:px-10">
+              <h2 id="related-heading" className="font-display text-2xl uppercase tracking-tight">More from this category</h2>
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                {related.map((p) => (
+                  <li key={p.id}>
+                    <ProductCard product={p} canBuy={Boolean(checkout?.enabled)} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
         <OilGasEnquiryForm key={product.id} service="Contact us" productId={product.id} title="Request this product" label={product.name} />
       </main>
       <SiteFooter />
