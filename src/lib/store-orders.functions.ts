@@ -131,12 +131,18 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
       const started = await startPayment(order, requestOrigin(), settings);
       await db
         .from("store_orders")
-        .update({ gateway: started.gateway, gateway_checkout_id: started.checkoutId, failed_over_from: started.failedOverFrom })
+        .update({
+          gateway: started.gateway,
+          gateway_checkout_id: started.checkoutId,
+          failed_over_from: started.failedOverFrom,
+          payment_error: null,
+        })
         .eq("id", order.id);
       return { ok: true as const, url: started.url, orderNumber: order.order_number as string };
     } catch (error) {
-      console.error(`Order ${order.order_number}: ${(error as Error).message}`);
-      await db.from("store_orders").update({ status: "failed" }).eq("id", order.id);
+      const detail = (error as Error).message.slice(0, 500);
+      console.error(`Order ${order.order_number}: ${detail}`);
+      await db.from("store_orders").update({ status: "failed", payment_error: detail }).eq("id", order.id);
       return { ok: false as const, message: "Payment is temporarily unavailable. Please try again in a few minutes or contact us." };
     }
   });
@@ -182,7 +188,7 @@ export const listStoreOrders = createServerFn({ method: "GET" })
     const { data, error } = await (context.supabase as any)
       .from("store_orders")
       .select(
-        "id, order_number, status, customer_name, customer_email, customer_phone, delivery_address, notes, currency, total, gateway, failed_over_from, paid_at, created_at, store_order_items(id, name, quantity, unit_price, line_total)",
+        "id, order_number, status, customer_name, customer_email, customer_phone, delivery_address, notes, currency, total, gateway, failed_over_from, payment_error, paid_at, created_at, store_order_items(id, name, quantity, unit_price, line_total)",
       )
       .order("created_at", { ascending: false })
       .limit(200);
@@ -200,6 +206,7 @@ export const listStoreOrders = createServerFn({ method: "GET" })
       total: number;
       gateway: Gateway | null;
       failed_over_from: Gateway | null;
+      payment_error: string | null;
       paid_at: string | null;
       created_at: string;
       store_order_items: { id: string; name: string; quantity: number; unit_price: number; line_total: number }[];
@@ -255,6 +262,21 @@ export const savePaymentAdminSettings = createServerFn({ method: "POST" })
     const db = await admin();
     const { data: existing } = await db.from("payment_settings").select("*").eq("id", "current").maybeSingle();
     const pick = (next: string | undefined, current: string | null | undefined) => (next ? next : (current ?? null));
+    if (data.flutterwaveSecretKey?.toUpperCase().startsWith("FLWPUBK")) {
+      return {
+        ok: false as const,
+        error: "That looks like the Flutterwave public key (FLWPUBK-…). Paste the secret key instead — it starts with FLWSECK- or FLWSECK_TEST-.",
+      };
+    }
+    if (data.flutterwaveSecretHash?.toUpperCase().startsWith("FLWSECK") || data.flutterwaveSecretHash?.toUpperCase().startsWith("FLWPUBK")) {
+      return {
+        ok: false as const,
+        error: "The webhook secret hash is not an API key. In Flutterwave go to Settings → Webhooks, invent your own secret hash, save it there, then paste the same value here.",
+      };
+    }
+    if (data.flutterwaveSecretKey && !/^FLWSECK(_TEST)?-/i.test(data.flutterwaveSecretKey)) {
+      return { ok: false as const, error: "Flutterwave secret keys start with FLWSECK- or FLWSECK_TEST-." };
+    }
     const row = {
       id: "current",
       checkout_enabled: data.checkoutEnabled,

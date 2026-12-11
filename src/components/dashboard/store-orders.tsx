@@ -62,6 +62,11 @@ export function StoreOrders() {
                     </p>
                     {o.delivery_address && <p className="whitespace-pre-line text-muted-foreground">Deliver to: {o.delivery_address}</p>}
                     {o.notes && <p className="whitespace-pre-line text-muted-foreground">Notes: {o.notes}</p>}
+                    {o.payment_error && (
+                      <p className="rounded border border-destructive/30 bg-destructive/5 px-2 py-1.5 text-xs text-destructive">
+                        Payment start failed: {o.payment_error}
+                      </p>
+                    )}
                     {o.paid_at && <p className="text-xs text-muted-foreground">Paid {new Date(o.paid_at).toLocaleString()}</p>}
                   </div>
                 )}

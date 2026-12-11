@@ -117,22 +117,22 @@ export function StorePayments() {
       </Panel>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Panel title="Flutterwave" description="Dashboard → Settings → API keys, and Settings → Webhooks.">
+        <Panel title="Flutterwave" description="Dashboard → Settings → API keys (use the Secret key, not the Public key), and Settings → Webhooks.">
           <div className="space-y-4">
             <SecretField
               id="flw-key"
-              label="Secret key"
+              label="Secret key (starts with FLWSECK-)"
               hint={data.flutterwave.keyHint}
               value={secrets.flutterwaveSecretKey}
-              placeholder="FLWSECK-…"
+              placeholder="FLWSECK-… (not FLWPUBK-)"
               onChange={(v) => setSecrets((s) => ({ ...s, flutterwaveSecretKey: v }))}
             />
             <SecretField
               id="flw-hash"
-              label="Webhook secret hash"
+              label="Webhook secret hash (your own phrase)"
               hint={data.flutterwave.hashSet ? "set" : null}
               value={secrets.flutterwaveSecretHash}
-              placeholder="The secret hash you set in Flutterwave"
+              placeholder="Create this in Flutterwave → Settings → Webhooks"
               onChange={(v) => setSecrets((s) => ({ ...s, flutterwaveSecretHash: v }))}
             />
             <WebhookUrl url={data.webhookUrls.flutterwave} onCopy={copy} />
