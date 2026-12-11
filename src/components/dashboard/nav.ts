@@ -36,7 +36,7 @@ export type NavItem = {
     | "/import"
     | "/ai-settings"
     | "/posts"
-    | "/store";
+    | "/store-admin";
   /** For the Store section: which tab of /store this item opens. */
   tab?: "products" | "categories" | "orders" | "payments";
   label: string;
@@ -131,7 +131,7 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Website",
   },
   {
-    to: "/store",
+    to: "/store-admin",
     tab: "products",
     label: "Products",
     hint: "Add products, images & prices",
@@ -140,7 +140,7 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Store",
   },
   {
-    to: "/store",
+    to: "/store-admin",
     tab: "categories",
     label: "Categories",
     hint: "Group products",
@@ -149,7 +149,7 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Store",
   },
   {
-    to: "/store",
+    to: "/store-admin",
     tab: "orders",
     label: "Orders",
     hint: "Customer purchases",
@@ -158,7 +158,7 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Store",
   },
   {
-    to: "/store",
+    to: "/store-admin",
     tab: "payments",
     label: "Payment gateways",
     hint: "Flutterwave & Bachs",

@@ -64,7 +64,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               return item.tab ? (
                 <Link
                   key={item.label}
-                  to="/store"
+                  to="/store-admin"
                   search={{ tab: item.tab }}
                   preload="intent"
                   onClick={() => setMenuOpen(false)}

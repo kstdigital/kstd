@@ -19,7 +19,7 @@ import { STORE_CURRENCY, formatStorePrice, slugifyStoreItem } from "@/lib/store"
 const STORE_TABS = ["products", "edit", "categories", "preview", "orders", "payments"] as const;
 type StoreTab = (typeof STORE_TABS)[number];
 
-export const Route = createFileRoute("/_authenticated/store")({
+export const Route = createFileRoute("/_authenticated/store-admin")({
   validateSearch: (search: Record<string, unknown>): { tab?: StoreTab | undefined } => ({
     tab: STORE_TABS.find((t) => t === search["tab"]),
   }),
@@ -66,7 +66,7 @@ function StorePage() {
   const { roles } = useRoles(user?.id);
   const isSuperAdmin = roles.includes("super_admin");
   const isEditor = isSuperAdmin || roles.includes("content_manager");
-  const navigate = useNavigate({ from: "/store" });
+  const navigate = useNavigate({ from: "/store-admin" });
   const tab: StoreTab = Route.useSearch().tab ?? "products";
   const setTab = (next: StoreTab) => void navigate({ search: { tab: next }, replace: true });
   const [draft, setDraft] = useState<ProductDraft>(EMPTY_PRODUCT);

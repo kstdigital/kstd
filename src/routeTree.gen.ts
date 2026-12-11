@@ -74,7 +74,7 @@ import { Route as AuthenticatedPostsRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedQuotesRouteImport } from './routes/_authenticated/quotes'
 import { Route as AuthenticatedShipmentsRouteImport } from './routes/_authenticated/shipments'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
-import { Route as AuthenticatedStoreRouteImport } from './routes/_authenticated/store'
+import { Route as AuthenticatedStoreAdminRouteImport } from './routes/_authenticated/store-admin'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as AdminDataRouteImport } from './routes/admin.data'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -422,9 +422,9 @@ const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedStoreRoute = AuthenticatedStoreRouteImport.update({
-  id: '/store',
-  path: '/store',
+const AuthenticatedStoreAdminRoute = AuthenticatedStoreAdminRouteImport.update({
+  id: '/store-admin',
+  path: '/store-admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
@@ -575,7 +575,7 @@ export interface FileRoutesByFullPath {
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
-  '/store': typeof AuthenticatedStoreRoute
+  '/store-admin': typeof AuthenticatedStoreAdminRoute
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
@@ -658,7 +658,7 @@ export interface FileRoutesByTo {
   '/quotes': typeof AuthenticatedQuotesRoute
   '/shipments': typeof AuthenticatedShipmentsRoute
   '/staff': typeof AuthenticatedStaffRoute
-  '/store': typeof StoreIndexRoute
+  '/store-admin': typeof AuthenticatedStoreAdminRoute
   '/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
@@ -669,6 +669,7 @@ export interface FileRoutesByTo {
   '/vessels/$id': typeof VesselsIdRoute
   '/blog': typeof BlogIndexRoute
   '/ports': typeof PortsIndexRoute
+  '/store': typeof StoreIndexRoute
   '/vessels': typeof VesselsIndexRoute
   '/api/public/ais-collect': typeof ApiPublicAisCollectRoute
   '/api/public/bachs-webhook': typeof ApiPublicBachsWebhookRoute
@@ -742,7 +743,7 @@ export interface FileRoutesById {
   '/_authenticated/quotes': typeof AuthenticatedQuotesRoute
   '/_authenticated/shipments': typeof AuthenticatedShipmentsRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
-  '/_authenticated/store': typeof AuthenticatedStoreRoute
+  '/_authenticated/store-admin': typeof AuthenticatedStoreAdminRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/admin/data': typeof AdminDataRoute
   '/api/chat': typeof ApiChatRoute
@@ -827,7 +828,7 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/shipments'
     | '/staff'
-    | '/store'
+    | '/store-admin'
     | '/support'
     | '/admin/data'
     | '/api/chat'
@@ -910,7 +911,7 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/shipments'
     | '/staff'
-    | '/store'
+    | '/store-admin'
     | '/support'
     | '/admin/data'
     | '/api/chat'
@@ -921,6 +922,7 @@ export interface FileRouteTypes {
     | '/vessels/$id'
     | '/blog'
     | '/ports'
+    | '/store'
     | '/vessels'
     | '/api/public/ais-collect'
     | '/api/public/bachs-webhook'
@@ -993,7 +995,7 @@ export interface FileRouteTypes {
     | '/_authenticated/quotes'
     | '/_authenticated/shipments'
     | '/_authenticated/staff'
-    | '/_authenticated/store'
+    | '/_authenticated/store-admin'
     | '/_authenticated/support'
     | '/admin/data'
     | '/api/chat'
@@ -1538,11 +1540,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/store': {
-      id: '/_authenticated/store'
-      path: '/store'
-      fullPath: '/store'
-      preLoaderRoute: typeof AuthenticatedStoreRouteImport
+    '/_authenticated/store-admin': {
+      id: '/_authenticated/store-admin'
+      path: '/store-admin'
+      fullPath: '/store-admin'
+      preLoaderRoute: typeof AuthenticatedStoreAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/support': {
@@ -1675,7 +1677,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedQuotesRoute: typeof AuthenticatedQuotesRoute
   AuthenticatedShipmentsRoute: typeof AuthenticatedShipmentsRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
-  AuthenticatedStoreRoute: typeof AuthenticatedStoreRoute
+  AuthenticatedStoreAdminRoute: typeof AuthenticatedStoreAdminRoute
   AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
 }
 
@@ -1694,7 +1696,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedQuotesRoute: AuthenticatedQuotesRoute,
   AuthenticatedShipmentsRoute: AuthenticatedShipmentsRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
-  AuthenticatedStoreRoute: AuthenticatedStoreRoute,
+  AuthenticatedStoreAdminRoute: AuthenticatedStoreAdminRoute,
   AuthenticatedSupportRoute: AuthenticatedSupportRoute,
 }
 
