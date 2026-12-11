@@ -16,6 +16,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const { user } = useSession();
   const { roles, isLoading } = useRoles(user?.id);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const storeSearch = useRouterState({ select: (state) => state.location.search as { tab?: string } });
+  const storeTab = storeSearch.tab ?? "products";
   const [menuOpen, setMenuOpen] = useState(false);
 
   const roleLabel = roles.length
@@ -45,24 +47,42 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               </p>
             ) : null}
             {items.map((item) => {
-              const active = pathname === item.to;
+              const active = item.tab ? pathname === item.to && (storeTab === item.tab || (item.tab === "products" && ["edit", "preview"].includes(storeTab))) : pathname === item.to;
               const Icon = item.icon;
-              return (
+              const className = cn(
+                "group mb-0.5 flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition",
+                active
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              );
+              const content = (
+                <>
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <span className="flex-1">{item.label}</span>
+                </>
+              );
+              return item.tab ? (
                 <Link
-                  key={item.to}
+                  key={item.label}
+                  to="/store"
+                  search={{ tab: item.tab }}
+                  preload="intent"
+                  onClick={() => setMenuOpen(false)}
+                  title={item.hint}
+                  className={className}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <Link
+                  key={item.label}
                   to={item.to}
                   preload="intent"
                   onClick={() => setMenuOpen(false)}
                   title={item.hint}
-                  className={cn(
-                    "group mb-0.5 flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition",
-                    active
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                  )}
+                  className={className}
                 >
-                  <Icon className="h-5 w-5 shrink-0" />
-                  <span className="flex-1">{item.label}</span>
+                  {content}
                 </Link>
               );
             })}

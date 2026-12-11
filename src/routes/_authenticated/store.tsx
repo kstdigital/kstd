@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ExternalLink, ImagePlus, Loader2, Pencil, Trash2, X } from "lucide-react";
+import { ExternalLink, ImagePlus, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRoles, useSession } from "@/hooks/use-session";
 import { DashboardTabs, EmptyState, Panel, StatCard, StatusBadge } from "@/components/dashboard/ui";
@@ -16,7 +16,13 @@ import { StoreOrders } from "@/components/dashboard/store-orders";
 import { StorePayments } from "@/components/dashboard/store-payments";
 import { STORE_CURRENCY, formatStorePrice, slugifyStoreItem } from "@/lib/store";
 
+const STORE_TABS = ["products", "edit", "categories", "preview", "orders", "payments"] as const;
+type StoreTab = (typeof STORE_TABS)[number];
+
 export const Route = createFileRoute("/_authenticated/store")({
+  validateSearch: (search: Record<string, unknown>): { tab?: StoreTab | undefined } => ({
+    tab: STORE_TABS.find((t) => t === search["tab"]),
+  }),
   head: () => ({ meta: [{ title: "Store — KST Workspace" }, { name: "robots", content: "noindex" }] }),
   component: StorePage,
 });
@@ -60,7 +66,9 @@ function StorePage() {
   const { roles } = useRoles(user?.id);
   const isSuperAdmin = roles.includes("super_admin");
   const isEditor = isSuperAdmin || roles.includes("content_manager");
-  const [tab, setTab] = useState<"products" | "edit" | "categories" | "preview" | "orders" | "payments">("products");
+  const navigate = useNavigate({ from: "/store" });
+  const tab: StoreTab = Route.useSearch().tab ?? "products";
+  const setTab = (next: StoreTab) => void navigate({ search: { tab: next }, replace: true });
   const [draft, setDraft] = useState<ProductDraft>(EMPTY_PRODUCT);
   const [category, setCategory] = useState<CategoryDraft>(EMPTY_CATEGORY);
   const [uploading, setUploading] = useState(false);
@@ -232,7 +240,7 @@ function StorePage() {
       <div>
         <h1 className="text-display text-2xl sm:text-3xl">STORE</h1>
         <p className="text-sm text-muted-foreground">
-          Manage the public store catalogue. Visitors browse products on the website and send an enquiry, which lands in Requests &amp; quotes.
+          Add products with images and prices, organise categories, follow orders and set up the payment gateways. Product enquiries land in Requests &amp; quotes.
         </p>
       </div>
 
@@ -265,7 +273,17 @@ function StorePage() {
       />
 
       {tab === "products" && (
-        <Panel title="Products" description="Published products appear on the public Store page.">
+        <Panel
+          title="Products"
+          description="Published products appear on the public Store page."
+          action={
+            isEditor ? (
+              <Button size="sm" onClick={() => { setDraft(EMPTY_PRODUCT); setTab("edit"); }}>
+                <Plus className="mr-1.5 h-4 w-4" /> Add product
+              </Button>
+            ) : undefined
+          }
+        >
           {isLoading ? (
             <EmptyState message="Loading products…" />
           ) : products.length === 0 ? (

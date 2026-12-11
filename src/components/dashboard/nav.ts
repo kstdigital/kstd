@@ -13,6 +13,9 @@ import {
   KeyRound,
   MessagesSquare,
   Store,
+  Tags,
+  ShoppingBag,
+  CreditCard,
 } from "lucide-react";
 import type { AppRole } from "@/hooks/use-session";
 
@@ -34,6 +37,8 @@ export type NavItem = {
     | "/ai-settings"
     | "/posts"
     | "/store";
+  /** For the Store section: which tab of /store this item opens. */
+  tab?: "products" | "categories" | "orders" | "payments";
   label: string;
   hint: string;
   icon: typeof Ship;
@@ -41,8 +46,8 @@ export type NavItem = {
   group: NavGroup;
 };
 
-export type NavGroup = "Overview" | "Clients & jobs" | "Messages" | "Website" | "Money" | "Settings";
-export const NAV_GROUPS: NavGroup[] = ["Overview", "Clients & jobs", "Messages", "Website", "Money", "Settings"];
+export type NavGroup = "Overview" | "Clients & jobs" | "Messages" | "Website" | "Store" | "Money" | "Settings";
+export const NAV_GROUPS: NavGroup[] = ["Overview", "Clients & jobs", "Messages", "Website", "Store", "Money", "Settings"];
 
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -127,11 +132,39 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/store",
-    label: "Store",
-    hint: "Products, orders & payments",
+    tab: "products",
+    label: "Products",
+    hint: "Add products, images & prices",
     icon: Store,
     roles: ["content_manager", "finance"],
-    group: "Website",
+    group: "Store",
+  },
+  {
+    to: "/store",
+    tab: "categories",
+    label: "Categories",
+    hint: "Group products",
+    icon: Tags,
+    roles: ["content_manager"],
+    group: "Store",
+  },
+  {
+    to: "/store",
+    tab: "orders",
+    label: "Orders",
+    hint: "Customer purchases",
+    icon: ShoppingBag,
+    roles: ["content_manager", "finance"],
+    group: "Store",
+  },
+  {
+    to: "/store",
+    tab: "payments",
+    label: "Payment gateways",
+    hint: "Flutterwave & Bachs",
+    icon: CreditCard,
+    roles: [],
+    group: "Store",
   },
   {
     to: "/import",
