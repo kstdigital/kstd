@@ -78,13 +78,23 @@ function CartPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-[1400px] px-4 py-12 md:px-6 md:py-16 lg:px-10">
-        <h1 className="font-display text-4xl uppercase leading-[0.95] tracking-tight md:text-5xl">Your cart</h1>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h1 className="font-display text-4xl uppercase leading-[0.95] tracking-tight md:text-5xl">Your cart</h1>
+          {lines.length > 0 && (
+            <Link
+              to="/store"
+              className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-primary hover:underline"
+            >
+              Continue shopping
+            </Link>
+          )}
+        </div>
 
         {lines.length === 0 ? (
           <div className="py-16 text-center">
             <ShoppingCart className="mx-auto h-10 w-10 text-muted-foreground/50" aria-hidden />
             <p className="mt-4 text-muted-foreground">Your cart is empty.</p>
-            <Link to="/store" className="mt-6 inline-block text-primary underline">Browse the store</Link>
+            <Link to="/store" className="mt-6 inline-block text-primary underline">Continue shopping</Link>
           </div>
         ) : (
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">

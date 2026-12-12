@@ -110,11 +110,8 @@ function ProductPage() {
                 </a>
               </div>
               {added && (
-                <p role="status" className="mt-4 text-sm">
-                  Added to your cart.{" "}
-                  <Link to="/cart" className="font-semibold text-primary underline">
-                    View cart &amp; pay
-                  </Link>
+                <p role="status" className="mt-4 text-sm text-muted-foreground">
+                  Added to your cart.
                 </p>
               )}
             </div>

@@ -69,6 +69,41 @@ export function useCart() {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
 
+let drawerOpen = false;
+const drawerListeners = new Set<() => void>();
+
+function notifyDrawer() {
+  drawerListeners.forEach((l) => l());
+}
+
+function subscribeDrawer(listener: () => void) {
+  drawerListeners.add(listener);
+  return () => {
+    drawerListeners.delete(listener);
+  };
+}
+
+export function useCartDrawerOpen() {
+  return useSyncExternalStore(subscribeDrawer, () => drawerOpen, () => false);
+}
+
+export function openCartDrawer() {
+  if (drawerOpen) return;
+  drawerOpen = true;
+  notifyDrawer();
+}
+
+export function closeCartDrawer() {
+  if (!drawerOpen) return;
+  drawerOpen = false;
+  notifyDrawer();
+}
+
+export function setCartDrawerOpen(open: boolean) {
+  if (open) openCartDrawer();
+  else closeCartDrawer();
+}
+
 export function addToCart(productId: string, quantity = 1) {
   const lines = read();
   const existing = lines.find((l) => l.productId === productId);
@@ -81,6 +116,7 @@ export function addToCart(productId: string, quantity = 1) {
   } else if (lines.length < MAX_CART_LINES) {
     write([...lines, { productId, quantity: Math.min(quantity, MAX_LINE_QUANTITY) }]);
   }
+  openCartDrawer();
 }
 
 export function setCartQuantity(productId: string, quantity: number) {
