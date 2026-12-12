@@ -1,6 +1,6 @@
 // Payment gateways for the store: Flutterwave and Bachs, with manual switching and automatic failover. Server-only.
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { decimalString, otherGateway, type Gateway } from "./payments";
+import { decimalString, otherGateway, type Gateway, type StoreOrderStatus } from "./payments";
 import { reminderHtml, sendZeptoMail } from "./zeptomail.server";
 
 export type PaymentSettings = {
@@ -16,7 +16,7 @@ export type PaymentSettings = {
 export type OrderRow = {
   id: string;
   order_number: string;
-  status: "pending" | "paid" | "failed" | "cancelled";
+  status: StoreOrderStatus;
   customer_name: string;
   company_name?: string | null;
   customer_email: string;
@@ -31,6 +31,41 @@ export type OrderRow = {
 
 /** Staff inbox that receives a copy of every store order. */
 export const STORE_ORDER_STAFF_EMAIL = "bobchukwuma@kingshippingtradings.com";
+export const STORE_ORDER_OPS_EMAIL = "ops@kingshippingtradings.com";
+
+const STAGE_COPY: Record<
+  "paid" | "in_progress" | "sent_out" | "delivered",
+  { label: string; staffSubject: string; customerSubject: string; customerBody: (name: string, orderNumber: string, summary: string) => string }
+> = {
+  paid: {
+    label: "paid",
+    staffSubject: "Paid store order",
+    customerSubject: "Payment received",
+    customerBody: (name, orderNumber, summary) =>
+      `Hello ${name},\n\nThank you for your order. We have received your payment.\n\n${summary}\n\nOur team will prepare your order next. Please quote ${orderNumber} in any correspondence.`,
+  },
+  in_progress: {
+    label: "in progress",
+    staffSubject: "Order in progress",
+    customerSubject: "Order in progress",
+    customerBody: (name, orderNumber, summary) =>
+      `Hello ${name},\n\nYour order is now in progress. Our team is preparing your items.\n\n${summary}\n\nPlease quote ${orderNumber} in any correspondence.`,
+  },
+  sent_out: {
+    label: "sent out",
+    staffSubject: "Order sent out",
+    customerSubject: "Order sent out",
+    customerBody: (name, orderNumber, summary) =>
+      `Hello ${name},\n\nYour order has been sent out for delivery.\n\n${summary}\n\nPlease quote ${orderNumber} in any correspondence.`,
+  },
+  delivered: {
+    label: "delivered",
+    staffSubject: "Order delivered",
+    customerSubject: "Order delivered",
+    customerBody: (name, orderNumber, summary) =>
+      `Hello ${name},\n\nYour order has been marked completed / delivered. Thank you for shopping with King Shipping Trading.\n\n${summary}\n\nPlease quote ${orderNumber} if you need anything further.`,
+  },
+};
 
 const FLW_API = "https://api.flutterwave.com/v3";
 const TIMEOUT_MS = 15000;
@@ -241,13 +276,13 @@ export async function markOrderPaid(orderId: string, gateway: Gateway, transacti
       ...(transactionId ? { gateway_transaction_id: transactionId } : {}),
     })
     .eq("id", orderId)
-    .neq("status", "paid")
+    .eq("status", "pending")
     .select("*")
     .maybeSingle();
   if (error) throw new Error(error.message);
   if (!updated) return { newlyPaid: false };
   try {
-    await sendOrderEmails(updated as OrderRow);
+    await sendOrderStageEmails(updated as OrderRow, "paid");
   } catch (e) {
     console.error(`Order ${updated.order_number} paid but emails failed: ${(e as Error).message}`);
   }
@@ -255,7 +290,8 @@ export async function markOrderPaid(orderId: string, gateway: Gateway, transacti
 }
 
 function orderMoney(order: OrderRow, n: number) {
-  return `${order.currency} ${Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
+  const locale = order.currency === "NGN" ? "en-NG" : "en-US";
+  return `${order.currency} ${Number(n).toLocaleString(locale, { minimumFractionDigits: 2 })}`;
 }
 
 function formatOrderItemLines(order: OrderRow, items: { name: string; quantity: number; unit_price: number; line_total: number }[]) {
@@ -285,44 +321,44 @@ function staffOrderBody(order: OrderRow & { subtotal?: number | string | null; d
     .join("\n");
 }
 
-/** Emails a staff copy as soon as checkout creates the order and a payment link is ready. */
+/** Emails staff + ops as soon as checkout creates the order and a payment link is ready. */
 export async function sendNewOrderStaffCopy(order: OrderRow) {
   const db = await admin();
   const { data: items } = await db.from("store_order_items").select("name, quantity, unit_price, line_total").eq("order_id", order.id);
   const lines = formatOrderItemLines(order, (items ?? []) as { name: string; quantity: number; unit_price: number; line_total: number }[]);
-  await sendZeptoMail({
-    to: STORE_ORDER_STAFF_EMAIL,
-    sender: "ops",
-    subject: `New store order — ${order.order_number}`,
-    html: reminderHtml(staffOrderBody(order, lines, "awaiting payment")),
-  });
+  const html = reminderHtml(staffOrderBody(order, lines, "awaiting payment"));
+  const subject = `New store order — ${order.order_number}`;
+  await sendZeptoMail({ to: STORE_ORDER_STAFF_EMAIL, sender: "ops", subject, html });
+  await sendZeptoMail({ to: STORE_ORDER_OPS_EMAIL, sender: "ops", subject, html });
 }
 
-async function sendOrderEmails(order: OrderRow) {
+/** Customer + staff + ops emails for payment and each fulfillment stage. */
+export async function sendOrderStageEmails(order: OrderRow, stage: keyof typeof STAGE_COPY) {
+  const copy = STAGE_COPY[stage];
   const db = await admin();
   const { data: items } = await db.from("store_order_items").select("name, quantity, unit_price, line_total").eq("order_id", order.id);
   const typedItems = (items ?? []) as { name: string; quantity: number; unit_price: number; line_total: number }[];
   const lines = formatOrderItemLines(order, typedItems);
-  const summary = `Order ${order.order_number}\n${lines}\nTotal paid: ${orderMoney(order, Number(order.total))}`;
+  const summary = `Order ${order.order_number}\n${lines}\nTotal: ${orderMoney(order, Number(order.total))}`;
   await sendZeptoMail({
     to: order.customer_email,
     toName: order.customer_name,
     sender: "ops",
-    subject: `Payment received — order ${order.order_number}`,
-    html: reminderHtml(
-      `Hello ${order.customer_name},\n\nThank you for your order. We have received your payment.\n\n${summary}\n\nOur team will contact you shortly about delivery. Please quote ${order.order_number} in any correspondence.`,
-    ),
+    subject: `${copy.customerSubject} — order ${order.order_number}`,
+    html: reminderHtml(copy.customerBody(order.customer_name, order.order_number, summary)),
   });
+  const staffHtml = reminderHtml(staffOrderBody(order, lines, copy.label));
+  const staffSubject = `${copy.staffSubject} — ${order.order_number}`;
   await sendZeptoMail({
     to: STORE_ORDER_STAFF_EMAIL,
     sender: "ops",
-    subject: `Paid store order — ${order.order_number}`,
-    html: reminderHtml(staffOrderBody(order, lines, "paid")),
+    subject: staffSubject,
+    html: staffHtml,
   });
   await sendZeptoMail({
-    to: "ops@kingshippingtradings.com",
+    to: STORE_ORDER_OPS_EMAIL,
     sender: "ops",
-    subject: `Paid store order — ${order.order_number}`,
-    html: reminderHtml(staffOrderBody(order, lines, "paid")),
+    subject: staffSubject,
+    html: staffHtml,
   });
 }

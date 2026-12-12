@@ -37,7 +37,7 @@ function CartPage() {
   const rows = lines.map((l) => ({ ...l, product: products.find((p) => p.id === l.productId) }));
   const buyable = rows.filter((r) => r.product && Number(r.product.price) > 0);
   const unavailable = rows.filter((r) => !r.product || Number(r.product.price) <= 0);
-  const currency = buyable[0]?.product?.currency ?? "NGN";
+  const currency = buyable[0]?.product?.currency ?? "USD";
   const pricing = priceOrder(
     buyable.map((r) => ({
       unitPrice: Number(r.product!.price),

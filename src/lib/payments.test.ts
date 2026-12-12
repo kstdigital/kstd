@@ -17,7 +17,7 @@ const order: OrderRow = {
   customer_name: "Test Client",
   customer_email: "client@example.com",
   customer_phone: null,
-  currency: "NGN",
+  currency: "USD",
   total: 4500,
   gateway: null,
   gateway_checkout_id: null,

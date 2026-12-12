@@ -1,4 +1,4 @@
-export const STORE_CURRENCY = "NGN";
+export const STORE_CURRENCY = "USD";
 
 export function slugifyStoreItem(value: string) {
   return value
@@ -20,6 +20,6 @@ export function formatStorePrice(amount: number, currency = STORE_CURRENCY) {
       maximumFractionDigits: 2,
     }).format(amount);
   } catch {
-    return `${currency} ${amount.toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
+    return `${currency} ${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
   }
 }

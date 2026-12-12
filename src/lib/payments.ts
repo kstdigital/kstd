@@ -4,6 +4,48 @@ export const GATEWAYS = ["flutterwave", "bachs"] as const;
 export type Gateway = (typeof GATEWAYS)[number];
 export const GATEWAY_LABELS: Record<Gateway, string> = { flutterwave: "Flutterwave", bachs: "Bachs" };
 
+export const STORE_ORDER_STATUSES = [
+  "pending",
+  "paid",
+  "in_progress",
+  "sent_out",
+  "delivered",
+  "failed",
+  "cancelled",
+] as const;
+export type StoreOrderStatus = (typeof STORE_ORDER_STATUSES)[number];
+
+/** Payment confirmed or later fulfillment — counts toward paid revenue. */
+export const REVENUE_ORDER_STATUSES = ["paid", "in_progress", "sent_out", "delivered"] as const;
+export type RevenueOrderStatus = (typeof REVENUE_ORDER_STATUSES)[number];
+
+export const FULFILLMENT_NEXT: Partial<Record<StoreOrderStatus, StoreOrderStatus>> = {
+  paid: "in_progress",
+  in_progress: "sent_out",
+  sent_out: "delivered",
+};
+
+export const FULFILLMENT_ACTION_LABELS: Partial<Record<StoreOrderStatus, string>> = {
+  in_progress: "Mark in progress",
+  sent_out: "Mark sent out",
+  delivered: "Mark delivered",
+};
+
+export const ORDER_STATUS_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "pending", label: "Awaiting payment" },
+  { id: "paid", label: "Paid" },
+  { id: "in_progress", label: "In progress" },
+  { id: "sent_out", label: "Sent out" },
+  { id: "delivered", label: "Delivered" },
+  { id: "failed", label: "Failed" },
+] as const;
+export type OrderStatusFilter = (typeof ORDER_STATUS_FILTERS)[number]["id"];
+
+export function isRevenueOrderStatus(status: string): status is RevenueOrderStatus {
+  return (REVENUE_ORDER_STATUSES as readonly string[]).includes(status);
+}
+
 export function otherGateway(gateway: Gateway): Gateway {
   return gateway === "flutterwave" ? "bachs" : "flutterwave";
 }

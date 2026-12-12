@@ -6,6 +6,7 @@ import { z } from "zod";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { getStoreOrderStatus } from "@/lib/store-orders.functions";
+import { isRevenueOrderStatus } from "@/lib/payments";
 import { formatStorePrice } from "@/lib/store";
 import { clearCart } from "@/lib/cart";
 
@@ -27,7 +28,7 @@ function CheckoutComplete() {
   });
 
   useEffect(() => {
-    if (order?.status === "paid") clearCart();
+    if (order && isRevenueOrderStatus(order.status)) clearCart();
   }, [order?.status]);
 
   return (
@@ -42,7 +43,7 @@ function CheckoutComplete() {
           </>
         ) : isLoading || !order ? (
           <p className="text-muted-foreground">Checking your payment…</p>
-        ) : order.status === "paid" ? (
+        ) : isRevenueOrderStatus(order.status) ? (
           <>
             <CheckCircle2 className="mx-auto h-12 w-12 text-primary" aria-hidden />
             <h1 className="mt-6 font-display text-3xl uppercase">Payment received</h1>

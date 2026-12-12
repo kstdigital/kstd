@@ -2,7 +2,16 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { GATEWAYS, checkoutSchema, priceOrder, roundMoney, MAX_LINE_QUANTITY, type Gateway } from "./payments";
+import {
+  FULFILLMENT_NEXT,
+  GATEWAYS,
+  checkoutSchema,
+  priceOrder,
+  roundMoney,
+  MAX_LINE_QUANTITY,
+  type Gateway,
+  type StoreOrderStatus,
+} from "./payments";
 
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -186,7 +195,7 @@ export const getStoreOrderStatus = createServerFn({ method: "POST" })
     }
     return {
       orderNumber: order.order_number as string,
-      status: order.status as "pending" | "paid" | "failed" | "cancelled",
+      status: order.status as StoreOrderStatus,
       total: Number(order.total),
       currency: order.currency as string,
     };
@@ -208,7 +217,7 @@ export const listStoreOrders = createServerFn({ method: "GET" })
     return (data ?? []) as {
       id: string;
       order_number: string;
-      status: "pending" | "paid" | "failed" | "cancelled";
+      status: StoreOrderStatus;
       customer_name: string;
       company_name: string;
       customer_email: string;
@@ -227,6 +236,67 @@ export const listStoreOrders = createServerFn({ method: "GET" })
       created_at: string;
       store_order_items: { id: string; name: string; quantity: number; unit_price: number; line_total: number }[];
     }[];
+  });
+
+async function assertStoreStaff(context: { supabase: any; userId: string }) {
+  const ok =
+    (await hasRole(context, "super_admin")) ||
+    (await hasRole(context, "finance")) ||
+    (await hasRole(context, "content_manager"));
+  if (!ok) throw new Error("You do not have access to update store orders.");
+}
+
+/** Advance a paid order through in progress → sent out → delivered, emailing customer + ops each time. */
+export const updateStoreOrderFulfillment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        orderId: z.string().uuid(),
+        status: z.enum(["in_progress", "sent_out", "delivered"]),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    await assertStoreStaff(context);
+    const db = await admin();
+    const { data: order, error: loadError } = await db
+      .from("store_orders")
+      .select("*")
+      .eq("id", data.orderId)
+      .maybeSingle();
+    if (loadError) throw new Error(loadError.message);
+    if (!order) return { ok: false as const, error: "Order not found." };
+
+    const current = order.status as StoreOrderStatus;
+    const expected = FULFILLMENT_NEXT[current];
+    if (expected !== data.status) {
+      return {
+        ok: false as const,
+        error:
+          expected
+            ? `This order is ${current.replace(/_/g, " ")}. Next step is ${expected.replace(/_/g, " ")}.`
+            : `Order ${order.order_number} cannot move to ${data.status.replace(/_/g, " ")} from ${current.replace(/_/g, " ")}.`,
+      };
+    }
+
+    const { data: updated, error } = await db
+      .from("store_orders")
+      .update({ status: data.status })
+      .eq("id", data.orderId)
+      .eq("status", current)
+      .select("*")
+      .maybeSingle();
+    if (error) return { ok: false as const, error: error.message };
+    if (!updated) return { ok: false as const, error: "Order status changed. Refresh and try again." };
+
+    try {
+      const { sendOrderStageEmails } = await import("./payments.server");
+      await sendOrderStageEmails(updated, data.status);
+    } catch (e) {
+      console.error(`Order ${updated.order_number} status ${data.status} but emails failed: ${(e as Error).message}`);
+    }
+    return { ok: true as const, status: data.status as StoreOrderStatus };
   });
 
 export const getPaymentAdminSettings = createServerFn({ method: "GET" })

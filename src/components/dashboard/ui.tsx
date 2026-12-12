@@ -86,11 +86,16 @@ export function Panel({
 
 const TONES: Record<string, string> = {
   in_transit: "bg-info-soft text-primary",
+  in_progress: "bg-info-soft text-primary",
+  sent_out: "bg-warning-soft text-warning-foreground",
   delivered: "bg-success-soft text-success-foreground",
   paid: "bg-success-soft text-success-foreground",
   active: "bg-success-soft text-success-foreground",
   closed: "bg-success-soft text-success-foreground",
   partially_paid: "bg-warning-soft text-warning-foreground",
+  pending: "bg-warning-soft text-warning-foreground",
+  failed: "bg-destructive/10 text-destructive",
+  cancelled: "bg-muted text-muted-foreground",
   delayed: "bg-destructive/10 text-destructive",
   overdue: "bg-destructive/10 text-destructive",
   high: "bg-destructive/10 text-destructive",
