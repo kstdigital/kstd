@@ -56,6 +56,15 @@ export function StoreOrders() {
                         </li>
                       ))}
                     </ul>
+                    {(Number(o.discount_amount) > 0 || o.subtotal != null) && (
+                      <p className="text-xs text-muted-foreground">
+                        Subtotal {formatStorePrice(Number(o.subtotal ?? o.total), o.currency)}
+                        {Number(o.discount_amount) > 0 && (
+                          <> · Discount {Number(o.discount_percent)}% (−{formatStorePrice(Number(o.discount_amount), o.currency)})</>
+                        )}
+                        {" · "}Total {formatStorePrice(Number(o.total), o.currency)}
+                      </p>
+                    )}
                     <p>
                       <strong>{o.customer_name}</strong>
                       {o.company_name && <> · {o.company_name}</>}

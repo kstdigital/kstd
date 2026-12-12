@@ -42,7 +42,7 @@ export const listPublicStoreProducts = createServerFn({ method: "GET" }).handler
     .select("id, name, slug, description, category_id, price, currency, image_url, product_categories(name, slug)")
     .eq("is_published", true)
     .order("updated_at", { ascending: false })
-    .limit(100);
+    .limit(2000);
   if (error) throw new Error(error.message);
   return data ?? [];
 });

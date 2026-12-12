@@ -262,10 +262,13 @@ function formatOrderItemLines(order: OrderRow, items: { name: string; quantity: 
   return items.map((i) => `${i.quantity} × ${i.name} — ${orderMoney(order, i.line_total)}`).join("\n");
 }
 
-function staffOrderBody(order: OrderRow, lines: string, statusLabel: string) {
+function staffOrderBody(order: OrderRow & { subtotal?: number | string | null; discount_amount?: number | string | null; discount_percent?: number | string | null }, lines: string, statusLabel: string) {
+  const discount = Number(order.discount_amount ?? 0);
   return [
     `Order ${order.order_number} (${statusLabel})`,
     lines,
+    order.subtotal != null ? `Subtotal: ${orderMoney(order, Number(order.subtotal))}` : null,
+    discount > 0 ? `Discount: ${Number(order.discount_percent ?? 0)}% (−${orderMoney(order, discount)})` : null,
     `Total: ${orderMoney(order, Number(order.total))}`,
     "",
     `Customer: ${order.customer_name}`,

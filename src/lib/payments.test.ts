@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { deepStrictEqual, rejects, strictEqual } from "node:assert";
 import { createHmac } from "node:crypto";
-import { decimalString, orderTotal, otherGateway } from "./payments";
+import { decimalString, orderTotal, otherGateway, priceOrder, provisionVolumeDiscountRate } from "./payments";
 import {
   startPayment,
   verifyBachsSignature,
@@ -50,6 +50,24 @@ test("order totals are computed in whole kobo and formatted for Bachs", () => {
   strictEqual(decimalString(1500), "1500.00");
   strictEqual(otherGateway("flutterwave"), "bachs");
   strictEqual(otherGateway("bachs"), "flutterwave");
+});
+
+test("provision volume discount tiers and bond/water rules auto-apply", () => {
+  strictEqual(provisionVolumeDiscountRate(499.99), 0);
+  strictEqual(provisionVolumeDiscountRate(500), 0.1);
+  strictEqual(provisionVolumeDiscountRate(1000), 0.2);
+  strictEqual(provisionVolumeDiscountRate(5000), 0.25);
+
+  const priced = priceOrder([
+    { unitPrice: 400, quantity: 2, categorySlug: "fresh-vegetables" }, // 800 → 10% volume
+    { unitPrice: 100, quantity: 1, categorySlug: "cigarettes" }, // bond always 10%
+    { unitPrice: 50, quantity: 2, categorySlug: "drinking-water" }, // water capped at 10%
+  ]);
+  strictEqual(priced.subtotal, 1000);
+  strictEqual(priced.volumeRate, 0.2);
+  // veggies 800*20%=160, bond 100*10%=10, water 100*10%=10 → 180
+  strictEqual(priced.discountAmount, 180);
+  strictEqual(priced.total, 820);
 });
 
 test("Bachs webhook signatures are verified against the raw body and rejected when stale or wrong", () => {

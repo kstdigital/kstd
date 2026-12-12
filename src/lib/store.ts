@@ -12,9 +12,9 @@ export function slugifyStoreItem(value: string) {
     .replace(/-+$/g, "");
 }
 
-/** Shown on the store and product pages (bond + provision price lists). */
+/** Shown on the store and product pages (bond + provision price lists). Discounts auto-apply at checkout. */
 export const STORE_DELIVERY_NOTE =
-  "Bond: 10% discount & free delivery — Cotonou, Lomé. Provisions (Tema, Lomé & Cotonou): $500–999 → 10%, $1,000–4,999 → 20%, $5,000+ → 25%; free delivery on board for alongside berth (anchorage boat charges extra). Drinking water: 10% discount only.";
+  "Discounts apply automatically at checkout. Bond: 10% off. Provisions (Tema, Lomé & Cotonou): $500–999 → 10%, $1,000–4,999 → 20%, $5,000+ → 25%. Drinking water capped at 10%. Free delivery on board for alongside berth (anchorage boat charges extra).";
 
 export function formatStorePrice(amount: number, currency = STORE_CURRENCY) {
   try {

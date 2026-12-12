@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { GATEWAYS, checkoutSchema, orderTotal, roundMoney, MAX_LINE_QUANTITY, type Gateway } from "./payments";
+import { GATEWAYS, checkoutSchema, priceOrder, roundMoney, MAX_LINE_QUANTITY, type Gateway } from "./payments";
 
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -59,13 +59,14 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
     }
     const { data: products, error: productError } = await db
       .from("store_products")
-      .select("id, name, price, currency")
+      .select("id, name, price, currency, product_categories(slug)")
       .in("id", [...merged.keys()])
       .eq("is_published", true);
     if (productError) return { ok: false as const, message: "We could not load your cart. Please try again." };
-    const byId = new Map<string, { id: string; name: string; price: number | string; currency: string }>(
-      (products ?? []).map((p: { id: string }) => [p.id, p as never]),
-    );
+    const byId = new Map<
+      string,
+      { id: string; name: string; price: number | string; currency: string; product_categories?: { slug: string } | null }
+    >((products ?? []).map((p: { id: string }) => [p.id, p as never]));
     const lines = [...merged.entries()].map(([productId, quantity]) => ({ product: byId.get(productId), quantity }));
     if (lines.some((l) => !l.product || Number(l.product.price) <= 0)) {
       return { ok: false as const, message: "Some items in your cart are no longer available for online payment. Please review your cart." };
@@ -76,12 +77,14 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
       currency: l.product!.currency,
       unitPrice: roundMoney(Number(l.product!.price)),
       quantity: l.quantity,
+      categorySlug: l.product!.product_categories?.slug ?? null,
     }));
     const currency = priced[0]!.currency;
     if (priced.some((p) => p.currency !== currency)) {
       return { ok: false as const, message: "Your cart mixes currencies. Please pay for them in separate orders." };
     }
-    const total = orderTotal(priced);
+    const pricing = priceOrder(priced);
+    const { subtotal, discountAmount, discountPercent, total } = pricing;
 
     const { count, error: limitError } = await db
       .from("store_orders")
@@ -104,6 +107,9 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
           delivery_address: data.address,
           notes: data.notes || null,
           currency,
+          subtotal,
+          discount_amount: discountAmount,
+          discount_percent: discountPercent,
           total,
         })
         .select("*")
@@ -114,13 +120,13 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
     if (!order) return { ok: false as const, message: "We could not create your order. Please try again." };
 
     const { error: itemsError } = await db.from("store_order_items").insert(
-      priced.map((p) => ({
+      priced.map((p, index) => ({
         order_id: order.id,
         product_id: p.id,
         name: p.name,
         unit_price: p.unitPrice,
         quantity: p.quantity,
-        line_total: roundMoney(p.unitPrice * p.quantity),
+        line_total: pricing.lineDiscounts[index]!.lineTotal,
       })),
     );
     if (itemsError) {
@@ -194,7 +200,7 @@ export const listStoreOrders = createServerFn({ method: "GET" })
     const { data, error } = await (context.supabase as any)
       .from("store_orders")
       .select(
-        "id, order_number, status, customer_name, company_name, customer_email, customer_phone, delivery_address, notes, currency, total, gateway, failed_over_from, payment_error, paid_at, created_at, store_order_items(id, name, quantity, unit_price, line_total)",
+        "id, order_number, status, customer_name, company_name, customer_email, customer_phone, delivery_address, notes, currency, subtotal, discount_amount, discount_percent, total, gateway, failed_over_from, payment_error, paid_at, created_at, store_order_items(id, name, quantity, unit_price, line_total)",
       )
       .order("created_at", { ascending: false })
       .limit(200);
@@ -210,6 +216,9 @@ export const listStoreOrders = createServerFn({ method: "GET" })
       delivery_address: string | null;
       notes: string | null;
       currency: string;
+      subtotal: number | null;
+      discount_amount: number;
+      discount_percent: number;
       total: number;
       gateway: Gateway | null;
       failed_over_from: Gateway | null;

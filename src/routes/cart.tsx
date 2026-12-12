@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { listPublicStoreProducts } from "@/lib/store.functions";
 import { getStoreCheckoutStatus, startStoreCheckout } from "@/lib/store-orders.functions";
 import { formatStorePrice } from "@/lib/store";
-import { checkoutSchema, orderTotal } from "@/lib/payments";
+import { checkoutSchema, priceOrder } from "@/lib/payments";
 import { removeFromCart, setCartQuantity, useCart } from "@/lib/cart";
 
 const productsQuery = queryOptions({ queryKey: ["store", "products"], queryFn: () => listPublicStoreProducts() });
@@ -38,7 +38,14 @@ function CartPage() {
   const buyable = rows.filter((r) => r.product && Number(r.product.price) > 0);
   const unavailable = rows.filter((r) => !r.product || Number(r.product.price) <= 0);
   const currency = buyable[0]?.product?.currency ?? "NGN";
-  const total = orderTotal(buyable.map((r) => ({ unitPrice: Number(r.product!.price), quantity: r.quantity })));
+  const pricing = priceOrder(
+    buyable.map((r) => ({
+      unitPrice: Number(r.product!.price),
+      quantity: r.quantity,
+      categorySlug: r.product!.product_categories?.slug ?? null,
+    })),
+  );
+  const { subtotal, discountAmount, discountPercent, total } = pricing;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,10 +130,26 @@ function CartPage() {
                   Items without an online price are left out of the payment. Remove them, or request them through their product page.
                 </p>
               )}
-              <p className="mt-6 flex items-center justify-between text-lg font-semibold">
-                <span>Total</span>
-                <span>{formatStorePrice(total, currency)}</span>
-              </p>
+              <div className="mt-6 space-y-2 text-sm">
+                <p className="flex items-center justify-between text-muted-foreground">
+                  <span>Subtotal</span>
+                  <span>{formatStorePrice(subtotal, currency)}</span>
+                </p>
+                {discountAmount > 0 ? (
+                  <p className="flex items-center justify-between text-primary">
+                    <span>Discount ({discountPercent}%)</span>
+                    <span>−{formatStorePrice(discountAmount, currency)}</span>
+                  </p>
+                ) : (
+                  <p className="text-muted-foreground">
+                    Add items to reach $500 for 10% off, $1,000 for 20%, or $5,000 for 25%. Bond items already include 10% off. Drinking water is capped at 10%.
+                  </p>
+                )}
+                <p className="flex items-center justify-between text-lg font-semibold text-foreground">
+                  <span>Total</span>
+                  <span>{formatStorePrice(total, currency)}</span>
+                </p>
+              </div>
             </div>
 
             <div>
