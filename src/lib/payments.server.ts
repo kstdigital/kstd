@@ -18,13 +18,19 @@ export type OrderRow = {
   order_number: string;
   status: "pending" | "paid" | "failed" | "cancelled";
   customer_name: string;
+  company_name?: string | null;
   customer_email: string;
   customer_phone: string | null;
+  delivery_address?: string | null;
+  notes?: string | null;
   currency: string;
   total: number | string;
   gateway: Gateway | null;
   gateway_checkout_id: string | null;
 };
+
+/** Staff inbox that receives a copy of every store order. */
+export const STORE_ORDER_STAFF_EMAIL = "bobchukwuma@kingshippingtradings.com";
 
 const FLW_API = "https://api.flutterwave.com/v3";
 const TIMEOUT_MS = 15000;
@@ -248,14 +254,53 @@ export async function markOrderPaid(orderId: string, gateway: Gateway, transacti
   return { newlyPaid: true };
 }
 
+function orderMoney(order: OrderRow, n: number) {
+  return `${order.currency} ${Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
+}
+
+function formatOrderItemLines(order: OrderRow, items: { name: string; quantity: number; unit_price: number; line_total: number }[]) {
+  return items.map((i) => `${i.quantity} × ${i.name} — ${orderMoney(order, i.line_total)}`).join("\n");
+}
+
+function staffOrderBody(order: OrderRow, lines: string, statusLabel: string) {
+  return [
+    `Order ${order.order_number} (${statusLabel})`,
+    lines,
+    `Total: ${orderMoney(order, Number(order.total))}`,
+    "",
+    `Customer: ${order.customer_name}`,
+    `Company: ${order.company_name?.trim() || "Not provided"}`,
+    `Email: ${order.customer_email}`,
+    `Phone: ${order.customer_phone?.trim() || "Not provided"}`,
+    `Delivery address: ${order.delivery_address?.trim() || "Not provided"}`,
+    order.notes?.trim() ? `Notes: ${order.notes.trim()}` : null,
+    order.gateway ? `Gateway: ${order.gateway}` : null,
+    "",
+    "Open Store → Orders in the staff workspace for the full record.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Emails a staff copy as soon as checkout creates the order and a payment link is ready. */
+export async function sendNewOrderStaffCopy(order: OrderRow) {
+  const db = await admin();
+  const { data: items } = await db.from("store_order_items").select("name, quantity, unit_price, line_total").eq("order_id", order.id);
+  const lines = formatOrderItemLines(order, (items ?? []) as { name: string; quantity: number; unit_price: number; line_total: number }[]);
+  await sendZeptoMail({
+    to: STORE_ORDER_STAFF_EMAIL,
+    sender: "ops",
+    subject: `New store order — ${order.order_number}`,
+    html: reminderHtml(staffOrderBody(order, lines, "awaiting payment")),
+  });
+}
+
 async function sendOrderEmails(order: OrderRow) {
   const db = await admin();
   const { data: items } = await db.from("store_order_items").select("name, quantity, unit_price, line_total").eq("order_id", order.id);
-  const money = (n: number) => `${order.currency} ${Number(n).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
-  const lines = ((items ?? []) as { name: string; quantity: number; unit_price: number; line_total: number }[])
-    .map((i) => `${i.quantity} × ${i.name} — ${money(i.line_total)}`)
-    .join("\n");
-  const summary = `Order ${order.order_number}\n${lines}\nTotal paid: ${money(Number(order.total))}`;
+  const typedItems = (items ?? []) as { name: string; quantity: number; unit_price: number; line_total: number }[];
+  const lines = formatOrderItemLines(order, typedItems);
+  const summary = `Order ${order.order_number}\n${lines}\nTotal paid: ${orderMoney(order, Number(order.total))}`;
   await sendZeptoMail({
     to: order.customer_email,
     toName: order.customer_name,
@@ -266,11 +311,15 @@ async function sendOrderEmails(order: OrderRow) {
     ),
   });
   await sendZeptoMail({
+    to: STORE_ORDER_STAFF_EMAIL,
+    sender: "ops",
+    subject: `Paid store order — ${order.order_number}`,
+    html: reminderHtml(staffOrderBody(order, lines, "paid")),
+  });
+  await sendZeptoMail({
     to: "ops@kingshippingtradings.com",
     sender: "ops",
-    subject: `New paid store order — ${order.order_number}`,
-    html: reminderHtml(
-      `${summary}\n\nCustomer: ${order.customer_name}\nEmail: ${order.customer_email}\nPhone: ${order.customer_phone ?? "Not provided"}\nPaid via: ${order.gateway ?? "unknown"}\n\nOpen Store > Orders in the staff workspace for delivery details.`,
-    ),
+    subject: `Paid store order — ${order.order_number}`,
+    html: reminderHtml(staffOrderBody(order, lines, "paid")),
   });
 }

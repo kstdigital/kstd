@@ -57,7 +57,10 @@ export function StoreOrders() {
                       ))}
                     </ul>
                     <p>
-                      <strong>{o.customer_name}</strong> · <a className="text-primary underline" href={`mailto:${o.customer_email}`}>{o.customer_email}</a>
+                      <strong>{o.customer_name}</strong>
+                      {o.company_name && <> · {o.company_name}</>}
+                      {" · "}
+                      <a className="text-primary underline" href={`mailto:${o.customer_email}`}>{o.customer_email}</a>
                       {o.customer_phone && <> · {o.customer_phone}</>}
                     </p>
                     {o.delivery_address && <p className="whitespace-pre-line text-muted-foreground">Deliver to: {o.delivery_address}</p>}

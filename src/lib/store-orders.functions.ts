@@ -45,7 +45,7 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => checkoutSchema.parse(input))
   .handler(async ({ data }) => {
     if (data.website) return { ok: false as const, message: "Please try again." };
-    const { loadPaymentSettings, gatewayConfigured, newOrderNumber, startPayment } = await import("./payments.server");
+    const { loadPaymentSettings, gatewayConfigured, newOrderNumber, sendNewOrderStaffCopy, startPayment } = await import("./payments.server");
     const settings = await loadPaymentSettings();
     if (!settings.checkout_enabled || !GATEWAYS.some((g) => gatewayConfigured(settings, g))) {
       return { ok: false as const, message: "Online payment is not available yet. Please send us an enquiry for the product instead." };
@@ -98,9 +98,10 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
         .insert({
           order_number: newOrderNumber(),
           customer_name: data.name,
+          company_name: data.companyName,
           customer_email: data.email,
-          customer_phone: data.phone || null,
-          delivery_address: data.address || null,
+          customer_phone: data.phone,
+          delivery_address: data.address,
           notes: data.notes || null,
           currency,
           total,
@@ -138,6 +139,11 @@ export const startStoreCheckout = createServerFn({ method: "POST" })
           payment_error: null,
         })
         .eq("id", order.id);
+      try {
+        await sendNewOrderStaffCopy({ ...order, gateway: started.gateway });
+      } catch (mailError) {
+        console.error(`Order ${order.order_number}: staff copy email failed: ${(mailError as Error).message}`);
+      }
       return { ok: true as const, url: started.url, orderNumber: order.order_number as string };
     } catch (error) {
       const detail = (error as Error).message.slice(0, 500);
@@ -188,7 +194,7 @@ export const listStoreOrders = createServerFn({ method: "GET" })
     const { data, error } = await (context.supabase as any)
       .from("store_orders")
       .select(
-        "id, order_number, status, customer_name, customer_email, customer_phone, delivery_address, notes, currency, total, gateway, failed_over_from, payment_error, paid_at, created_at, store_order_items(id, name, quantity, unit_price, line_total)",
+        "id, order_number, status, customer_name, company_name, customer_email, customer_phone, delivery_address, notes, currency, total, gateway, failed_over_from, payment_error, paid_at, created_at, store_order_items(id, name, quantity, unit_price, line_total)",
       )
       .order("created_at", { ascending: false })
       .limit(200);
@@ -198,6 +204,7 @@ export const listStoreOrders = createServerFn({ method: "GET" })
       order_number: string;
       status: "pending" | "paid" | "failed" | "cancelled";
       customer_name: string;
+      company_name: string;
       customer_email: string;
       customer_phone: string | null;
       delivery_address: string | null;

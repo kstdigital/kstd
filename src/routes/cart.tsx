@@ -139,9 +139,10 @@ function CartPage() {
                 <form onSubmit={onSubmit} className="mt-6 space-y-4" aria-label="Checkout">
                   <fieldset disabled={pending} className="space-y-4">
                     <div className="space-y-2"><Label htmlFor={`${id}-name`}>Name *</Label><Input id={`${id}-name`} name="name" autoComplete="name" required minLength={2} maxLength={120} /></div>
-                    <div className="space-y-2"><Label htmlFor={`${id}-email`}>Email *</Label><Input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={255} /></div>
-                    <div className="space-y-2"><Label htmlFor={`${id}-phone`}>Phone</Label><Input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" maxLength={40} /></div>
-                    <div className="space-y-2"><Label htmlFor={`${id}-address`}>Delivery address</Label><Textarea id={`${id}-address`} name="address" rows={3} maxLength={500} autoComplete="street-address" /></div>
+                    <div className="space-y-2"><Label htmlFor={`${id}-company`}>Company name *</Label><Input id={`${id}-company`} name="companyName" autoComplete="organization" required minLength={2} maxLength={160} /></div>
+                    <div className="space-y-2"><Label htmlFor={`${id}-email`}>Email address *</Label><Input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={255} /></div>
+                    <div className="space-y-2"><Label htmlFor={`${id}-phone`}>Phone number *</Label><Input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" required minLength={7} maxLength={40} /></div>
+                    <div className="space-y-2"><Label htmlFor={`${id}-address`}>Delivery address *</Label><Textarea id={`${id}-address`} name="address" rows={3} required minLength={8} maxLength={500} autoComplete="street-address" /></div>
                     <div className="space-y-2"><Label htmlFor={`${id}-notes`}>Notes</Label><Textarea id={`${id}-notes`} name="notes" rows={2} maxLength={1000} /></div>
                     <div hidden aria-hidden="true"><label htmlFor={`${id}-website`}>Website</label><input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" /></div>
                   </fieldset>

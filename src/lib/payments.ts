@@ -22,14 +22,15 @@ export const checkoutSchema = z.object({
     .min(1, "Your cart is empty.")
     .max(MAX_CART_LINES),
   name: z.string().trim().min(2, "Please enter your name.").max(120),
+  companyName: z.string().trim().min(2, "Please enter your company name.").max(160),
   email: z
     .string()
     .trim()
     .email("Please enter a valid email address.")
     .max(255)
     .transform((v) => v.toLowerCase()),
-  phone: z.string().trim().max(40).default(""),
-  address: z.string().trim().max(500).default(""),
+  phone: z.string().trim().min(7, "Please enter your phone number.").max(40),
+  address: z.string().trim().min(8, "Please enter your delivery address.").max(500),
   notes: z.string().trim().max(1000).default(""),
   website: z.string().max(200).default(""),
 });
