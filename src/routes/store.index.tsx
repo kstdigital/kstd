@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { ProductCard } from "@/components/site/product-card";
 import { listPublicStoreCategories, listPublicStoreProducts } from "@/lib/store.functions";
 import { getStoreCheckoutStatus } from "@/lib/store-orders.functions";
-import { STORE_DELIVERY_NOTE } from "@/lib/store";
 
 const categoriesQuery = queryOptions({ queryKey: ["store", "categories"], queryFn: () => listPublicStoreCategories() });
 const productsQuery = queryOptions({ queryKey: ["store", "products"], queryFn: () => listPublicStoreProducts() });
@@ -123,9 +122,6 @@ function StorePage() {
                 ? "Buy marine, oil & gas and logistics supplies online, or request a quote for bulk and made-to-order items."
                 : "Browse our catalogue and send an enquiry for any product — our team will confirm availability, delivery and your final quote."}
             </p>
-            <p className="mt-5 inline-block border border-primary/30 bg-primary/10 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-primary">
-              {STORE_DELIVERY_NOTE}
-            </p>
           </div>
         </section>
 
@@ -140,10 +136,10 @@ function StorePage() {
                   className="h-11 w-full appearance-none border border-border bg-background py-2 pl-3 pr-10 text-sm outline-none focus-visible:border-primary"
                   aria-label="Filter by category"
                 >
-                  <option value="all">All categories ({filtered.length})</option>
+                  <option value="all">All categories</option>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.name} ({counts.get(c.id) ?? 0})
+                      {c.name}
                     </option>
                   ))}
                 </select>
