@@ -12,8 +12,9 @@ export function slugifyStoreItem(value: string) {
     .replace(/-+$/g, "");
 }
 
-/** Shown on the store and product pages for bond price-list items. */
-export const STORE_DELIVERY_NOTE = "10% discount & free delivery — Cotonou, Lomé";
+/** Shown on the store and product pages (bond + provision price lists). */
+export const STORE_DELIVERY_NOTE =
+  "Bond: 10% discount & free delivery — Cotonou, Lomé. Provisions (Tema, Lomé & Cotonou): $500–999 → 10%, $1,000–4,999 → 20%, $5,000+ → 25%; free delivery on board for alongside berth (anchorage boat charges extra). Drinking water: 10% discount only.";
 
 export function formatStorePrice(amount: number, currency = STORE_CURRENCY) {
   try {
