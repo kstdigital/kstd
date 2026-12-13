@@ -299,6 +299,93 @@ export const updateStoreOrderFulfillment = createServerFn({ method: "POST" })
     return { ok: true as const, status: data.status as StoreOrderStatus };
   });
 
+/** Delete a failed (or cancelled) unpaid order and its line items. */
+export const deleteStoreOrder = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ orderId: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    await assertStoreStaff(context);
+    const db = await admin();
+    const { data: order, error: loadError } = await db
+      .from("store_orders")
+      .select("id, order_number, status")
+      .eq("id", data.orderId)
+      .maybeSingle();
+    if (loadError) throw new Error(loadError.message);
+    if (!order) return { ok: false as const, error: "Order not found." };
+    if (order.status !== "failed" && order.status !== "cancelled") {
+      return {
+        ok: false as const,
+        error: `Only failed or cancelled orders can be deleted. This one is ${String(order.status).replace(/_/g, " ")}.`,
+      };
+    }
+    const { error } = await db.from("store_orders").delete().eq("id", data.orderId).in("status", ["failed", "cancelled"]);
+    if (error) return { ok: false as const, error: error.message };
+    return { ok: true as const, orderNumber: order.order_number as string };
+  });
+
+/**
+ * Restart payment for a pending or failed order and email the customer a fresh payment link (invoice).
+ * Paid / fulfillment orders are left alone.
+ */
+export const resendStorePaymentInvoice = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ orderId: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    await assertStoreStaff(context);
+    const db = await admin();
+    const { data: order, error: loadError } = await db.from("store_orders").select("*").eq("id", data.orderId).maybeSingle();
+    if (loadError) throw new Error(loadError.message);
+    if (!order) return { ok: false as const, error: "Order not found." };
+    if (order.status !== "pending" && order.status !== "failed") {
+      return {
+        ok: false as const,
+        error: `Payment invoices can only be resent for pending or failed orders. This one is ${String(order.status).replace(/_/g, " ")}.`,
+      };
+    }
+
+    const { loadPaymentSettings, gatewayConfigured, startPayment, sendPaymentInvoiceEmail } = await import("./payments.server");
+    const settings = await loadPaymentSettings();
+    if (!settings.checkout_enabled || !GATEWAYS.some((g) => gatewayConfigured(settings, g))) {
+      return { ok: false as const, error: "Online payment is not available. Check Store → Payments settings." };
+    }
+
+    try {
+      const started = await startPayment(order, requestOrigin(), settings);
+      const { data: updated, error } = await db
+        .from("store_orders")
+        .update({
+          status: "pending",
+          gateway: started.gateway,
+          gateway_checkout_id: started.checkoutId,
+          failed_over_from: started.failedOverFrom,
+          payment_error: null,
+        })
+        .eq("id", order.id)
+        .in("status", ["pending", "failed"])
+        .select("*")
+        .maybeSingle();
+      if (error) return { ok: false as const, error: error.message };
+      if (!updated) return { ok: false as const, error: "Order status changed. Refresh and try again." };
+
+      try {
+        await sendPaymentInvoiceEmail(updated, started.url);
+      } catch (mailError) {
+        console.error(`Order ${updated.order_number}: invoice email failed: ${(mailError as Error).message}`);
+        return {
+          ok: false as const,
+          error: `Payment link was created but the email failed: ${(mailError as Error).message}. Try again or share the link manually.`,
+        };
+      }
+      return { ok: true as const, orderNumber: updated.order_number as string };
+    } catch (error) {
+      const detail = (error as Error).message.slice(0, 500);
+      console.error(`Order ${order.order_number} resend invoice: ${detail}`);
+      await db.from("store_orders").update({ status: "failed", payment_error: detail }).eq("id", order.id);
+      return { ok: false as const, error: "Could not start a new payment link. Try again or check payment settings." };
+    }
+  });
+
 export const getPaymentAdminSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {

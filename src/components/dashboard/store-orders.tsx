@@ -10,7 +10,12 @@ import {
   type OrderStatusFilter,
   type StoreOrderStatus,
 } from "@/lib/payments";
-import { listStoreOrders, updateStoreOrderFulfillment } from "@/lib/store-orders.functions";
+import {
+  deleteStoreOrder,
+  listStoreOrders,
+  resendStorePaymentInvoice,
+  updateStoreOrderFulfillment,
+} from "@/lib/store-orders.functions";
 import { STORE_CURRENCY, formatStorePrice } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -25,6 +30,7 @@ export function StoreOrders() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [filter, setFilter] = useState<OrderStatusFilter>("all");
   const [actionError, setActionError] = useState<string | null>(null);
+  const [actionOk, setActionOk] = useState<string | null>(null);
 
   const paidOrders = orders.filter((o) => isRevenueOrderStatus(o.status));
   const revenue = paidOrders.reduce((sum, o) => sum + Number(o.total), 0);
@@ -37,19 +43,66 @@ export function StoreOrders() {
     [orders, filter],
   );
 
+  const refresh = () => void queryClient.invalidateQueries({ queryKey: ["store-admin", "orders"] });
+
   const advance = useMutation({
     mutationFn: (input: { orderId: string; status: "in_progress" | "sent_out" | "delivered" }) =>
       updateStoreOrderFulfillment({ data: input }),
     onSuccess: (result) => {
       if (!result.ok) {
+        setActionOk(null);
         setActionError(result.error);
         return;
       }
       setActionError(null);
-      void queryClient.invalidateQueries({ queryKey: ["store-admin", "orders"] });
+      setActionOk("Order stage updated. Customer and ops were emailed.");
+      refresh();
     },
-    onError: (e: Error) => setActionError(e.message),
+    onError: (e: Error) => {
+      setActionOk(null);
+      setActionError(e.message);
+    },
   });
+
+  const resendInvoice = useMutation({
+    mutationFn: (orderId: string) => resendStorePaymentInvoice({ data: { orderId } }),
+    onSuccess: (result) => {
+      if (!result.ok) {
+        setActionOk(null);
+        setActionError(result.error);
+        refresh();
+        return;
+      }
+      setActionError(null);
+      setActionOk(`Payment invoice emailed for ${result.orderNumber}.`);
+      refresh();
+    },
+    onError: (e: Error) => {
+      setActionOk(null);
+      setActionError(e.message);
+    },
+  });
+
+  const removeOrder = useMutation({
+    mutationFn: (orderId: string) => deleteStoreOrder({ data: { orderId } }),
+    onSuccess: (result) => {
+      if (!result.ok) {
+        setActionOk(null);
+        setActionError(result.error);
+        return;
+      }
+      setActionError(null);
+      setActionOk(`Deleted order ${result.orderNumber}.`);
+      setOpenId(null);
+      refresh();
+    },
+    onError: (e: Error) => {
+      setActionOk(null);
+      setActionError(e.message);
+    },
+  });
+
+  const busy = advance.isPending || resendInvoice.isPending || removeOrder.isPending;
 
   return (
     <div className="space-y-5">
@@ -64,7 +117,7 @@ export function StoreOrders() {
 
       <Panel
         title="Orders"
-        description="After payment, move each order through In progress → Sent out → Delivered. Customer, staff, and ops are emailed at every stage."
+        description="After payment, move each order through In progress → Sent out → Delivered. Failed or unpaid orders can be deleted or sent a fresh payment invoice."
       >
         <div className="mb-4 flex flex-wrap gap-2">
           {ORDER_STATUS_FILTERS.map((f) => (
@@ -88,6 +141,11 @@ export function StoreOrders() {
             {actionError}
           </p>
         )}
+        {actionOk && (
+          <p className="mb-3 rounded border border-border bg-muted/40 px-2 py-1.5 text-xs text-muted-foreground">
+            {actionOk}
+          </p>
+        )}
         {isLoading ? (
           <EmptyState message="Loading orders…" />
         ) : error ? (
@@ -99,6 +157,8 @@ export function StoreOrders() {
             {filtered.map((o) => {
               const next = FULFILLMENT_NEXT[o.status as StoreOrderStatus];
               const nextLabel = next ? FULFILLMENT_ACTION_LABELS[next] : null;
+              const canResend = o.status === "pending" || o.status === "failed";
+              const canDelete = o.status === "failed" || o.status === "cancelled";
               return (
                 <li key={o.id} className="py-3">
                   <button
@@ -166,26 +226,67 @@ export function StoreOrders() {
                       {o.paid_at && (
                         <p className="text-xs text-muted-foreground">Paid {new Date(o.paid_at).toLocaleString()}</p>
                       )}
-                      {next && nextLabel && (
-                        <div className="pt-1">
-                          <Button
-                            type="button"
-                            size="sm"
-                            disabled={advance.isPending}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              advance.mutate({
-                                orderId: o.id,
-                                status: next as "in_progress" | "sent_out" | "delivered",
-                              });
-                            }}
-                          >
-                            {advance.isPending ? "Updating…" : nextLabel}
-                          </Button>
-                          <p className="mt-1.5 text-xs text-muted-foreground">
-                            Emails the customer, {`bobchukwuma@kingshippingtradings.com`}, and ops.
-                          </p>
+                      {(next || canResend || canDelete) && (
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          {next && nextLabel && (
+                            <Button
+                              type="button"
+                              size="sm"
+                              disabled={busy}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                advance.mutate({
+                                  orderId: o.id,
+                                  status: next as "in_progress" | "sent_out" | "delivered",
+                                });
+                              }}
+                            >
+                              {advance.isPending ? "Updating…" : nextLabel}
+                            </Button>
+                          )}
+                          {canResend && (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              disabled={busy}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                resendInvoice.mutate(o.id);
+                              }}
+                            >
+                              {resendInvoice.isPending ? "Sending…" : "Resend payment invoice"}
+                            </Button>
+                          )}
+                          {canDelete && (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="destructive"
+                              disabled={busy}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (
+                                  !window.confirm(
+                                    `Delete order ${o.order_number}? This cannot be undone.`,
+                                  )
+                                ) {
+                                  return;
+                                }
+                                removeOrder.mutate(o.id);
+                              }}
+                            >
+                              {removeOrder.isPending ? "Deleting…" : "Delete order"}
+                            </Button>
+                          )}
                         </div>
+                      )}
+                      {(next || canResend) && (
+                        <p className="text-xs text-muted-foreground">
+                          {next
+                            ? "Stage updates email the customer, staff, and ops."
+                            : "Resend creates a fresh payment link and emails it to the customer (copy to staff and ops)."}
+                        </p>
                       )}
                     </div>
                   )}

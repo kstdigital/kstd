@@ -332,6 +332,30 @@ export async function sendNewOrderStaffCopy(order: OrderRow) {
   await sendZeptoMail({ to: STORE_ORDER_OPS_EMAIL, sender: "ops", subject, html });
 }
 
+/** Payment link invoice so the customer can complete an unpaid / failed order. */
+export async function sendPaymentInvoiceEmail(order: OrderRow, paymentUrl: string) {
+  const db = await admin();
+  const { data: items } = await db.from("store_order_items").select("name, quantity, unit_price, line_total").eq("order_id", order.id);
+  const typedItems = (items ?? []) as { name: string; quantity: number; unit_price: number; line_total: number }[];
+  const lines = formatOrderItemLines(order, typedItems);
+  const summary = `Order ${order.order_number}\n${lines}\nTotal due: ${orderMoney(order, Number(order.total))}`;
+  await sendZeptoMail({
+    to: order.customer_email,
+    toName: order.customer_name,
+    sender: "ops",
+    subject: `Complete your payment — order ${order.order_number}`,
+    html: reminderHtml(
+      `Hello ${order.customer_name},\n\nPlease complete payment for your King Shipping Trading store order.\n\n${summary}\n\nPay securely here:\n${paymentUrl}\n\nIf you already paid, you can ignore this email. Quote ${order.order_number} in any correspondence.`,
+    ),
+  });
+  const staffHtml = reminderHtml(
+    `${staffOrderBody(order, lines, "payment invoice resent")}\n\nPayment link sent to the customer:\n${paymentUrl}`,
+  );
+  const staffSubject = `Payment invoice resent — ${order.order_number}`;
+  await sendZeptoMail({ to: STORE_ORDER_STAFF_EMAIL, sender: "ops", subject: staffSubject, html: staffHtml });
+  await sendZeptoMail({ to: STORE_ORDER_OPS_EMAIL, sender: "ops", subject: staffSubject, html: staffHtml });
+}
+
 /** Customer + staff + ops emails for payment and each fulfillment stage. */
 export async function sendOrderStageEmails(order: OrderRow, stage: keyof typeof STAGE_COPY) {
   const copy = STAGE_COPY[stage];
